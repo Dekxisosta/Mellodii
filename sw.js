@@ -1,6 +1,6 @@
 /* hobbiva service worker: offline-first app shell.
    Bump CACHE_VERSION on every release so users get the update. */
-const CACHE_VERSION = "v8";
+const CACHE_VERSION = "v9";
 const CACHE = "hobbiva-" + CACHE_VERSION;
 const SHELL = [
   "./",
