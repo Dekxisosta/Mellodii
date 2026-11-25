@@ -2,6 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>/* launch animation. The colour matches background_color in manifest.webmanifest, so the installed app's launch screen flows into it */
+html.booting,html.booting body{background:#10131c!important}
+html.booting body *{visibility:hidden!important;transition:none!important}
+#splash{display:none}
+html.booting #splash,html.splash-out #splash{display:flex;position:fixed;inset:0;z-index:100000;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#10131c}
+html.booting body #splash,html.booting body #splash *{visibility:visible!important}
+html.splash-out #splash{opacity:0;pointer-events:none;transition:opacity .35s ease}
+#splash .sp-i{width:112px;height:112px;animation:spPop .6s cubic-bezier(.3,1.6,.5,1) both,spBob 1.6s ease-in-out .6s infinite}
+#splash .sp-i>svg{display:block;width:100%;height:100%}
+#splash .sp-n{font:800 28px/1.2 "Playpen Sans",system-ui,sans-serif;color:#fff;animation:spUp .5s ease .2s both}
+#splash .sp-d{display:flex;gap:8px;height:16px;align-items:flex-end}
+#splash .sp-d i{width:8px;height:8px;border-radius:50%;background:#ffb703;animation:spDot .9s ease-in-out infinite}
+#splash .sp-d i:nth-child(2){animation-delay:.15s}#splash .sp-d i:nth-child(3){animation-delay:.3s}
+@keyframes spPop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes spBob{0%,100%{transform:none}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spDot{0%,60%,100%{transform:none}30%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}</style>
+<script>/* keep the splash up until the app has built itself and the fonts are ready (at least 1.2s so the animation is seen, 8s at most) */
+(function(){var d=document.documentElement,shown=false;d.classList.add("booting");
+function show(){if(shown)return;shown=true;d.classList.add("splash-out");d.classList.remove("booting");setTimeout(function(){var e=document.getElementById("splash");if(e)e.remove();d.classList.remove("splash-out")},400)}
+document.addEventListener("DOMContentLoaded",function(){var went=false;
+function go(){if(went)return;went=true;setTimeout(show,Math.max(0,1200-(performance.now()-(window.spAt||0))))}
+var f=document.fonts&&document.fonts.ready;if(f)f.then(go,go);else go();setTimeout(go,1000)});
+setTimeout(show,8000)})();</script>
 <style>
 /* broken or empty images never render, and decorative frames around them go too */
 img[data-broken],img:not([src]),img[src=""]{display:none!important}
@@ -17,13 +42,13 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 document.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.removeAttribute("data-broken")},true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hobbiva – habit tracker</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%234350c9'/><path d='M21 14V48M21 34Q21 25 32 25Q43 25 43 34V48' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49' cy='15' r='5' fill='%23ffb703'/></svg>">
+<title>mellodii – habit tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%234350c9'/><g transform='translate(32 32) scale(0.08165) translate(-750.0 -1200.0)'><path fill='white' d='M 461.6 1445.7 C 462.0 1463.4 460.6 1490.7 479.4 1498.2 C 486.8 1501.1 489.7 1500.4 552.2 1495.5 C 648.1 1487.9 733.5 1478.4 816.8 1466.7 C 832.1 1464.6 859.1 1466.2 871.2 1452.6 C 888.8 1450.2 917.5 1452.3 931.3 1435.3 C 941.7 1423.5 936.5 1402.6 933.0 1388.4 C 930.3 1377.0 931.3 1380.1 929.8 1372.5 C 929.0 1367.5 924.3 1364.1 919.2 1364.9 C 914.2 1365.7 910.8 1370.5 911.6 1375.5 L 912.7 1382.1 C 914.7 1393.7 922.5 1415.0 917.1 1423.5 C 917.0 1423.5 917.0 1423.6 917.0 1423.6 C 909.1 1433.6 880.5 1432.3 869.4 1434.2 C 723.1 1454.5 558.2 1465.6 556.9 1465.7 C 536.7 1467.5 527.2 1467.5 523.4 1426.5 C 519.4 1379.6 510.0 1322.3 493.1 1048.9 C 489.9 996.1 487.7 990.1 499.5 987.0 C 506.2 985.3 513.5 984.6 521.2 983.8 C 536.9 982.1 535.6 982.0 555.1 978.4 C 554.3 981.4 553.3 984.0 551.8 985.7 C 550.7 987.1 549.8 988.2 545.6 985.4 C 541.3 982.6 535.6 983.8 532.8 988.1 C 530.0 992.3 531.2 998.0 535.4 1000.8 C 552.0 1011.8 570.8 1004.2 574.6 975.0 C 595.4 971.4 609.2 969.2 637.4 965.7 C 634.4 973.8 632.2 972.8 628.6 970.4 C 624.3 967.6 618.6 968.8 615.8 973.1 C 613.0 977.3 614.2 983.0 618.4 985.8 C 634.3 996.3 652.2 989.8 657.1 963.3 C 692.5 959.3 720.2 957.3 721.1 957.3 C 720.3 960.2 719.2 962.7 717.8 964.5 C 716.7 965.9 715.8 967.0 711.6 964.2 C 707.3 961.4 701.6 962.6 698.8 966.8 C 696.0 971.1 697.2 976.8 701.4 979.6 C 717.3 990.1 735.6 983.6 740.2 956.1 C 769.4 954.3 786.4 953.7 804.5 953.3 C 803.7 956.8 802.5 959.8 800.8 961.9 C 799.7 963.3 798.8 964.4 794.6 961.6 C 790.3 958.8 784.6 960.0 781.8 964.2 C 779.0 968.5 780.1 974.2 784.4 977.0 C 800.4 987.6 818.8 981.0 823.3 953.0 C 828.5 952.9 833.7 952.8 838.9 952.7 C 858.0 952.4 859.3 960.4 859.8 963.7 C 864.1 991.4 860.1 985.8 875.8 1122.1 C 876.4 1127.1 881.1 1130.7 886.1 1130.2 C 891.1 1129.6 894.8 1125.0 894.2 1119.9 C 878.6 984.8 882.7 990.9 878.1 960.9 C 876.5 950.9 869.7 934.2 838.8 934.3 C 833.8 934.3 828.8 934.4 823.8 934.5 C 822.7 923.8 819.2 913.9 813.4 908.2 C 803.9 898.8 789.2 897.3 779.2 904.8 C 770.8 911.1 766.3 922.6 766.9 936.1 C 758.1 936.5 749.5 937.0 740.8 937.5 C 739.8 926.7 736.3 916.6 730.4 910.8 C 720.9 901.4 706.2 899.9 696.2 907.4 C 687.1 914.2 682.6 927.0 684.1 941.9 C 675.3 942.8 666.6 943.6 657.9 944.6 C 657.0 933.5 653.4 923.0 647.4 917.0 C 637.9 907.6 623.2 906.1 613.2 913.6 C 604.0 920.5 599.5 933.7 601.1 948.8 C 601.2 949.9 601.6 950.9 602.1 951.9 C 599.1 952.3 596.5 952.5 574.5 956.3 C 573.2 946.4 569.8 937.4 564.4 932.0 C 554.9 922.6 540.2 921.1 530.2 928.6 C 521.0 935.5 516.5 948.7 518.1 963.9 C 518.2 964.4 518.5 964.9 518.6 965.5 C 498.1 967.6 477.7 969.2 473.1 991.3 C 461.9 1000.1 464.4 1012.3 462.4 1080.0 C 460.0 1164.9 458.6 1272.8 461.6 1445.7 Z M 790.2 919.6 C 793.3 917.3 797.7 918.7 800.4 921.3 C 803.0 923.9 804.7 929.0 805.4 934.8 C 803.0 934.8 789.6 935.3 785.4 935.4 C 785.1 928.4 786.9 922.0 790.2 919.6 Z M 707.3 922.2 C 710.3 919.9 714.7 921.3 717.4 923.9 C 720.2 926.7 721.9 932.4 722.5 938.7 C 721.4 938.8 708.0 939.8 702.5 940.3 C 701.6 932.3 703.6 924.9 707.3 922.2 Z M 624.3 928.4 C 627.3 926.2 631.7 927.5 634.4 930.1 C 637.5 933.2 639.2 939.7 639.6 946.8 C 632.8 947.7 626.0 948.5 619.2 949.4 C 619.4 948.6 619.6 947.7 619.5 946.8 C 618.6 938.7 620.6 931.2 624.3 928.4 Z M 541.3 943.4 C 544.3 941.2 548.8 942.5 551.4 945.1 C 554.1 947.8 555.8 953.3 556.5 959.4 C 550.1 960.6 543.5 961.8 536.4 963.2 C 536.4 962.7 536.5 962.3 536.5 961.8 C 535.6 953.7 537.6 946.2 541.3 943.4 Z M 541.3 943.4 '/><path fill='white' d='M 761.7 1062.5 L 770.8 1042.6 C 773.0 1038.0 771.0 1032.5 766.3 1030.4 C 761.7 1028.2 756.2 1030.2 754.1 1034.9 L 744.9 1054.7 C 742.8 1059.4 744.8 1064.9 749.5 1067.0 C 754.0 1069.1 759.5 1067.1 761.7 1062.5 Z M 761.7 1062.5 '/><path fill='white' d='M 805.1 1106.9 L 822.6 1096.6 C 827.0 1094.0 828.5 1088.4 825.9 1084.0 C 823.3 1079.6 817.6 1078.1 813.2 1080.7 L 795.7 1091.0 C 791.3 1093.6 789.9 1099.3 792.5 1103.6 C 795.1 1108.1 800.7 1109.5 805.1 1106.9 Z M 805.1 1106.9 '/><path fill='white' d='M 686.2 1059.3 C 691.2 1059.0 695.1 1054.6 694.8 1049.6 L 693.4 1026.1 C 693.1 1021.0 688.8 1017.1 683.6 1017.4 C 678.5 1017.8 674.6 1022.1 674.9 1027.2 L 676.4 1050.7 C 676.7 1055.5 680.8 1059.6 686.2 1059.3 Z M 686.2 1059.3 '/><path fill='white' d='M 626.5 1077.5 C 630.2 1074.0 630.4 1068.2 626.9 1064.5 L 611.1 1047.6 C 607.6 1043.8 601.8 1043.6 598.1 1047.1 C 594.3 1050.6 594.1 1056.5 597.6 1060.2 L 613.4 1077.1 C 616.9 1080.8 622.8 1081.0 626.5 1077.5 Z M 626.5 1077.5 '/><path fill='white' d='M 583.9 1112.1 L 563.7 1106.7 C 558.8 1105.4 553.7 1108.4 552.4 1113.3 C 551.1 1118.2 554.0 1123.3 559.0 1124.6 L 579.1 1129.9 C 591.1 1133.1 595.5 1115.2 583.9 1112.1 Z M 583.9 1112.1 '/><path fill='white' d='M 577.1 1314.8 L 623.3 1311.2 C 628.4 1310.8 632.2 1306.4 631.8 1301.3 C 631.4 1296.2 626.9 1292.4 621.8 1292.8 L 575.6 1296.4 C 570.5 1296.8 566.7 1301.3 567.1 1306.3 C 567.5 1311.3 571.9 1315.2 577.1 1314.8 Z M 577.1 1314.8 '/><path fill='white' d='M 583.0 1360.1 L 652.0 1353.9 C 657.1 1353.4 660.8 1348.9 660.3 1343.9 C 659.9 1338.8 655.5 1335.0 650.3 1335.5 L 581.3 1341.7 C 576.2 1342.2 572.5 1346.7 572.9 1351.8 C 573.4 1356.9 578.0 1360.6 583.0 1360.1 Z M 583.0 1360.1 '/><path fill='white' d='M 771.8 1207.7 C 787.6 1183.0 790.0 1150.8 778.1 1123.7 C 753.0 1067.0 678.4 1051.1 631.3 1093.9 C 605.6 1117.3 593.7 1156.2 603.1 1186.5 C 609.0 1205.6 621.4 1222.2 638.2 1233.3 C 646.9 1239.1 656.4 1243.1 661.9 1249.5 C 667.0 1255.4 666.5 1262.5 669.7 1268.3 C 666.8 1274.4 666.4 1282.6 670.6 1289.3 C 665.9 1301.5 673.6 1314.6 685.8 1316.9 C 705.0 1320.6 722.9 1319.2 742.0 1312.0 C 753.3 1307.8 758.5 1292.5 750.6 1281.2 C 752.8 1274.3 751.1 1267.2 747.2 1261.8 C 748.6 1258.6 748.7 1255.4 748.7 1253.0 C 748.8 1237.6 762.8 1221.7 771.8 1207.7 Z M 648.4 1217.9 C 635.4 1209.3 625.3 1195.8 620.7 1181.0 C 613.5 1157.7 623.4 1126.1 643.7 1107.6 C 681.4 1073.4 741.1 1085.8 761.2 1131.2 C 770.5 1152.3 768.5 1178.5 756.2 1197.7 C 748.3 1210.2 738.1 1221.8 732.9 1237.4 C 731.6 1241.7 729.9 1249.6 730.3 1253.8 C 728.0 1254.8 723.7 1255.2 719.3 1256.0 C 716.3 1238.6 713.6 1221.4 712.3 1204.4 C 721.1 1199.6 730.8 1190.3 733.0 1180.4 C 734.4 1173.7 732.4 1166.9 727.9 1162.5 C 716.7 1151.7 695.4 1158.7 693.4 1182.2 C 690.8 1173.7 687.4 1162.8 683.4 1157.9 C 679.5 1153.1 673.9 1150.5 668.3 1150.9 C 643.5 1152.7 645.3 1200.2 681.5 1208.7 C 685.3 1225.2 687.8 1241.9 688.9 1258.7 C 687.8 1258.8 686.8 1258.9 685.7 1259.0 C 684.6 1256.0 683.2 1245.9 675.9 1237.5 C 667.9 1228.1 656.9 1223.5 648.4 1217.9 Z M 712.2 1181.1 C 712.5 1179.3 713.3 1177.5 714.9 1176.5 C 714.5 1177.4 714.6 1178.2 712.2 1181.1 Z M 674.7 1184.2 C 671.7 1180.7 669.8 1176.1 670.1 1171.3 C 671.2 1173.5 673.9 1181.8 674.7 1184.2 Z M 735.4 1294.8 C 719.9 1300.5 705.2 1301.8 689.2 1298.8 C 688.7 1298.7 687.9 1297.9 687.7 1297.2 C 687.7 1296.9 687.7 1296.5 687.8 1295.7 C 692.2 1290.6 691.4 1284.2 686.3 1279.5 C 685.9 1278.8 685.9 1278.2 686.1 1277.5 C 701.1 1276.3 719.8 1275.2 732.7 1273.5 C 733.2 1274.7 733.2 1275.0 732.8 1276.1 C 729.3 1281.2 730.6 1286.2 732.9 1289.2 C 734.5 1291.4 736.0 1291.7 736.0 1293.1 C 736.0 1293.9 735.6 1294.5 735.4 1294.8 Z M 735.4 1294.8 '/><path fill='%23ffb703' d='M 790.6 1321 C 786.2 1330.2 785.8 1339.8 785.5 1348.3 C 783.9 1384.6 775.0 1400.4 788.7 1409.6 C 801.5 1417.3 812.3 1407.5 817.7 1404.5 C 823.4 1401.0 818.7 1403.9 856.8 1380.2 C 878.8 1366.6 880.0 1355.2 887.1 1345.9 C 901.2 1323.0 1031.8 1108.4 1031.2 1109.4 C 1036.0 1101.3 1042.0 1091.3 1039.4 1077.2 C 1037.1 1066.2 1027.1 1059.6 1019.8 1054.7 C 1016.9 1052.9 1010.7 1047.6 995.4 1041.2 C 981.9 1035.4 972.7 1041.4 966.1 1047.2 C 961.3 1051.5 958.6 1057.7 956.3 1061.3 C 954.2 1064.7 792.2 1317.5 790.6 1321 Z M 817.4 1382.9 C 812.1 1380.6 811.1 1380.5 801.7 1374.2 L 803.3 1359.3 C 804.1 1351.0 803.7 1343.0 805.3 1335.4 C 822.0 1340.4 837.4 1350.2 848.9 1363.2 C 842.0 1367.6 835.4 1371.7 817.4 1382.9 Z M 862.4 1350.7 C 860.2 1348.1 857.8 1345.6 855.2 1343.3 L 906.2 1256.7 C 908.8 1252.3 907.4 1246.6 903.0 1244.0 C 898.6 1241.4 892.9 1242.9 890.3 1247.3 L 840.6 1331.8 C 832.1 1326.3 823.0 1321.8 813.5 1318.7 C 818.7 1311.3 909.6 1168.6 957.3 1094.0 C 992.1 1109.0 995.0 1120.7 1001.3 1122.9 C 950.5 1206.3 866.0 1345.5 862.4 1350.7 Z M 978.4 1061.0 C 983.5 1056.5 985.1 1056.9 988.2 1058.2 C 1000.8 1063.5 1007.3 1068.7 1009.5 1070.0 C 1013.7 1072.8 1020.5 1077.4 1021.2 1080.8 C 1022.8 1089.2 1018.1 1095.4 1010.7 1107.6 C 998.4 1094.0 982.2 1084.9 967.4 1078.3 L 971.9 1071.2 C 973.8 1068.2 976.5 1062.6 978.4 1061.0 Z M 978.4 1061.0 '/></g></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#4350c9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="hobbiva">
+<meta name="apple-mobile-web-app-title" content="mellodii">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>try{if(!localStorage.getItem("streaks-welcomed"))document.documentElement.classList.add("ob-pre")}catch(e){}</script>
@@ -739,7 +764,7 @@ select,[data-cm]{height:42px}
 @media(min-width:601px){
  :root[data-nav=icons] aside{width:72px;padding:20px 8px;align-items:center}
  :root[data-nav=icons] .logo{font-size:0;padding:0 0 16px}
- :root[data-nav=icons] .logo::before{content:"h";font-size:calc(22px*var(--tsz,1))}
+ :root[data-nav=icons] .logo::before{content:"m";font-size:calc(22px*var(--tsz,1))}
  :root[data-nav=icons] .logo i{font-size:calc(22px*var(--tsz,1))}
  :root[data-nav=icons] .nav{justify-content:center;padding:11px 0}
  :root[data-nav=icons] .nl{display:none}
@@ -835,7 +860,7 @@ select,[data-cm]{height:42px}
 .pcb{min-width:0}.pcn{display:block;font-size:calc(20px*var(--tsz,1));letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pct{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pcs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.pcs div{min-width:0}.pcs dt{font-size:calc(11px*var(--tsz,1));color:var(--mute)}.pcs dd.pcrk{margin-top:4px;line-height:1}.pcs dd.pcrk .tg{padding-top:2px;padding-bottom:2px;padding-left:10px;padding-right:10px;gap:4px}.pcs dd.pcrk .s-tag,.pcs dd.pcrk .s-ticket{padding-right:14px}.pcs dd.pcrk .s-crest{padding-top:4px;padding-bottom:6px}
+.pcs div{min-width:0}.pcs dt{font-size:calc(11px*var(--tsz,1));color:var(--mute)}.pcs dd.pcrk{margin-top:4px;line-height:1}
 .pcs dd{margin:2px 0 0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcv{grid-column:1/-1;position:relative;height:112px;margin:-16px -16px 6px;border-radius:15px 15px 0 0;background:var(--accsoft) center/cover no-repeat;overflow:hidden}
 .pcv.none{height:auto;background:none;margin:0;border-radius:0;overflow:visible}
@@ -1054,7 +1079,15 @@ main .mini{overflow-wrap:anywhere}
 }
 @media(max-width:600px){
  .hcl .hb.hcr{flex-wrap:wrap;row-gap:6px}
- .hcl .hb.hcr .nm{flex:1 1 calc(100% - 100px)}
+ .hcl .hb.hcr .nm{flex:1 1 calc(100% - 100px);white-space:normal;overflow:visible;text-overflow:clip}
+ /* long names wrap and the category + difficulty badges drop to their own line instead of being clipped off the edge */
+ .hcl .hb.hcr .nm .t{display:block;overflow-wrap:anywhere}
+ .hcl .hb.hcr .nm .tgs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 0}
+ .hcl .hb.hcr .nm .tgs .tag{margin:0}
+ .hcl .hb.hcr .meta{flex-wrap:wrap;white-space:normal;overflow:visible}
+ .hcl .hb.hcr .mdt{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}
+ /* full habit cards: keep the details line (schedule, type, streak, best, created/modified) on phones */
+ .card[data-hid] .mini{display:block;overflow-wrap:anywhere}
 }
 select{max-width:100%}
 /* Today: hero + focus roll side by side on desktop */
@@ -1962,7 +1995,7 @@ body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!importan
 .pgt .pgbig{font-size:calc(16px*var(--tsz,1));font-weight:700}.pgt .pgsub{margin:0 0 2px;color:var(--mute)}.pgt .pgu{color:var(--w0);font-weight:700}.pgt .pgn{color:var(--w2);font-weight:700}
 .pgt .pgnote{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line);color:var(--mute)}.pgt .pgnote b{color:var(--ink)}
 .pgl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:calc(12px*var(--tsz,1));color:var(--mute)}.pgl i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.pgh{margin:18px 0 8px;gap:8px;flex-wrap:wrap}.pmi{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accsoft);font-size:calc(13px*var(--tsz,1));line-height:1.5}
+.pgrh{margin:18px 0 8px;gap:8px;flex-wrap:wrap}.pmi{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accsoft);font-size:calc(13px*var(--tsz,1));line-height:1.5}
 
 .pp{max-width:1040px;margin:0 auto 24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
 .pp-hd{display:flex;align-items:center;gap:12px;padding:16px 24px;font-size:calc(20px*var(--tsz,1));font-weight:600;background:color-mix(in srgb,var(--panel) 92%,var(--ink));color:var(--ink)}
@@ -2036,8 +2069,8 @@ body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!importan
 /* tab bar dropdown (mobile): keep the full-width bar, texture and ridge in place while it is open; only the bottom edge is released for the list */
 @media(max-width:600px){.nbar.open{clip-path:inset(0 -100vmax -100vh)!important}.nbar.open::before{display:block!important;background:var(--nbg-avg,var(--bg))}.nbar.open .nbtx,.nbar.open::after{opacity:1!important;visibility:visible!important}}
 /* profile header titles: normal tag size at every width (the phone rule below shrinks them a little more) */
-.pp-nm .pct{margin-top:4px;gap:4px}.pp-nm .pct .tg{font-size:calc(10px*var(--tsz,1));padding-top:2px;padding-bottom:2px;padding-left:10px;padding-right:10px;gap:4px}.pp-nm .pct .tg svg{width:11px;height:11px}.pp-nm .pct .s-tag,.pp-nm .pct .s-ticket{padding-right:14px}.pp-nm .pct .s-crest{padding-top:4px;padding-bottom:6px}
-@media(max-width:600px){.pp-nm .pct{margin-top:4px;gap:4px}.pp-nm .pct .tg{font-size:calc(9px*var(--tsz,1));padding-top:1px;padding-bottom:1px;padding-left:8px;padding-right:8px;gap:3px}.pp-nm .pct .tg svg{width:10px;height:10px}.pp-nm .pct .s-tag,.pp-nm .pct .s-ticket{padding-right:11px}.pp-nm .pct .s-crest{padding-top:3px;padding-bottom:4px}}
+.pp-nm .pct{margin-top:4px;gap:4px}
+@media(max-width:600px){.pp-nm .pct{margin-top:4px;gap:4px}}
 @media(max-width:600px){#mw>main:has(>.pp),main:has(>.pp){padding-left:0!important;padding-right:0!important;padding-top:env(safe-area-inset-top,0px)!important}main>.pp{max-width:none;margin:0 0 24px;border:0;border-radius:0}}
 @media(max-width:600px){.pp-st{grid-template-columns:1fr}.pp-hd,.pp-id,.pp-st,.pp-lv,.pp-mt,.pp-tb,.pp-bd2{padding-left:16px;padding-right:16px}.pp-av .av{width:84px;height:84px;font-size:calc(32px*var(--tsz,1))}.pp-av{margin-top:-34px}.pp-nm b{font-size:calc(20px*var(--tsz,1))}.pp-lb{margin-left:0}.pp-bd{margin-left:0}}
 </style>
@@ -2207,7 +2240,7 @@ body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!importan
 .bkgi{flex:none;display:grid;place-items:center;width:20px;height:20px}.bkgi img{width:20px;height:20px;object-fit:contain}.bkgi svg{width:16px;height:16px}
 .bkt3 .bkhs{width:52px;height:52px;margin:-4px 0}.bkt3 .bkhs img{width:52px;height:52px}.bkt3 .bkhs svg{width:34px;height:34px}
 .bkmo{display:none!important}.bk{padding-right:0!important}
-/* pen clip carrying the hobbiva logo */
+/* pen clip carrying the mellodii logo */
 .bkrib{left:50%!important;margin-left:-10px;top:-9px!important;width:20px!important;height:112px!important;transform:scale(1.7)!important;transform-origin:50% 0!important;border-radius:0!important;box-shadow:none!important;background:var(--acc)!important;
  clip-path:path("M10 0C16 0 17 3 17 8L17 78C17 92 13 104 10 111C7 104 3 92 3 78L3 8C3 3 4 0 10 0Z")!important}
 .bkrib::before{display:none}
@@ -2372,7 +2405,7 @@ body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!importan
 @media(prefers-reduced-motion:reduce){.bkroll .die{transition:none!important}}
 </style>
 <style>
-/* playful hobbiva wordmark */
+/* playful mellodii wordmark */
 .logo{font-family:"Playpen Sans",var(--fh,var(--fhdef))!important;font-weight:800!important;font-size:26px!important;letter-spacing:-.02em!important;line-height:1.25!important;white-space:nowrap}
 .logo b{display:inline-block;font-weight:800;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .logo .lg0{color:var(--acc);transform:rotate(-8deg) translateY(1px)}.logo .lg1{color:var(--ink);transform:rotate(5deg) translateY(-3px)}.logo .lg2{color:color-mix(in srgb,var(--acc) 65%,var(--ink));transform:rotate(-4deg) translateY(2px)}.logo .lg3{color:var(--acc);transform:rotate(7deg) translateY(-2px)}.logo .lg4{color:var(--acc);transform:rotate(-6deg) translateY(2px)}.logo .lg5{color:var(--ink);transform:rotate(4deg) translateY(-3px)}.logo .lg6{color:color-mix(in srgb,var(--acc) 65%,var(--ink));transform:rotate(-7deg) translateY(1px)}
@@ -2380,7 +2413,7 @@ body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!importan
 .logo:hover b{transform:rotate(0) translateY(-4px)}.logo:hover i{transform:rotate(0) scale(1.2)}
 @media(prefers-reduced-motion:reduce){.logo b{transition:none}}
 :root:root:root:root aside .logo{display:flex;align-items:center;gap:6px}
-.logo .lgw{position:relative;display:inline-block;padding-bottom:6px}
+.logo .lgw{position:relative;display:inline-block;padding-bottom:6px}.logo .lg7{color:var(--acc);transform:rotate(5deg) translateY(-2px)}
 .logo .lgq{position:absolute;left:2px;bottom:-1px;opacity:.9}
 .logo .lgm{flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.logo:hover .lgm{transform:rotate(10deg) scale(1.08)}
 /* narrow sidebar (184px, windows 761-1000px wide): shrink the logo so the wordmark no longer overflows the sidebar */
@@ -2417,7 +2450,7 @@ html .bkt3.tk{min-height:58px;box-sizing:border-box}
 .bkt3.tk{--nx:48px}.bkt3.tk .tks{padding:6px 4px;gap:0}.bkt3.tk .tks small{display:none}.bkt3.tk .tkn{font-size:calc(9px*var(--tsz,1));letter-spacing:.14em}.bkt3 .nm{font-size:calc(16px*var(--tsz,1));line-height:1.25;overflow-wrap:break-word;word-break:normal;hyphens:auto}}
 @media(max-width:340px){.bkpg{padding:16px 12px 12px}.bkt3.tk .bkhs{display:none}.bkt3.tk .tkm{padding:10px 6px 10px 12px}.bkt3.tk{--nx:46px}}
 .bkpcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px 10px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}.bkpcs div{min-width:0}.bkpcs dt{font-size:calc(11px*var(--tsz,1));color:var(--mute)}.bkpcs dd{margin:2px 0 0;font-weight:700;font-size:calc(14px*var(--tsz,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bkpcs dd.pcrk{margin-top:4px;line-height:1}.bkpcs dd.pcrk .tg{padding-top:2px;padding-bottom:2px;padding-left:10px;padding-right:10px;gap:4px}.bkpcs dd.pcrk .s-tag,.bkpcs dd.pcrk .s-ticket{padding-right:14px}.bkpcs dd.pcrk .s-crest{padding-top:4px;padding-bottom:6px}
+.bkpcs dd.pcrk{margin-top:4px;line-height:1}
 .bkpl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;padding:0;font-size:calc(11px*var(--tsz,1));color:var(--mute)}.bkpl b{color:var(--ink);font-size:calc(12px*var(--tsz,1))}
 .bkpr .avw{flex:none}.bkpr .av{width:48px;height:48px;font-size:calc(18px*var(--tsz,1))}.bkpn{flex:1;min-width:0;display:grid;gap:2px}.bkpn b{font-size:calc(18px*var(--tsz,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkpn small{color:var(--mute)}.bkpm{flex:none;width:30px;height:30px;display:grid;place-items:center}.bkpm svg{width:30px;height:30px}
 
@@ -2446,7 +2479,7 @@ html[data-pnt] .bkbook::before{width:2px!important;background:color-mix(in srgb,
  #udlg .sback:active{background:rgba(127,127,127,.18)}
  #udlg .sdt{display:none}
  #udlg .smain{flex-direction:column}
- #udlg[data-m=list] .smain{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #udlg[data-m=list] .smain{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;flex:1 1 0}
  #udlg[data-m=list] .sbody,#udlg[data-m=list] .sft{display:none}
  #udlg[data-m=page] .snav,#udlg[data-m=page] .smob{display:none}
  #udlg[data-m=page] .sbody{flex:1;padding:4px 16px 22px}
@@ -2458,14 +2491,16 @@ html[data-pnt] .bkbook::before{width:2px!important;background:color-mix(in srgb,
  .smq input::placeholder{color:var(--mute);opacity:.8}
  .smq input::-webkit-search-cancel-button{-webkit-appearance:none}
  .smob .nores{padding:18px 4px;color:var(--mute);font-size:calc(13px*var(--tsz,1))}
- #udlg[data-m=list] .snav{flex:none;width:auto;flex-direction:column;gap:0;padding:0 20px 24px;border:0;overflow:visible;background:none}
- #udlg[data-m=list] .snav button{display:flex;align-items:center;gap:16px;width:100%;white-space:normal;padding:16px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:calc(14px*var(--tsz,1));font-weight:500;text-align:left}
+ #udlg[data-m=list] .snav{flex:none;width:auto;flex-direction:column;gap:0;padding:0 20px calc(40px + env(safe-area-inset-bottom,0px));border:0;overflow:visible;background:none}
+ #udlg[data-m=list] .snav button{display:flex;align-items:center;gap:16px;width:100%;white-space:normal;padding:13px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:calc(14px*var(--tsz,1));font-weight:500;text-align:left}
  #udlg[data-m=list] .snav button.on{background:none;color:var(--ink)}
  #udlg[data-m=list] .snav button:active{background:rgba(127,127,127,.1)}
  #udlg[data-m=list] .snav button::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
  #udlg .snav button.sx-h{display:none!important}
  #udlg .si{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;color:var(--ink)}
  #udlg .tt{flex:1;min-width:0}
+ /* the phone sidebar rule hides every .mini; keep the helper text visible inside settings (Privacy & terms etc.) */
+ #udlg .sbody .mini{display:block}
 }
 
 /* planner habit rows, all screen sizes: compact; the sticker is a faded watermark behind the row instead of taking a column */
@@ -2650,10 +2685,12 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
 </style>
 </head>
 <body>
-<header id="mtop"><button type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="mlogo">hobbiva<i>_</i></div></header>
+<div id="splash" aria-hidden="true"><div class="sp-i"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='#4350c9'/><g transform='translate(32 32) scale(0.08165) translate(-750.0 -1200.0)'><path fill='white' d='M 461.6 1445.7 C 462.0 1463.4 460.6 1490.7 479.4 1498.2 C 486.8 1501.1 489.7 1500.4 552.2 1495.5 C 648.1 1487.9 733.5 1478.4 816.8 1466.7 C 832.1 1464.6 859.1 1466.2 871.2 1452.6 C 888.8 1450.2 917.5 1452.3 931.3 1435.3 C 941.7 1423.5 936.5 1402.6 933.0 1388.4 C 930.3 1377.0 931.3 1380.1 929.8 1372.5 C 929.0 1367.5 924.3 1364.1 919.2 1364.9 C 914.2 1365.7 910.8 1370.5 911.6 1375.5 L 912.7 1382.1 C 914.7 1393.7 922.5 1415.0 917.1 1423.5 C 917.0 1423.5 917.0 1423.6 917.0 1423.6 C 909.1 1433.6 880.5 1432.3 869.4 1434.2 C 723.1 1454.5 558.2 1465.6 556.9 1465.7 C 536.7 1467.5 527.2 1467.5 523.4 1426.5 C 519.4 1379.6 510.0 1322.3 493.1 1048.9 C 489.9 996.1 487.7 990.1 499.5 987.0 C 506.2 985.3 513.5 984.6 521.2 983.8 C 536.9 982.1 535.6 982.0 555.1 978.4 C 554.3 981.4 553.3 984.0 551.8 985.7 C 550.7 987.1 549.8 988.2 545.6 985.4 C 541.3 982.6 535.6 983.8 532.8 988.1 C 530.0 992.3 531.2 998.0 535.4 1000.8 C 552.0 1011.8 570.8 1004.2 574.6 975.0 C 595.4 971.4 609.2 969.2 637.4 965.7 C 634.4 973.8 632.2 972.8 628.6 970.4 C 624.3 967.6 618.6 968.8 615.8 973.1 C 613.0 977.3 614.2 983.0 618.4 985.8 C 634.3 996.3 652.2 989.8 657.1 963.3 C 692.5 959.3 720.2 957.3 721.1 957.3 C 720.3 960.2 719.2 962.7 717.8 964.5 C 716.7 965.9 715.8 967.0 711.6 964.2 C 707.3 961.4 701.6 962.6 698.8 966.8 C 696.0 971.1 697.2 976.8 701.4 979.6 C 717.3 990.1 735.6 983.6 740.2 956.1 C 769.4 954.3 786.4 953.7 804.5 953.3 C 803.7 956.8 802.5 959.8 800.8 961.9 C 799.7 963.3 798.8 964.4 794.6 961.6 C 790.3 958.8 784.6 960.0 781.8 964.2 C 779.0 968.5 780.1 974.2 784.4 977.0 C 800.4 987.6 818.8 981.0 823.3 953.0 C 828.5 952.9 833.7 952.8 838.9 952.7 C 858.0 952.4 859.3 960.4 859.8 963.7 C 864.1 991.4 860.1 985.8 875.8 1122.1 C 876.4 1127.1 881.1 1130.7 886.1 1130.2 C 891.1 1129.6 894.8 1125.0 894.2 1119.9 C 878.6 984.8 882.7 990.9 878.1 960.9 C 876.5 950.9 869.7 934.2 838.8 934.3 C 833.8 934.3 828.8 934.4 823.8 934.5 C 822.7 923.8 819.2 913.9 813.4 908.2 C 803.9 898.8 789.2 897.3 779.2 904.8 C 770.8 911.1 766.3 922.6 766.9 936.1 C 758.1 936.5 749.5 937.0 740.8 937.5 C 739.8 926.7 736.3 916.6 730.4 910.8 C 720.9 901.4 706.2 899.9 696.2 907.4 C 687.1 914.2 682.6 927.0 684.1 941.9 C 675.3 942.8 666.6 943.6 657.9 944.6 C 657.0 933.5 653.4 923.0 647.4 917.0 C 637.9 907.6 623.2 906.1 613.2 913.6 C 604.0 920.5 599.5 933.7 601.1 948.8 C 601.2 949.9 601.6 950.9 602.1 951.9 C 599.1 952.3 596.5 952.5 574.5 956.3 C 573.2 946.4 569.8 937.4 564.4 932.0 C 554.9 922.6 540.2 921.1 530.2 928.6 C 521.0 935.5 516.5 948.7 518.1 963.9 C 518.2 964.4 518.5 964.9 518.6 965.5 C 498.1 967.6 477.7 969.2 473.1 991.3 C 461.9 1000.1 464.4 1012.3 462.4 1080.0 C 460.0 1164.9 458.6 1272.8 461.6 1445.7 Z M 790.2 919.6 C 793.3 917.3 797.7 918.7 800.4 921.3 C 803.0 923.9 804.7 929.0 805.4 934.8 C 803.0 934.8 789.6 935.3 785.4 935.4 C 785.1 928.4 786.9 922.0 790.2 919.6 Z M 707.3 922.2 C 710.3 919.9 714.7 921.3 717.4 923.9 C 720.2 926.7 721.9 932.4 722.5 938.7 C 721.4 938.8 708.0 939.8 702.5 940.3 C 701.6 932.3 703.6 924.9 707.3 922.2 Z M 624.3 928.4 C 627.3 926.2 631.7 927.5 634.4 930.1 C 637.5 933.2 639.2 939.7 639.6 946.8 C 632.8 947.7 626.0 948.5 619.2 949.4 C 619.4 948.6 619.6 947.7 619.5 946.8 C 618.6 938.7 620.6 931.2 624.3 928.4 Z M 541.3 943.4 C 544.3 941.2 548.8 942.5 551.4 945.1 C 554.1 947.8 555.8 953.3 556.5 959.4 C 550.1 960.6 543.5 961.8 536.4 963.2 C 536.4 962.7 536.5 962.3 536.5 961.8 C 535.6 953.7 537.6 946.2 541.3 943.4 Z M 541.3 943.4 '/><path fill='white' d='M 761.7 1062.5 L 770.8 1042.6 C 773.0 1038.0 771.0 1032.5 766.3 1030.4 C 761.7 1028.2 756.2 1030.2 754.1 1034.9 L 744.9 1054.7 C 742.8 1059.4 744.8 1064.9 749.5 1067.0 C 754.0 1069.1 759.5 1067.1 761.7 1062.5 Z M 761.7 1062.5 '/><path fill='white' d='M 805.1 1106.9 L 822.6 1096.6 C 827.0 1094.0 828.5 1088.4 825.9 1084.0 C 823.3 1079.6 817.6 1078.1 813.2 1080.7 L 795.7 1091.0 C 791.3 1093.6 789.9 1099.3 792.5 1103.6 C 795.1 1108.1 800.7 1109.5 805.1 1106.9 Z M 805.1 1106.9 '/><path fill='white' d='M 686.2 1059.3 C 691.2 1059.0 695.1 1054.6 694.8 1049.6 L 693.4 1026.1 C 693.1 1021.0 688.8 1017.1 683.6 1017.4 C 678.5 1017.8 674.6 1022.1 674.9 1027.2 L 676.4 1050.7 C 676.7 1055.5 680.8 1059.6 686.2 1059.3 Z M 686.2 1059.3 '/><path fill='white' d='M 626.5 1077.5 C 630.2 1074.0 630.4 1068.2 626.9 1064.5 L 611.1 1047.6 C 607.6 1043.8 601.8 1043.6 598.1 1047.1 C 594.3 1050.6 594.1 1056.5 597.6 1060.2 L 613.4 1077.1 C 616.9 1080.8 622.8 1081.0 626.5 1077.5 Z M 626.5 1077.5 '/><path fill='white' d='M 583.9 1112.1 L 563.7 1106.7 C 558.8 1105.4 553.7 1108.4 552.4 1113.3 C 551.1 1118.2 554.0 1123.3 559.0 1124.6 L 579.1 1129.9 C 591.1 1133.1 595.5 1115.2 583.9 1112.1 Z M 583.9 1112.1 '/><path fill='white' d='M 577.1 1314.8 L 623.3 1311.2 C 628.4 1310.8 632.2 1306.4 631.8 1301.3 C 631.4 1296.2 626.9 1292.4 621.8 1292.8 L 575.6 1296.4 C 570.5 1296.8 566.7 1301.3 567.1 1306.3 C 567.5 1311.3 571.9 1315.2 577.1 1314.8 Z M 577.1 1314.8 '/><path fill='white' d='M 583.0 1360.1 L 652.0 1353.9 C 657.1 1353.4 660.8 1348.9 660.3 1343.9 C 659.9 1338.8 655.5 1335.0 650.3 1335.5 L 581.3 1341.7 C 576.2 1342.2 572.5 1346.7 572.9 1351.8 C 573.4 1356.9 578.0 1360.6 583.0 1360.1 Z M 583.0 1360.1 '/><path fill='white' d='M 771.8 1207.7 C 787.6 1183.0 790.0 1150.8 778.1 1123.7 C 753.0 1067.0 678.4 1051.1 631.3 1093.9 C 605.6 1117.3 593.7 1156.2 603.1 1186.5 C 609.0 1205.6 621.4 1222.2 638.2 1233.3 C 646.9 1239.1 656.4 1243.1 661.9 1249.5 C 667.0 1255.4 666.5 1262.5 669.7 1268.3 C 666.8 1274.4 666.4 1282.6 670.6 1289.3 C 665.9 1301.5 673.6 1314.6 685.8 1316.9 C 705.0 1320.6 722.9 1319.2 742.0 1312.0 C 753.3 1307.8 758.5 1292.5 750.6 1281.2 C 752.8 1274.3 751.1 1267.2 747.2 1261.8 C 748.6 1258.6 748.7 1255.4 748.7 1253.0 C 748.8 1237.6 762.8 1221.7 771.8 1207.7 Z M 648.4 1217.9 C 635.4 1209.3 625.3 1195.8 620.7 1181.0 C 613.5 1157.7 623.4 1126.1 643.7 1107.6 C 681.4 1073.4 741.1 1085.8 761.2 1131.2 C 770.5 1152.3 768.5 1178.5 756.2 1197.7 C 748.3 1210.2 738.1 1221.8 732.9 1237.4 C 731.6 1241.7 729.9 1249.6 730.3 1253.8 C 728.0 1254.8 723.7 1255.2 719.3 1256.0 C 716.3 1238.6 713.6 1221.4 712.3 1204.4 C 721.1 1199.6 730.8 1190.3 733.0 1180.4 C 734.4 1173.7 732.4 1166.9 727.9 1162.5 C 716.7 1151.7 695.4 1158.7 693.4 1182.2 C 690.8 1173.7 687.4 1162.8 683.4 1157.9 C 679.5 1153.1 673.9 1150.5 668.3 1150.9 C 643.5 1152.7 645.3 1200.2 681.5 1208.7 C 685.3 1225.2 687.8 1241.9 688.9 1258.7 C 687.8 1258.8 686.8 1258.9 685.7 1259.0 C 684.6 1256.0 683.2 1245.9 675.9 1237.5 C 667.9 1228.1 656.9 1223.5 648.4 1217.9 Z M 712.2 1181.1 C 712.5 1179.3 713.3 1177.5 714.9 1176.5 C 714.5 1177.4 714.6 1178.2 712.2 1181.1 Z M 674.7 1184.2 C 671.7 1180.7 669.8 1176.1 670.1 1171.3 C 671.2 1173.5 673.9 1181.8 674.7 1184.2 Z M 735.4 1294.8 C 719.9 1300.5 705.2 1301.8 689.2 1298.8 C 688.7 1298.7 687.9 1297.9 687.7 1297.2 C 687.7 1296.9 687.7 1296.5 687.8 1295.7 C 692.2 1290.6 691.4 1284.2 686.3 1279.5 C 685.9 1278.8 685.9 1278.2 686.1 1277.5 C 701.1 1276.3 719.8 1275.2 732.7 1273.5 C 733.2 1274.7 733.2 1275.0 732.8 1276.1 C 729.3 1281.2 730.6 1286.2 732.9 1289.2 C 734.5 1291.4 736.0 1291.7 736.0 1293.1 C 736.0 1293.9 735.6 1294.5 735.4 1294.8 Z M 735.4 1294.8 '/><path fill='#ffb703' d='M 790.6 1321 C 786.2 1330.2 785.8 1339.8 785.5 1348.3 C 783.9 1384.6 775.0 1400.4 788.7 1409.6 C 801.5 1417.3 812.3 1407.5 817.7 1404.5 C 823.4 1401.0 818.7 1403.9 856.8 1380.2 C 878.8 1366.6 880.0 1355.2 887.1 1345.9 C 901.2 1323.0 1031.8 1108.4 1031.2 1109.4 C 1036.0 1101.3 1042.0 1091.3 1039.4 1077.2 C 1037.1 1066.2 1027.1 1059.6 1019.8 1054.7 C 1016.9 1052.9 1010.7 1047.6 995.4 1041.2 C 981.9 1035.4 972.7 1041.4 966.1 1047.2 C 961.3 1051.5 958.6 1057.7 956.3 1061.3 C 954.2 1064.7 792.2 1317.5 790.6 1321 Z M 817.4 1382.9 C 812.1 1380.6 811.1 1380.5 801.7 1374.2 L 803.3 1359.3 C 804.1 1351.0 803.7 1343.0 805.3 1335.4 C 822.0 1340.4 837.4 1350.2 848.9 1363.2 C 842.0 1367.6 835.4 1371.7 817.4 1382.9 Z M 862.4 1350.7 C 860.2 1348.1 857.8 1345.6 855.2 1343.3 L 906.2 1256.7 C 908.8 1252.3 907.4 1246.6 903.0 1244.0 C 898.6 1241.4 892.9 1242.9 890.3 1247.3 L 840.6 1331.8 C 832.1 1326.3 823.0 1321.8 813.5 1318.7 C 818.7 1311.3 909.6 1168.6 957.3 1094.0 C 992.1 1109.0 995.0 1120.7 1001.3 1122.9 C 950.5 1206.3 866.0 1345.5 862.4 1350.7 Z M 978.4 1061.0 C 983.5 1056.5 985.1 1056.9 988.2 1058.2 C 1000.8 1063.5 1007.3 1068.7 1009.5 1070.0 C 1013.7 1072.8 1020.5 1077.4 1021.2 1080.8 C 1022.8 1089.2 1018.1 1095.4 1010.7 1107.6 C 998.4 1094.0 982.2 1084.9 967.4 1078.3 L 971.9 1071.2 C 973.8 1068.2 976.5 1062.6 978.4 1061.0 Z M 978.4 1061.0 '/></g></svg></div><div class="sp-n">mellodii!</div><div class="sp-d"><i></i><i></i><i></i></div></div>
+<script>window.spAt=performance.now()</script>
+<header id="mtop"><button type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="mlogo">mellodii<i>_</i></div></header>
 <aside id="side">
  <button type="button" id="sx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="logo" aria-label="hobbiva"><svg class="lgm" viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><g transform="rotate(-8 22 22)"><rect x="4" y="6" width="32" height="32" rx="11" fill="var(--acc)"/><circle cx="15" cy="20" r="2.6" fill="var(--onacc,#fff)"/><circle cx="26" cy="20" r="2.6" fill="var(--onacc,#fff)"/><path d="M13 27Q20.5 34 28 27" fill="none" stroke="var(--onacc,#fff)" stroke-width="3" stroke-linecap="round"/></g><path class="lgs1" d="M37 3l1.9 4.1 4.1 1.9-4.1 1.9L37 15l-1.9-4.1L31 9l4.1-1.9z" fill="var(--acc)"/><circle class="lgs2" cx="6" cy="6" r="2.4" fill="color-mix(in srgb,var(--acc) 55%,var(--panel))"/><circle class="lgs3" cx="40" cy="30" r="2" fill="color-mix(in srgb,var(--acc) 55%,var(--panel))"/></svg><span class="lgw"><b class="lg0" aria-hidden="true">h</b><b class="lg1" aria-hidden="true">o</b><b class="lg2" aria-hidden="true">b</b><b class="lg3" aria-hidden="true">b</b><b class="lg4" aria-hidden="true">i</b><b class="lg5" aria-hidden="true">v</b><b class="lg6" aria-hidden="true">a</b><i aria-hidden="true">!</i><svg class="lgq" viewBox="0 0 70 8" width="70" height="8" aria-hidden="true"><path d="M2 4Q7 0 12 4T22 4T32 4T42 4T52 4T62 4" fill="none" stroke="color-mix(in srgb,var(--acc) 60%,var(--panel))" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
+ <div class="logo" aria-label="mellodii"><svg class="lgm" viewBox="460 900 580 600" width="36" height="37" aria-hidden="true"><path fill="var(--ink)" d="M 461.6 1445.7 C 462.0 1463.4 460.6 1490.7 479.4 1498.2 C 486.8 1501.1 489.7 1500.4 552.2 1495.5 C 648.1 1487.9 733.5 1478.4 816.8 1466.7 C 832.1 1464.6 859.1 1466.2 871.2 1452.6 C 888.8 1450.2 917.5 1452.3 931.3 1435.3 C 941.7 1423.5 936.5 1402.6 933.0 1388.4 C 930.3 1377.0 931.3 1380.1 929.8 1372.5 C 929.0 1367.5 924.3 1364.1 919.2 1364.9 C 914.2 1365.7 910.8 1370.5 911.6 1375.5 L 912.7 1382.1 C 914.7 1393.7 922.5 1415.0 917.1 1423.5 C 917.0 1423.5 917.0 1423.6 917.0 1423.6 C 909.1 1433.6 880.5 1432.3 869.4 1434.2 C 723.1 1454.5 558.2 1465.6 556.9 1465.7 C 536.7 1467.5 527.2 1467.5 523.4 1426.5 C 519.4 1379.6 510.0 1322.3 493.1 1048.9 C 489.9 996.1 487.7 990.1 499.5 987.0 C 506.2 985.3 513.5 984.6 521.2 983.8 C 536.9 982.1 535.6 982.0 555.1 978.4 C 554.3 981.4 553.3 984.0 551.8 985.7 C 550.7 987.1 549.8 988.2 545.6 985.4 C 541.3 982.6 535.6 983.8 532.8 988.1 C 530.0 992.3 531.2 998.0 535.4 1000.8 C 552.0 1011.8 570.8 1004.2 574.6 975.0 C 595.4 971.4 609.2 969.2 637.4 965.7 C 634.4 973.8 632.2 972.8 628.6 970.4 C 624.3 967.6 618.6 968.8 615.8 973.1 C 613.0 977.3 614.2 983.0 618.4 985.8 C 634.3 996.3 652.2 989.8 657.1 963.3 C 692.5 959.3 720.2 957.3 721.1 957.3 C 720.3 960.2 719.2 962.7 717.8 964.5 C 716.7 965.9 715.8 967.0 711.6 964.2 C 707.3 961.4 701.6 962.6 698.8 966.8 C 696.0 971.1 697.2 976.8 701.4 979.6 C 717.3 990.1 735.6 983.6 740.2 956.1 C 769.4 954.3 786.4 953.7 804.5 953.3 C 803.7 956.8 802.5 959.8 800.8 961.9 C 799.7 963.3 798.8 964.4 794.6 961.6 C 790.3 958.8 784.6 960.0 781.8 964.2 C 779.0 968.5 780.1 974.2 784.4 977.0 C 800.4 987.6 818.8 981.0 823.3 953.0 C 828.5 952.9 833.7 952.8 838.9 952.7 C 858.0 952.4 859.3 960.4 859.8 963.7 C 864.1 991.4 860.1 985.8 875.8 1122.1 C 876.4 1127.1 881.1 1130.7 886.1 1130.2 C 891.1 1129.6 894.8 1125.0 894.2 1119.9 C 878.6 984.8 882.7 990.9 878.1 960.9 C 876.5 950.9 869.7 934.2 838.8 934.3 C 833.8 934.3 828.8 934.4 823.8 934.5 C 822.7 923.8 819.2 913.9 813.4 908.2 C 803.9 898.8 789.2 897.3 779.2 904.8 C 770.8 911.1 766.3 922.6 766.9 936.1 C 758.1 936.5 749.5 937.0 740.8 937.5 C 739.8 926.7 736.3 916.6 730.4 910.8 C 720.9 901.4 706.2 899.9 696.2 907.4 C 687.1 914.2 682.6 927.0 684.1 941.9 C 675.3 942.8 666.6 943.6 657.9 944.6 C 657.0 933.5 653.4 923.0 647.4 917.0 C 637.9 907.6 623.2 906.1 613.2 913.6 C 604.0 920.5 599.5 933.7 601.1 948.8 C 601.2 949.9 601.6 950.9 602.1 951.9 C 599.1 952.3 596.5 952.5 574.5 956.3 C 573.2 946.4 569.8 937.4 564.4 932.0 C 554.9 922.6 540.2 921.1 530.2 928.6 C 521.0 935.5 516.5 948.7 518.1 963.9 C 518.2 964.4 518.5 964.9 518.6 965.5 C 498.1 967.6 477.7 969.2 473.1 991.3 C 461.9 1000.1 464.4 1012.3 462.4 1080.0 C 460.0 1164.9 458.6 1272.8 461.6 1445.7 Z M 790.2 919.6 C 793.3 917.3 797.7 918.7 800.4 921.3 C 803.0 923.9 804.7 929.0 805.4 934.8 C 803.0 934.8 789.6 935.3 785.4 935.4 C 785.1 928.4 786.9 922.0 790.2 919.6 Z M 707.3 922.2 C 710.3 919.9 714.7 921.3 717.4 923.9 C 720.2 926.7 721.9 932.4 722.5 938.7 C 721.4 938.8 708.0 939.8 702.5 940.3 C 701.6 932.3 703.6 924.9 707.3 922.2 Z M 624.3 928.4 C 627.3 926.2 631.7 927.5 634.4 930.1 C 637.5 933.2 639.2 939.7 639.6 946.8 C 632.8 947.7 626.0 948.5 619.2 949.4 C 619.4 948.6 619.6 947.7 619.5 946.8 C 618.6 938.7 620.6 931.2 624.3 928.4 Z M 541.3 943.4 C 544.3 941.2 548.8 942.5 551.4 945.1 C 554.1 947.8 555.8 953.3 556.5 959.4 C 550.1 960.6 543.5 961.8 536.4 963.2 C 536.4 962.7 536.5 962.3 536.5 961.8 C 535.6 953.7 537.6 946.2 541.3 943.4 Z M 541.3 943.4 "/><path fill="var(--ink)" d="M 761.7 1062.5 L 770.8 1042.6 C 773.0 1038.0 771.0 1032.5 766.3 1030.4 C 761.7 1028.2 756.2 1030.2 754.1 1034.9 L 744.9 1054.7 C 742.8 1059.4 744.8 1064.9 749.5 1067.0 C 754.0 1069.1 759.5 1067.1 761.7 1062.5 Z M 761.7 1062.5 "/><path fill="var(--ink)" d="M 805.1 1106.9 L 822.6 1096.6 C 827.0 1094.0 828.5 1088.4 825.9 1084.0 C 823.3 1079.6 817.6 1078.1 813.2 1080.7 L 795.7 1091.0 C 791.3 1093.6 789.9 1099.3 792.5 1103.6 C 795.1 1108.1 800.7 1109.5 805.1 1106.9 Z M 805.1 1106.9 "/><path fill="var(--ink)" d="M 686.2 1059.3 C 691.2 1059.0 695.1 1054.6 694.8 1049.6 L 693.4 1026.1 C 693.1 1021.0 688.8 1017.1 683.6 1017.4 C 678.5 1017.8 674.6 1022.1 674.9 1027.2 L 676.4 1050.7 C 676.7 1055.5 680.8 1059.6 686.2 1059.3 Z M 686.2 1059.3 "/><path fill="var(--ink)" d="M 626.5 1077.5 C 630.2 1074.0 630.4 1068.2 626.9 1064.5 L 611.1 1047.6 C 607.6 1043.8 601.8 1043.6 598.1 1047.1 C 594.3 1050.6 594.1 1056.5 597.6 1060.2 L 613.4 1077.1 C 616.9 1080.8 622.8 1081.0 626.5 1077.5 Z M 626.5 1077.5 "/><path fill="var(--ink)" d="M 583.9 1112.1 L 563.7 1106.7 C 558.8 1105.4 553.7 1108.4 552.4 1113.3 C 551.1 1118.2 554.0 1123.3 559.0 1124.6 L 579.1 1129.9 C 591.1 1133.1 595.5 1115.2 583.9 1112.1 Z M 583.9 1112.1 "/><path fill="var(--ink)" d="M 577.1 1314.8 L 623.3 1311.2 C 628.4 1310.8 632.2 1306.4 631.8 1301.3 C 631.4 1296.2 626.9 1292.4 621.8 1292.8 L 575.6 1296.4 C 570.5 1296.8 566.7 1301.3 567.1 1306.3 C 567.5 1311.3 571.9 1315.2 577.1 1314.8 Z M 577.1 1314.8 "/><path fill="var(--ink)" d="M 583.0 1360.1 L 652.0 1353.9 C 657.1 1353.4 660.8 1348.9 660.3 1343.9 C 659.9 1338.8 655.5 1335.0 650.3 1335.5 L 581.3 1341.7 C 576.2 1342.2 572.5 1346.7 572.9 1351.8 C 573.4 1356.9 578.0 1360.6 583.0 1360.1 Z M 583.0 1360.1 "/><path fill="var(--ink)" d="M 771.8 1207.7 C 787.6 1183.0 790.0 1150.8 778.1 1123.7 C 753.0 1067.0 678.4 1051.1 631.3 1093.9 C 605.6 1117.3 593.7 1156.2 603.1 1186.5 C 609.0 1205.6 621.4 1222.2 638.2 1233.3 C 646.9 1239.1 656.4 1243.1 661.9 1249.5 C 667.0 1255.4 666.5 1262.5 669.7 1268.3 C 666.8 1274.4 666.4 1282.6 670.6 1289.3 C 665.9 1301.5 673.6 1314.6 685.8 1316.9 C 705.0 1320.6 722.9 1319.2 742.0 1312.0 C 753.3 1307.8 758.5 1292.5 750.6 1281.2 C 752.8 1274.3 751.1 1267.2 747.2 1261.8 C 748.6 1258.6 748.7 1255.4 748.7 1253.0 C 748.8 1237.6 762.8 1221.7 771.8 1207.7 Z M 648.4 1217.9 C 635.4 1209.3 625.3 1195.8 620.7 1181.0 C 613.5 1157.7 623.4 1126.1 643.7 1107.6 C 681.4 1073.4 741.1 1085.8 761.2 1131.2 C 770.5 1152.3 768.5 1178.5 756.2 1197.7 C 748.3 1210.2 738.1 1221.8 732.9 1237.4 C 731.6 1241.7 729.9 1249.6 730.3 1253.8 C 728.0 1254.8 723.7 1255.2 719.3 1256.0 C 716.3 1238.6 713.6 1221.4 712.3 1204.4 C 721.1 1199.6 730.8 1190.3 733.0 1180.4 C 734.4 1173.7 732.4 1166.9 727.9 1162.5 C 716.7 1151.7 695.4 1158.7 693.4 1182.2 C 690.8 1173.7 687.4 1162.8 683.4 1157.9 C 679.5 1153.1 673.9 1150.5 668.3 1150.9 C 643.5 1152.7 645.3 1200.2 681.5 1208.7 C 685.3 1225.2 687.8 1241.9 688.9 1258.7 C 687.8 1258.8 686.8 1258.9 685.7 1259.0 C 684.6 1256.0 683.2 1245.9 675.9 1237.5 C 667.9 1228.1 656.9 1223.5 648.4 1217.9 Z M 712.2 1181.1 C 712.5 1179.3 713.3 1177.5 714.9 1176.5 C 714.5 1177.4 714.6 1178.2 712.2 1181.1 Z M 674.7 1184.2 C 671.7 1180.7 669.8 1176.1 670.1 1171.3 C 671.2 1173.5 673.9 1181.8 674.7 1184.2 Z M 735.4 1294.8 C 719.9 1300.5 705.2 1301.8 689.2 1298.8 C 688.7 1298.7 687.9 1297.9 687.7 1297.2 C 687.7 1296.9 687.7 1296.5 687.8 1295.7 C 692.2 1290.6 691.4 1284.2 686.3 1279.5 C 685.9 1278.8 685.9 1278.2 686.1 1277.5 C 701.1 1276.3 719.8 1275.2 732.7 1273.5 C 733.2 1274.7 733.2 1275.0 732.8 1276.1 C 729.3 1281.2 730.6 1286.2 732.9 1289.2 C 734.5 1291.4 736.0 1291.7 736.0 1293.1 C 736.0 1293.9 735.6 1294.5 735.4 1294.8 Z M 735.4 1294.8 "/><path fill="var(--acc)" d="M 790.6 1321 C 786.2 1330.2 785.8 1339.8 785.5 1348.3 C 783.9 1384.6 775.0 1400.4 788.7 1409.6 C 801.5 1417.3 812.3 1407.5 817.7 1404.5 C 823.4 1401.0 818.7 1403.9 856.8 1380.2 C 878.8 1366.6 880.0 1355.2 887.1 1345.9 C 901.2 1323.0 1031.8 1108.4 1031.2 1109.4 C 1036.0 1101.3 1042.0 1091.3 1039.4 1077.2 C 1037.1 1066.2 1027.1 1059.6 1019.8 1054.7 C 1016.9 1052.9 1010.7 1047.6 995.4 1041.2 C 981.9 1035.4 972.7 1041.4 966.1 1047.2 C 961.3 1051.5 958.6 1057.7 956.3 1061.3 C 954.2 1064.7 792.2 1317.5 790.6 1321 Z M 817.4 1382.9 C 812.1 1380.6 811.1 1380.5 801.7 1374.2 L 803.3 1359.3 C 804.1 1351.0 803.7 1343.0 805.3 1335.4 C 822.0 1340.4 837.4 1350.2 848.9 1363.2 C 842.0 1367.6 835.4 1371.7 817.4 1382.9 Z M 862.4 1350.7 C 860.2 1348.1 857.8 1345.6 855.2 1343.3 L 906.2 1256.7 C 908.8 1252.3 907.4 1246.6 903.0 1244.0 C 898.6 1241.4 892.9 1242.9 890.3 1247.3 L 840.6 1331.8 C 832.1 1326.3 823.0 1321.8 813.5 1318.7 C 818.7 1311.3 909.6 1168.6 957.3 1094.0 C 992.1 1109.0 995.0 1120.7 1001.3 1122.9 C 950.5 1206.3 866.0 1345.5 862.4 1350.7 Z M 978.4 1061.0 C 983.5 1056.5 985.1 1056.9 988.2 1058.2 C 1000.8 1063.5 1007.3 1068.7 1009.5 1070.0 C 1013.7 1072.8 1020.5 1077.4 1021.2 1080.8 C 1022.8 1089.2 1018.1 1095.4 1010.7 1107.6 C 998.4 1094.0 982.2 1084.9 967.4 1078.3 L 971.9 1071.2 C 973.8 1068.2 976.5 1062.6 978.4 1061.0 Z M 978.4 1061.0 "/></svg><span class="lgw"><b class="lg0" aria-hidden="true">m</b><b class="lg1" aria-hidden="true">e</b><b class="lg2" aria-hidden="true">l</b><b class="lg3" aria-hidden="true">l</b><b class="lg4" aria-hidden="true">o</b><b class="lg5" aria-hidden="true">d</b><b class="lg6" aria-hidden="true">i</b><b class="lg7" aria-hidden="true">i</b><i aria-hidden="true">!</i><svg class="lgq" viewBox="0 0 70 8" width="70" height="8" aria-hidden="true"><path d="M2 4Q7 0 12 4T22 4T32 4T42 4T52 4T62 4" fill="none" stroke="color-mix(in srgb,var(--acc) 60%,var(--panel))" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
  <button class="prof" id="prof" aria-label="Open profile"></button>
  <div class="pb" id="pb" hidden></div>
  <nav class="navs" id="navs" aria-label="Main">
@@ -2803,7 +2840,7 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
   </nav>
   <div class="sbody" id="sbody">
    <section id="sec-dash" class="on">
-    <div class="shd"><h3>Dashboard &amp; features</h3><p>Choose how much hobbiva shows you, then fine-tune individual pages and features. Your data is always kept, even for things you switch off.</p></div>
+    <div class="shd"><h3>Dashboard &amp; features</h3><p>Choose how much mellodii shows you, then fine-tune individual pages and features. Your data is always kept, even for things you switch off.</p></div>
     <div class="sstat" id="dashsum" aria-live="polite"></div>
     <div class="sgrid">
      <div class="sc wide">
@@ -3041,7 +3078,7 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
     <p class="mini" style="padding:6px 0 0">Press C anywhere to jot a thought down. New items go to a Tasks inbox you can sort later.</p>
     <label class="row" style="gap:8px;margin:18px 0 0;color:var(--ink);cursor:pointer"><input type="checkbox" id="adNg" style="width:auto;margin:0"> Gentle reminders</label>
     <div class="g2" style="grid-template-columns:repeat(3,1fr)"><div><label for="adT0">Morning</label><input type="time" id="adT0"></div><div><label for="adT1">Afternoon</label><input type="time" id="adT1"></div><div><label for="adT2">Evening</label><input type="time" id="adT2"></div></div>
-    <p class="mini" style="padding:6px 0 0">Leave a time empty to skip it. Reminders are short and kind, and only appear while hobbiva is open in a tab.</p>
+    <p class="mini" style="padding:6px 0 0">Leave a time empty to skip it. Reminders are short and kind, and only appear while mellodii is open in a tab.</p>
     <div class="row" style="margin-top:10px;gap:8px"><button class="btn ghost sm" id="adNt" type="button">Allow notifications</button><button class="btn ghost sm" id="adTest" type="button">Send a test</button></div>
     <p class="mini" id="adNs" style="padding:6px 0 0"></p>
    </section>
@@ -3079,7 +3116,7 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
      </div>
      <div class="sc">
       <h4>Storage</h4>
-      <p class="sd">Roughly how full this browser's storage is for hobbiva.</p>
+      <p class="sd">Roughly how full this browser's storage is for mellodii.</p>
       <div class="meter" id="dmeter" role="img" aria-label="Browser storage used"><i></i></div>
       <p class="mini sdn" id="dmeterl" style="padding-top:6px">Checking…</p>
       <div class="sl" style="margin-top:14px">GIF storage</div>
@@ -3122,7 +3159,7 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
      </div>
      <div class="sc">
       <h4>Import from CSV</h4>
-      <p class="sd">Choose one or more CSV files, or a .zip of them. hobbiva works out what each file holds, and you see a preview before anything changes. Download the examples to see the columns.</p>
+      <p class="sd">Choose one or more CSV files, or a .zip of them. mellodii works out what each file holds, and you see a preview before anything changes. Download the examples to see the columns.</p>
       <button class="btn ghost" id="csvim" type="button">Choose files…</button>
       <input type="file" id="csvf" accept=".csv,.zip,text/csv,application/zip" multiple hidden>
       <p class="mini" id="csvmsg" role="status" aria-live="polite" style="padding:8px 0 0"></p>
@@ -3142,9 +3179,9 @@ body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:
    <section id="sec-legal">
     <h3>Privacy &amp; terms</h3>
     <label>Privacy</label>
-    <p class="mini" style="padding:6px 0 0">hobbiva does not collect, track or share any data. There are no accounts, no analytics and no servers. Everything you enter (habits, tasks, journal entries, images and settings) is stored locally in this browser and never leaves your device. Clearing your browser data erases it, so use Export in the Data section to keep a backup.</p>
+    <p class="mini" style="padding:6px 0 0">mellodii does not collect, track or share any data. There are no accounts, no analytics and no servers. Everything you enter (habits, tasks, journal entries, images and settings) is stored locally in this browser and never leaves your device. Clearing your browser data erases it, so use Export in the Data section to keep a backup.</p>
     <label>Terms &amp; licence</label>
-    <p class="mini" style="padding:6px 0 0">© 2026 hobbiva. All rights reserved. This app, including its design, code and content, is protected by copyright. You may use it for your own personal tracking, but you may not copy, reproduce, modify, redistribute, sell or sublicense it, in whole or in part, without written permission.</p>
+    <p class="mini" style="padding:6px 0 0">© 2026 mellodii. All rights reserved. This app, including its design, code and content, is protected by copyright. You may use it for your own personal tracking, but you may not copy, reproduce, modify, redistribute, sell or sublicense it, in whole or in part, without written permission.</p>
     <p class="mini" style="padding:6px 0 0">The app is provided “as is”, without warranty of any kind. You use it at your own risk, and the authors are not liable for any loss of data.</p>
    </section>
   </div>
@@ -3360,7 +3397,7 @@ function uiAsk(o){const run=()=>new Promise(res=>{let d=document.getElementById(
  let val=false;d.onclick=e=>{const b=e.target.closest&&e.target.closest("[data-u]");if(b){val=b.dataset.u==="1";d.close()}};d.onclose=()=>{d.onclose=null;res(val)};
  d.showModal();const f=d.querySelector(o.danger?'[data-u="0"]':'[data-u="1"]');if(f)f.focus()});
  const p=uiTail.then(run);uiTail=p.catch(()=>{});return p}
-function uiAlert(m,t){m=String(m);t=t||(/storage is full|Not enough browser storage/i.test(m)?"Storage full":/limit for this|too large|limited to/i.test(m)?"File too large":/not a valid|not a Hobbiva|could not be read|couldn.t read|could not be used|not a usable|couldn.t be found/i.test(m)?"Couldn’t use that file":/up to \d+ titles/i.test(m)?"Limit reached":/^No (picture|cover)/i.test(m)?"Nothing to download":/^Freed|^Nothing to clean/i.test(m)?"GIF storage":"Heads up");return uiAsk({title:t,msg:m,ok:"OK"})}
+function uiAlert(m,t){m=String(m);t=t||(/storage is full|Not enough browser storage/i.test(m)?"Storage full":/limit for this|too large|limited to/i.test(m)?"File too large":/not a valid|not a Mellodii|could not be read|couldn.t read|could not be used|not a usable|couldn.t be found/i.test(m)?"Couldn’t use that file":/up to \d+ titles/i.test(m)?"Limit reached":/^No (picture|cover)/i.test(m)?"Nothing to download":/^Freed|^Nothing to clean/i.test(m)?"GIF storage":"Heads up");return uiAsk({title:t,msg:m,ok:"OK"})}
 function uiConfirm(m,o){m=String(m);o=o||{};const dm=/\b(Delete|Remove|Discard|Reset|Replace)/i.exec(m);let ok=o.ok;
  if(!ok)ok=/Continue\?/.test(m)?"Continue":dm?dm[1][0].toUpperCase()+dm[1].slice(1).toLowerCase():/^Add\b/.test(m)?"Add":"Confirm";
  return uiAsk({title:o.title||(dm?"Are you sure?":"Please confirm"),msg:m,ok,cancel:true,danger:o.danger!==undefined?o.danger:!!dm})}
@@ -3612,7 +3649,7 @@ function gsuCardInner(){
  const dn=L.filter(x=>x.done).length,all=dn===L.length,nx=L.find(x=>!x.done),
   arr='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
  return `<div class="card tcard gsu-card"><div class="row between wrap" style="margin-bottom:4px"><h2 style="margin:0">Get started</h2><div class="row" style="gap:10px"><span class="mini gsu-cnt" style="padding:0">${dn} of ${L.length} done</span><button type="button" class="btn ghost sm" data-gsuhide="1" title="Hide this card. You can bring it back from the Guide.">${all?"All done, hide":"Hide"}</button></div></div>`+
-  `<p class="mini" style="padding:0 0 4px">${all?"You have done every setup step. Nice work.":"Press a step and hobbiva takes you to the right page and points at the button."}</p>`+
+  `<p class="mini" style="padding:0 0 4px">${all?"You have done every setup step. Nice work.":"Press a step and mellodii takes you to the right page and points at the button."}</p>`+
   `<div class="gsu-bar" role="img" aria-label="${dn} of ${L.length} steps done"><i style="width:${Math.round(dn/L.length*100)}%"></i></div>`+
   `<div class="gsu-list">${L.map(x=>`<button type="button" class="gsu-row${x.done?" ok":""}${nx===x?" nx":""}" data-gsu="${x.id}"><span class="gsu-dot">${x.done?sv("check",12,3.5):""}</span><span class="gsu-t">${x.t}<small>${x.sub}</small></span>${nx===x?'<span class="gsu-next">Next</span>':""}${arr}</button>`).join("")}</div></div>`}
 var gsuOpen=false;
@@ -3679,7 +3716,7 @@ function gsuWelcome(force){
  w.innerHTML='<div class="gsu-hole"></div><div class="gsu-pop"><b id="gsu-wt">Hey, you are new here!</b><p>Let’s get streak-ing. Your Get started checklist is right here. Work through it in any order.</p><div class="gsu-wa"><button type="button" class="btn ghost sm" data-gsuw="skip">Skip</button><button type="button" class="btn" data-gsuw="go">Let’s go</button></div></div>';
  document.body.appendChild(w);
  const hole=w.querySelector(".gsu-hole"),pop=w.querySelector(".gsu-pop"),go=w.querySelector('[data-gsuw="go"]'),skip=w.querySelector('[data-gsuw="skip"]');let raf=0;
- const done=spot=>{if(!spot){gsuOpen=false;const x=document.querySelector(".gsu-fab-w");if(x)x.classList.remove("open")}cancelAnimationFrame(raf);document.removeEventListener("keydown",kd,true);w.remove();if(spot)setTimeout(()=>gsuSpot([[".gsu-row.nx","Start here. Press it and hobbiva shows you where to go"]]),60)},
+ const done=spot=>{if(!spot){gsuOpen=false;const x=document.querySelector(".gsu-fab-w");if(x)x.classList.remove("open")}cancelAnimationFrame(raf);document.removeEventListener("keydown",kd,true);w.remove();if(spot)setTimeout(()=>gsuSpot([[".gsu-row.nx","Start here. Press it and mellodii shows you where to go"]]),60)},
  kd=e=>{if(e.key==="Escape"){e.preventDefault();done(false)}else if(e.key==="Tab"){e.preventDefault();(document.activeElement===go?skip:go).focus()}};
  w.addEventListener("click",e=>{const b=e.target.closest("[data-gsuw]");if(b)done(b.dataset.gsuw==="go")});
  document.addEventListener("keydown",kd,true);
@@ -3871,6 +3908,7 @@ let hsel="";try{const v=localStorage.getItem("streaks-hcat");if(typeof v==="stri
 let hnotes=false;const NOTEK="@notes";
 const hvis=L=>hsel?L.filter(h=>hcat(h)===hsel):L;
 const hsave=()=>{try{localStorage.setItem("streaks-hcat",hsel)}catch(x){}};
+const NBbare=()=>NB("","").replace('class="nbar"','class="nbar nbbare"');
 function htabs(){const AL=AH(),T=[["","All",AL.length],...S.cats.map(c=>[c,c,AL.filter(h=>hcat(h)===c).length])];
  if(AL.some(h=>hcat(h)===UNC))T.push([UNC,UNC,AL.filter(h=>hcat(h)===UNC).length]);
  T.push([NOTEK,"Check-in notes",nfRows().length]);const cu=hnotes?T[T.length-1]:(T.find(x=>x[0]===hsel)||T[0]),isOn=k=>k===NOTEK?hnotes:(!hnotes&&k===hsel);
@@ -4104,7 +4142,7 @@ function drawTitles(){ptits=ptits.filter(id=>titleOf(id)).slice(0,TMAX);
  const ok=TIT.filter(t=>t.ok()),L=TIT.length-ok.length,
  btn=t=>{const i=ptits.indexOf(t.id);return `<button type="button" class="ttc ${i>=0?"on":""}" aria-pressed="${i>=0}" data-ti="${t.id}" title="${esc(t.d)}${i>=0?" (position "+(i+1)+")":""}">${tgh(t,11)}${i>=0?`<i class="tord">${i+1}</i>`:""}</button>`},
  slot=i=>{const t=titleOf(ptits[i]);if(!t)return `<div class="ttsl e"><span class="ttso">${i+1}</span><span class="ttsm">${i===ptits.length?"Pick a title below":"Empty"}</span></div>`;
-  const n=esc(t.n);return `<div class="ttsl"><span class="ttso">${i+1}</span><span class="ttsm">${tgh(t,12)}${i===0?`<small>Also shown in the sidebar</small>`:""}</span><span class="ttsa"><button type="button" class="btn ghost sm" data-tmv="${i}|-1" ${i===0?"disabled":""} aria-label="Move ${n} up" title="Move up">&uarr;</button><button type="button" class="btn ghost sm" data-tmv="${i}|1" ${i===ptits.length-1?"disabled":""} aria-label="Move ${n} down" title="Move down">&darr;</button><button type="button" class="btn ghost sm" data-trm="${i}" aria-label="Remove ${n}" title="Remove">&times;</button></span></div>`},
+  const n=esc(t.n);return `<div class="ttsl"><span class="ttso">${i+1}</span><span class="ttsm">${tgh(t,11)}${i===0?`<small>Also shown in the sidebar</small>`:""}</span><span class="ttsa"><button type="button" class="btn ghost sm" data-tmv="${i}|-1" ${i===0?"disabled":""} aria-label="Move ${n} up" title="Move up">&uarr;</button><button type="button" class="btn ghost sm" data-tmv="${i}|1" ${i===ptits.length-1?"disabled":""} aria-label="Move ${n} down" title="Move down">&darr;</button><button type="button" class="btn ghost sm" data-trm="${i}" aria-label="Remove ${n}" title="Remove">&times;</button></span></div>`},
  cats=[["Ranks","trophy",TIT.filter(t=>/^rank/.test(t.id))],["Group titles","star",TIT.filter(t=>/^grp/.test(t.id))],...AT.filter(x=>achVis().some(a=>a.m===x[0])).map(([m,g,ic])=>[g,ic,AL.filter(a=>a.m===m).map(a=>TIT.find(t=>t.id===a.id)).filter(Boolean)])],
  html=cats.map(([g,ic,items])=>{const e=items.filter(t=>t.ok());if(!e.length)return"";return `<div class="tcg" role="group" aria-label="${esc(g)}"><div class="tcgh">${sv(ic,14)}${esc(g)}<span>${e.length} of ${items.length}</span></div><div class="tcl">${e.map(btn).join("")}</div></div>`}).join("");
  $("#pts").innerHTML=[0,1,2].map(slot).join("");
@@ -4208,6 +4246,10 @@ function tsEditOpen(k){tsEk=k;const c=k.startsWith("c:")?(S.tsnd.cs||[]).find(x=
 function openTsd(t){tsTid=t.id;const pm=t.mode==="pomo",o=t.snd,row=(k,lab)=>`<label for="tsd${k}">${lab}</label><div class="row" style="gap:8px"><select id="tsd${k}" data-tsel="${k}">${tmSndOpts(o[k])}</select><button type="button" class="btn ghost sm" data-tsp="${k}">Play</button></div>`;
  $("#tsdb").innerHTML=`<h2>Sound</h2><p class="sub" style="margin:0">${esc(t.name)}</p>${row("f",pm?"When a focus round ends":"When the timer ends")}${pm?row("b","When a break ends"):""}<label for="tsdv">Volume <span id="tsdvl">${o.v}%</span></label><input type="range" id="tsdv" min="0" max="100" step="5" value="${o.v}"><p class="mini" style="padding:8px 0 0">Upload sounds and set the volume and pitch of each in the Sound library.</p><div class="row" style="margin-top:16px;justify-content:space-between;flex-wrap:wrap"><button type="button" class="btn ghost" data-tsgo="1">Sound library</button><button type="button" class="btn" data-tsdone="1">Done</button></div>`;
  $("#tsdlg").showModal();const f=$("#tsdf");if(f)f.focus()}
+/* phones and tablets: say once, on the first visit to Timers, what the alarm can and cannot do */
+let tmWarned=false;
+function tmWarn(){if(tmWarned||!matchMedia("(pointer:coarse)").matches)return;try{if(localStorage.getItem("streaks-tmwarn"))return}catch(e){}tmWarned=true;
+ uiAsk({title:"Don’t rely on this as an alarm",ok:"Got it",msg:"These timers are not like your phone’s clock app.\n\n• Sounds follow your media volume (the one for music and videos), not your alarm or ringtone volume. If media is turned down or muted, you will hear nothing.\n\n• With headphones or a speaker connected, the sound may play there instead.\n\n• If you lock your screen, switch to another app or leave this one for a while, the sound may come late or not at all.\n\n• If you close the app, it will not ring.\n\nFor anything you must not miss, such as waking up, medicine or cooking, use your phone’s clock app."}).then(()=>{try{localStorage.setItem("streaks-tmwarn","1")}catch(e){}})}
 function vTimer(){if(tmFocus){const ft=S.timers.find(x=>x.id===tmFocus);if(ft)return vTmFocus(ft);tmFocus=null}
  const tabs=tmTabs();
  if(tmTab==="lib")return tabs+head("Sound library","Your sounds, their volume and pitch, and which timers use them.")+tmLibCard();
@@ -4403,7 +4445,7 @@ tmLoad();
 function render(){stkReset();if(view!==wlibLast){wlibOpen=false;wlibLast=view}if(view==="cd"||view==="sched"){calMode=view;view="cal"}if(UI.off.includes(view)||(view==="write"&&["journal","notes","docs"].every(x=>UI.off.includes(x))))view="dash";if(view==="journal"||view==="notes"||view==="docs")wAlias(view);syncCats();achCheck();drawProf();drawBadge();if(view!=="dash")dkey=0;
  document.querySelectorAll(".nav[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===view));$("#prof").classList.toggle("on",view==="profile");
  const st=$("#main").scrollTop,tb0=document.querySelector(".nbar .dtabs,.nbar .htabs"),tbl=tb0?tb0.scrollLeft:0,tw0=document.querySelector(".tw"),sl=tw0?tw0.scrollLeft:0;
- {const _h={dash:vDash,habits:vHabits,insights:vInsights,tasks:vTasks,goals:vGoals,cal:vCal,timer:vTimer,journal:vWrite,ach:vAch,guide:vGuide,profile:vProfile,notes:vWrite,docs:vWrite,write:vWrite}[view]();if(!(view==="dash"&&dtab==="today"&&window.mainMorph&&window.mainMorph(_h)))$("#main").innerHTML=_h}lastV=view;if(view!=="journal")jview="write";if(view==="write"&&wt==="journal"&&wv==="edit"&&jmo){const m=$("#jmod");if(m&&!m.open)m.showModal()}
+ {const _h={dash:vDash,habits:vHabits,insights:vInsights,tasks:vTasks,goals:vGoals,cal:vCal,timer:vTimer,journal:vWrite,ach:vAch,guide:vGuide,profile:vProfile,notes:vWrite,docs:vWrite,write:vWrite}[view]();if(!(view==="dash"&&dtab==="today"&&window.mainMorph&&window.mainMorph(_h)))$("#main").innerHTML=_h}lastV=view;if(view==="timer")tmWarn();if(view!=="journal")jview="write";if(view==="write"&&wt==="journal"&&wv==="edit"&&jmo){const m=$("#jmod");if(m&&!m.open)m.showModal()}
  $("#main").scrollTop=st;navFix(tbl);const tw1=document.querySelector(".tw");if(tw1){tw1.scrollLeft=sl;if(dkey!==dm.getTime()){dkey=dm.getTime();scrollToday()}}fitText();ringAnim();celebrate()}
 document.querySelectorAll(".nav[data-v]").forEach(b=>{const[i,l]=NAV[b.dataset.v];b.innerHTML=`<span class="nw">${sv(i)}${b.dataset.v==="dash"||b.dataset.v==="tasks"?'<b class="bdg" hidden></b>':""}</span><span class="nl">${l}</span>`;b.dataset.tip=l;b.setAttribute("aria-label",l);b.onclick=()=>{if(b.dataset.v==="dash"&&view!=="dash"){bkTab="today";bkOff=0}view=b.dataset.v;render()}});
 $("#main").addEventListener("click",e=>{const b=e.target.closest(".pvs .psb");if(!b)return;const k=b.dataset.pv,ti=x=>BKT.findIndex(y=>y[0]===x);bkDir=ti(k)>ti(bkTab)?1:-1;view="dash";dtab="today";bkTab=k;bkOff=0;bkAnim=true;render();$("#main").scrollTop=0;const f=document.querySelector(".pvs .psb.on");if(f)f.focus({preventScroll:true})});
@@ -4623,7 +4665,7 @@ const fcName=n=>String(n||"").replace(/["\\;{}<>]/g,"").replace(/\s+/g," ").trim
 const fcId=n=>"u:"+fcName(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function fcSync(list){Object.keys(FONTS).forEach(k=>{if(k.indexOf("u:")===0)delete FONTS[k]});(list||[]).forEach(n=>{n=fcName(n);if(n)FONTS[fcId(n)]='"'+n+'",system-ui,sans-serif'})}
 const FPRESET=[
- {id:"default",n:"Default",d:"hobbiva as designed",v:{fh:"",fs:"",fb:"",fp:"",fe:"",tsz:100,hsz:100,lh:155,ls:0,fw:400,hw:700}},
+ {id:"default",n:"Default",d:"mellodii as designed",v:{fh:"",fs:"",fb:"",fp:"",fe:"",tsz:100,hsz:100,lh:155,ls:0,fw:400,hw:700}},
  {id:"editorial",n:"Editorial",d:"Serif headings, clean text",v:{fh:"didone",fs:"classic",fb:"neo",fp:"classic",fe:"charter",tsz:100,hsz:110,lh:165,ls:0,fw:400,hw:700}},
  {id:"notebook",n:"Notebook",d:"Handwritten and warm",v:{fh:"script",fs:"marker",fb:"rounded",fp:"marker",fe:"hand",tsz:105,hsz:105,lh:170,ls:10,fw:400,hw:700}},
  {id:"clean",n:"Clean sans",d:"Neutral and modern",v:{fh:"sans",fs:"sans",fb:"sans",fp:"sans",fe:"",tsz:100,hsz:100,lh:155,ls:0,fw:400,hw:600}},
@@ -4807,9 +4849,9 @@ const GP=[["Sunset",["#f12711","#f5af19"]],["Ocean",["#2193b0","#6dd5ed"]],["Aur
  out.push(`:root[data-sbi=rainbow] aside .nav .nw,:root[data-sbi=alt] aside .nav .nw{color:var(--acc)}`);
  const st=document.createElement("style");st.textContent=out.join("\n");document.head.appendChild(st)})();
 const UI={st:[],ip:{x:50,y:50,z:100},cc:{},off:[],dd:"full",nbi:"",sbi:"",nbt:"",sbt:"",nbc:{rb:RB.slice(),alt:ALT.slice()},sbc:{rb:RB.slice(),alt:ALT.slice()},nbg:{on:false,c:["#4350c9","#8b46d6","#e0457b"],n:2,ang:90,acc:""},sbg:{on:false,c:["#4350c9","#8b46d6","#e0457b"],n:2,ang:180,acc:""},custom:false,den:"comfortable",scale:100,bg:"",img:"",dim:40,blur:0,glass:0,hl:"detailed",fh:"",fs:"",fb:"",fp:"",fe:"",tsz:100,hsz:100,lh:155,ls:0,fw:400,hw:700,cf:[],nav:"full",navms:180,nbl:"full",badge:true,sdt:true,tbadge:true,tbd:2};
-Object.assign(UI,{strip:"",sth:72,stp:50,stpos:null,pnt:"off",pnm:true,png:true,pni:50,pnp:8});
+Object.assign(UI,{strip:"p:"+STRIP_PRESETS[0].id,sth:72,stp:50,stpos:null,pnt:"off",pnm:true,png:true,pni:50,pnp:8});
 (()=>{try{const u=JSON.parse(localStorage.getItem("streaks-ui")||"null");if(u){if(["off","ruled","grid","dot"].includes(u.pnt))UI.pnt=u.pnt;if(typeof u.pnm==="boolean")UI.pnm=u.pnm;if(typeof u.png==="boolean")UI.png=u.png;let n=+u.pni;if(u.pni!==undefined&&n>=10&&n<=100)UI.pni=Math.round(n/10)*10;n=+u.pnp;if(u.pnp!==undefined&&n>=0&&n<=40)UI.pnp=Math.round(n/2)*2}}catch(e){}})();
-(()=>{try{const u=JSON.parse(localStorage.getItem("streaks-ui")||"null");if(u){if(typeof u.strip==="string"&&(u.strip.indexOf("data:image/")===0||STRIP_PRESETS.some(x=>"p:"+x.id===u.strip)))UI.strip=u.strip;const h=+u.sth;if(u.sth!==undefined&&h>=40&&h<=160)UI.sth=Math.round(h);const q=+u.stp;if(u.stp!==undefined&&q>=0&&q<=100)UI.stp=Math.round(q);if(u.stpos&&typeof u.stpos==="object"){const nn=(v,d,a,b)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d};UI.stpos={x:nn(u.stpos.x,50,0,100),y:nn(u.stpos.y,50,0,100),z:nn(u.stpos.z,1,1,3)}}}}catch(e){}})();
+(()=>{try{const u=JSON.parse(localStorage.getItem("streaks-ui")||"null");if(u){if(u.strip===""||(typeof u.strip==="string"&&(u.strip.indexOf("data:image/")===0||STRIP_PRESETS.some(x=>"p:"+x.id===u.strip))))UI.strip=u.strip;const h=+u.sth;if(u.sth!==undefined&&h>=40&&h<=160)UI.sth=Math.round(h);const q=+u.stp;if(u.stp!==undefined&&q>=0&&q<=100)UI.stp=Math.round(q);if(u.stpos&&typeof u.stpos==="object"){const nn=(v,d,a,b)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d};UI.stpos={x:nn(u.stpos.x,50,0,100),y:nn(u.stpos.y,50,0,100),z:nn(u.stpos.z,1,1,3)}}}}catch(e){}})();
 (()=>{try{const u=JSON.parse(localStorage.getItem("streaks-ui")||"null");if(u){if(u.den==="compact")UI.den="compact";if(u.nav==="icons")UI.nav="icons";if(u.nbl==="icons")UI.nbl="icons";{const m=+u.navms;if(u.navms!==undefined&&m>=0&&m<=600)UI.navms=Math.round(m/50)*50}if(["rainbow","alt"].includes(u.nbi))UI.nbi=u.nbi;if(["rainbow","alt"].includes(u.sbi))UI.sbi=u.sbi;if(SKINS.some(k=>k.id===u.nbt))UI.nbt=u.nbt;if(SKINS.some(k=>k.id===u.sbt))UI.sbt=u.sbt;if(typeof u.badge==="boolean")UI.badge=u.badge;if(typeof u.sdt==="boolean")UI.sdt=u.sdt;if(typeof u.tbadge==="boolean")UI.tbadge=u.tbadge;{const m=+u.tbd;if(u.tbd!==undefined&&m>=1&&m<=14)UI.tbd=Math.round(m)}const n=+u.scale;if(n>=75&&n<=150)UI.scale=Math.round(n/5)*5;
  if(typeof u.bg==="string"&&/^#[0-9a-f]{6}$/i.test(u.bg))UI.bg=u.bg;if(typeof u.img==="string"&&u.img.indexOf("data:image/")===0)UI.img=u.img;
  const d=+u.dim;if(d>=0&&d<=100)UI.dim=Math.round(d/5)*5;UI.custom=typeof u.custom==="boolean"?u.custom:!!(UI.bg||UI.img);const bl=+u.blur;if(bl>=0&&bl<=40)UI.blur=Math.round(bl);const gl=+u.glass;if(gl>=0&&gl<=100)UI.glass=Math.round(gl/5)*5;if(u.hl==="compact")UI.hl="compact";if(["min","std","full"].includes(u.dd))UI.dd=u.dd;if(Array.isArray(u.off))UI.off=PLUG.map(p=>p[0]).filter(id=>u.off.includes(id));const hx=h=>typeof h==="string"&&/^#[0-9a-f]{6}$/i.test(h),cl=(a,d)=>Array.isArray(a)&&a.length===d.length&&a.every(hx)?a.map(h=>h.toLowerCase()):d.slice();["nbc","sbc"].forEach(k=>{const o=u[k];if(o&&typeof o==="object")UI[k]={rb:cl(o.rb,RB),alt:cl(o.alt,ALT)}});["nbg","sbg"].forEach(k=>{const o=u[k],g=UI[k];if(o&&typeof o==="object"){g.on=o.on===true;g.c=cl(o.c,g.c);g.n=o.n===3?3:2;const a=+o.ang;if(a>=0&&a<=360)g.ang=Math.round(a);g.acc=hx(o.acc)?o.acc.toLowerCase():""}});if(Array.isArray(u.cf)){UI.cf=[...new Set(u.cf.map(fcName).filter(Boolean))].slice(0,8);fcSync(UI.cf)}["fh","fs","fb","fp","fe"].forEach(k=>{if(typeof u[k]==="string"&&FONTS[u[k]])UI[k]=u[k]});{const n=(v,a,b,s)=>{v=+v;return isFinite(v)&&v>=a&&v<=b?Math.round(v/s)*s:undefined};[["tsz",85,130,5],["hsz",80,150,5],["lh",120,220,5],["ls",-20,100,5]].forEach(([k,a,b,s])=>{const x=n(u[k],a,b,s);if(x!==undefined)UI[k]=x});if([300,400,500,600].includes(+u.fw))UI.fw=+u.fw;if([400,500,600,700,800].includes(+u.hw))UI.hw=+u.hw}}}catch(e){}})();
@@ -5369,7 +5411,7 @@ function actSrc(){var o={h:{},t:{},j:{},n:{},d:{}},b=function(m,k){if(k)m[k]=(m[
 /* line chart: series {n,c,v[],r(right axis, mood 1-5),a(area),dots,dash}; null values are skipped */
 var pgTD={};
 (function(){var last=null;
- function hideAll(){document.querySelectorAll(".pgt").forEach(function(t){t.hidden=true});document.querySelectorAll(".pgh").forEach(function(h){h.style.display="none"});last=null}
+ function hideAll(){document.querySelectorAll(".pgt").forEach(function(t){t.hidden=true});document.querySelectorAll(".pgc .pgh").forEach(function(h){h.style.display="none"});last=null}
  function mv(e){var s=e.target.closest&&e.target.closest(".pgc");if(!s){if(last)hideAll();return}
   var w=s.closest(".pgx"),T=pgTD[w.dataset.pg];if(!T||!T.length)return;
   var r=s.getBoundingClientRect(),vb=s.viewBox.baseVal,sc=r.width/vb.width,L=+s.dataset.l,pw=+s.dataset.pw,n=T.length,i=n>1?Math.round(((e.clientX-r.left)/sc-L)/pw*(n-1)):0;
@@ -5444,7 +5486,7 @@ function profMood(){var jOn=plug("journal"),A=actSrc(),M=jOn?moodDays():{},n=pd(
  var seg=[7,30,90].map(function(d){return`<button type="button" data-pgr="${d}" aria-pressed="${N===d}">${d} days</button>`}).join("");
  return`<section class="card pmd" aria-label="Activity and mood"><h3>${jOn?"Activity and mood":"Activity"}</h3>`+
   (jOn?`<p class="pmq">${tm?`You’re feeling <b>${MOODL[tm-1].toLowerCase()}</b> today.`:"How are you feeling today?"}</p><div class="row" style="gap:6px;justify-content:flex-start;flex-wrap:wrap">${moodBtns()}</div>${tm?`<input type="text" class="why" data-why data-d="@today" maxlength="140" placeholder="Why do you feel ${MOODL[tm-1].toLowerCase()}? One line is enough" value="${esc(w)}" aria-label="Why are you feeling this way?" style="margin-top:10px">`:""}`:"")+
-  `<div class="row between pgh"><h4 style="margin:0">Last ${N} days</h4><span class="jseg" role="group" aria-label="Range">${seg}</span></div>`+
+  `<div class="row between pgrh"><h4 style="margin:0">Last ${N} days</h4><span class="jseg" role="group" aria-label="Range">${seg}</span></div>`+
   svgLines(D,SR,{label:"Daily activity"+(jOn?" and mood":""),detail:pgDetail,tip:function(i){return act[i]+(act[i]===1?" activity":" activities")+(mv[i]?", mood "+MOODL[mv[i]-1].toLowerCase():"")}})+
   `<p class="mini" style="padding:6px 0 0">Activity counts habit check-ins, finished tasks, and journal entries, notes and docs. Insights → Notebook has the breakdown by type.</p>`+
   (ins?`<p class="pmi">${esc(ins)}</p>`:"")+
@@ -5494,10 +5536,10 @@ function vProfile(){if(!plug("profile"))return"";
   tabs=[["about","About"],["activity","Activity"]].concat(ach?[["titles","Titles"],["achievements","Achievements"]]:[]);
  if(!tabs.some(function(t){return t[0]===pgT}))pgT="activity";
  var body=pgT==="about"?`<section class="card pmd" aria-label="About"><h3>About</h3>${(p.bio||"").trim()?`<p class="pcbio">${esc(p.bio.trim())}</p>`:`<p class="mini" style="padding:0">No bio yet.</p>`}<button type="button" class="btn ghost sm" data-q="profile" style="margin-top:12px">${(p.bio||"").trim()?"Edit bio":"Add a bio"}</button></section>`:pgT==="activity"?profMood():profAch(pgT);
- return`<div class="pp"><div class="pp-hd"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 16.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg><span>Profile</span></div>`+
+ return NBbare()+`<div class="pp"><div class="pp-hd"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 16.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg><span>Profile</span></div>`+
  `<div class="pp-bn">${p.cover?`<img src="${p.cover}" alt="" style="${pstyle(p.coverPos)}">`:""}<button type="button" class="pp-circ" data-q="${p.cover?"coveredit":"cover"}" aria-label="${p.cover?"Edit cover photo":"Add cover photo"}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/></svg></button></div>`+
  `<div class="pp-id"><span class="avf pp-av" data-pav="1" role="button" tabindex="0" aria-label="${p.pic?"Edit profile picture":"Add profile picture"}" title="${p.pic?"Change profile picture":"Add profile picture"}"><span class="av">${avh(p)}</span>${frh(p)}<i class="pav-ov" aria-hidden="true"></i><i class="pav-bd" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg></i></span><div class="pp-nm"><b>${pnm?esc(pnm):"Add your name"}</b>${ach?`<div class="pct">${tts.length?tts.map(function(t){return tgh(t,11)}).join(""):`<span class="mini" style="padding:0">No titles equipped</span>`}</div>`:""}</div><button type="button" class="pp-circ pp-cv" data-pgc="1" aria-expanded="${pgOpen}" aria-label="${pgOpen?"Hide stats":"Show stats"}"${pgOpen?"":' style="transform:rotate(180deg)"'}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>`+
- (pgOpen?`<div class="pp-st"><div class="pp-l"><div class="pp-r">${ach?big("Rank",rt?tgh(rt,14):"Unranked")+big("Achievements",got+"/"+vis.length):big("Level",LV.L)+big("Active days",Object.keys(all).length)}</div><div class="pp-sp">${profSpark(v30)}</div><div class="pp-sl">Activity, last 30 days</div><div class="pp-b">${sm("XP",wNum(LV.xp))}${sm("Active days",Object.keys(all).length)}${hOn()?sm("Best streak",st.str+"d"):sm("Level",LV.L)}${ach?`<div class="pp-bd">${bd(PAL[3],"Ranks",r)}${bd(PAL[1],"Groups",grp)}${bd(PAL[2],"Topic",top)}</div>`:""}</div></div><dl class="pp-tot">${R.map(function(x){return`<div class="pp-row"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`}).join("")}</dl></div>`+
+ (pgOpen?`<div class="pp-st"><div class="pp-l"><div class="pp-r">${ach?big("Rank",rt?tgh(rt,11):"Unranked")+big("Achievements",got+"/"+vis.length):big("Level",LV.L)+big("Active days",Object.keys(all).length)}</div><div class="pp-sp">${profSpark(v30)}</div><div class="pp-sl">Activity, last 30 days</div><div class="pp-b">${sm("XP",wNum(LV.xp))}${sm("Active days",Object.keys(all).length)}${hOn()?sm("Best streak",st.str+"d"):sm("Level",LV.L)}${ach?`<div class="pp-bd">${bd(PAL[3],"Ranks",r)}${bd(PAL[1],"Groups",grp)}${bd(PAL[2],"Topic",top)}</div>`:""}</div></div><dl class="pp-tot">${R.map(function(x){return`<div class="pp-row"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`}).join("")}</dl></div>`+
  `<div class="pp-lv"><div class="pp-pl">${pill('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',streak+"d","Activity streak: days in a row with any activity")}${plug("journal")?pill(tm?face(tm).replace('width="26" height="26"','width="20" height="20"'):'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>',tm?MOODL[tm-1]:"–","Today’s mood"):""}</div><div class="pp-lb" title="${wNum(LV.xp)} XP. ${wNum(LV.nx-LV.xp)} more to level ${LV.L+1}. XP comes from check-ins, tasks, journal entries, notes, docs and achievements (5 each)."><span class="plb"><i style="width:${pf}%"></i></span><small>${pf}%</small></div><svg class="phx" viewBox="0 0 54 54" role="img" aria-label="Level ${LV.L}"><path d="M27 3l20 11.5v25L27 51 7 39.5v-25z" fill="none" style="stroke:var(--acc)" stroke-width="3"/><text x="27" y="33" text-anchor="middle">${LV.L}</text></svg></div>`:"")+
  `<div class="pp-mt"><span>Tracking since <b>${pd(first).toLocaleDateString("en",{month:"long",year:"numeric"})}</b>${hOn()?` · <b>${S.habits.length}</b> habit${S.habits.length===1?"":"s"}`:""}${plug("journal")?` · <b>${st.jr}</b> journal ${st.jr===1?"entry":"entries"}`:""}</span><button type="button" class="pp-circ pp-ed" data-q="profile" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/></svg></button></div>`+
  `<div class="pp-tb" role="tablist" aria-label="Profile sections">${tabs.map(function(t){return`<button type="button" role="tab" data-pgt="${t[0]}" aria-selected="${pgT===t[0]}">${t[1]}</button>`}).join("")}</div><div class="pp-bd2">${body}</div></div>`}
@@ -5539,7 +5581,7 @@ function bkHabits(R){if(!hOn())return"";var L=AH(),h2="",i;
  a=rngA(L,R.f,R.t);return`<section class="bks"><h3>Habits <span class="tag">${a[0]}/${a[1]}</span></h3>${bkBar(pc)}<div class="bkyr">${tl}</div></section>`}
 function bkPStats(){var ach=plug("ach"),h=hOn(),st={chk:0,str:0},c=[],pl="",L,tw=0,mx=0,n=new Date();try{st=achStats()}catch(e){}
  var cell=function(l,v,cl){return`<div><dt>${l}</dt><dd${cl?` class="${cl}"`:""}>${v}</dd></div>`};
- if(ach){var vis=achVis(),got=vis.filter(function(x){return S.ach&&S.ach[x.id]}).length,r=rk(),rt=r?TIT.find(function(t){return t.id==="rank"+RK[r-1][0]}):null;c.push(cell("Rank",rt?tgh(rt,10):"Unranked","pcrk"))}
+ if(ach){var vis=achVis(),got=vis.filter(function(x){return S.ach&&S.ach[x.id]}).length,r=rk(),rt=r?TIT.find(function(t){return t.id==="rank"+RK[r-1][0]}):null;c.push(cell("Rank",rt?tgh(rt,11):"Unranked","pcrk"))}
  if(h)c.push(cell("Check-ins",st.chk||0),cell("Best streak",(st.str||0)+"d"));
  if(ach)c.push(cell("Achievements",got+"/"+vis.length));
  if(h){L=AH();tw=L.reduce(function(x,hb){return x+[0,1,2,3,4,5,6].filter(function(i){return done(dk(addD(n,-i)),hb.id)}).length},0);mx=Math.max(0,...L.map(function(hb){return streaks(hb).cur}));
@@ -5707,7 +5749,7 @@ function bkRing(R){if(!hOn())return"";var L=AH();if(!L.length)return"";var p=0,b
    var LIM=5e6,pc=Math.min(100,ch/LIM*100);m.className="meter"+(pc>=90?" full":pc>=70?" hi":"");m.firstElementChild.style.width=Math.max(2,pc).toFixed(1)+"%";
    ml.textContent="About "+fmtB(ch*2)+" used of a typical 5 MB browser limit ("+Math.round(pc)+"%)."+(pc>=70?" Getting full: export a backup and free up GIF space.":"");
    m.setAttribute("aria-label",Math.round(pc)+"% of browser storage used")}}
- function all(){try{dashSum();dataSum()}catch(e){console.error("hobbiva: settings overview failed",e)}}
+ function all(){try{dashSum();dataSum()}catch(e){console.error("mellodii: settings overview failed",e)}}
  var d=document.getElementById("udlg");
  if(d){d.addEventListener("toggle",all);d.addEventListener("click",function(){setTimeout(all,60)});d.addEventListener("change",function(){setTimeout(all,60)})}
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#exp,#expj");if(b){try{localStorage.setItem(LB,String(Date.now()))}catch(x){}setTimeout(all,400)}});
@@ -5790,16 +5832,32 @@ function bkStk(k){var W='stroke="#fff" stroke-width="2.6" stroke-linejoin="round
  return`<span class="bkstk" aria-hidden="true">${k===1?heart+star:k===2?planet+star:moon+heart}</span>`}
 function stripPos(){return UI.stpos?pnorm(UI.stpos):pnorm({x:50,y:UI.stp,z:1})}
 function stripSrc(){if(!UI.strip)return"";const pr=UI.strip.indexOf("p:")===0?STRIP_PRESETS.find(x=>"p:"+x.id===UI.strip):null;return pr?pr.d:UI.strip}
-function bkStrip(x){if(!UI.strip)return"";const src=stripSrc();if(!src)return"";const ps=pstyle(stripPos());return`<div class="bkstrip" role="img" aria-label="Planner banner image" style="height:${UI.sth}px"><img src="${src}" alt="" draggable="false"${ps?` style="${ps}"`:""}>${x||""}<button type="button" class="bksp" data-stpos="1" aria-label="Reposition banner image"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Reposition</button></div>`}
+function bkStrip(x){if(!UI.strip)return"";const src=stripSrc();if(!src)return"";const ps=pstyle(stripPos());return`<div class="bkstrip" role="img" aria-label="Planner banner image" style="height:${UI.sth}px"><img src="${src}" alt="" draggable="false"${ps?` style="${ps}"`:""}>${x||""}<button type="button" class="bksp" data-stedit="1" aria-label="Edit banner image"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</button></div>`}
 function rpStrip(el){const src=stripSrc();if(!src)return;const pos=stripPos();rp={k:"strip",src,x:pos.x,y:pos.y,z:pos.z,from:"strip"};const f=$("#rqf");f.className="rpf cov";el=el||document.querySelector(".bkstrip");if(el&&el.offsetWidth>0)rpFit(el);else{const m=$("#main"),w=m&&m.clientWidth?Math.min(m.clientWidth,1100):900;f.style.aspectRatio=(w/UI.sth).toFixed(4)}$("#rpt").textContent="Reposition banner image";$("#rph").textContent="Drag the image to move it in any direction, or use the slider to zoom. The frame has the same shape as the banner at its current size.";const im=$("#rpi");im.onload=rpDraw;im.src=src;rpDraw();$("#rpdlg").showModal();f.focus({preventScroll:true})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-stpos]");if(!b)return;e.preventDefault();rpStrip(b.closest(".bkstrip"))});
+/* planner banner: Edit = reposition or change the image (presets or your own upload) */
+(()=>{let dlg=null;
+ const css=document.createElement("style");css.textContent=".stedl{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:86dvh;overflow:auto;box-shadow:0 14px 44px rgba(0,0,0,.35)}.stedl::backdrop{background:rgba(0,0,0,.5)}.stedl h2{margin:0 0 12px;font-size:calc(18px*var(--tsz,1))}.stedl .ustrg{margin:8px 0 14px}.stedl .row{display:flex;flex-wrap:wrap;gap:8px}.stedl .lbl{font-weight:700;font-size:calc(12px*var(--tsz,1));color:var(--mute)}";document.head.appendChild(css);
+ function draw(){const g=dlg.querySelector(".ustrg");g.innerHTML=STRIP_PRESETS.map(x=>`<button type="button" data-ps="${x.id}" aria-pressed="${UI.strip==="p:"+x.id}"><i style="background-image:url('${x.t||x.d}')"></i>${x.name}</button>`).join("")}
+ function open(){if(!dlg){dlg=document.createElement("dialog");dlg.className="stedl";dlg.setAttribute("aria-label","Edit banner image");
+  dlg.innerHTML='<h2>Edit banner</h2><div class="row"><button type="button" class="btn sm" data-a="pos">Reposition</button><button type="button" class="btn ghost sm" data-a="up">Upload image</button></div><p class="lbl" style="margin:14px 0 0">Change image</p><div class="ustrg"></div><div class="row" style="justify-content:space-between"><button type="button" class="btn ghost sm" data-a="rm">Remove banner</button><button type="button" class="btn sm" data-a="x">Done</button></div>';
+  document.body.appendChild(dlg);
+  dlg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(e.target===dlg)dlg.close();return}
+   if(b.dataset.ps){UI.strip="p:"+b.dataset.ps;UI.stpos=null;saveUI();draw();render();return}
+   const a=b.dataset.a;if(a==="x")dlg.close();
+   else if(a==="pos"){dlg.close();rpStrip(document.querySelector(".bkstrip"))}
+   else if(a==="up"){dlg.close();const f=document.getElementById("ustripf");if(f)f.click()}
+   else if(a==="rm"){UI.strip="";UI.stpos=null;saveUI();dlg.close();render()}})}
+  draw();dlg.showModal()}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-stedit]");if(!b)return;e.preventDefault();open()})})();
+
 function bkPages(R){var mqP=!!(window.matchMedia&&matchMedia("(max-width:600px)").matches),tkS=bkTasks(R),n=bkFoot(R),isT=bkTab==="today",gr="",nm=(S.profile&&S.profile.name||"").trim(),hr=new Date().getHours();
  if(isT&&bkOff===0)gr="Good "+(hr<12?"morning":hr<18?"afternoon":"evening")+(nm?", "+nm:"");
  var eb=isT?R.f.toLocaleDateString("en",{weekday:"long"})+" · "+R.f.toLocaleDateString("en",{month:"long",day:"numeric"}):R.sub;
  var ctl=`<div class="bkctl"><button type="button" data-bkn="-1" aria-label="Previous">‹</button><button type="button" data-bkn="0" ${bkOff===0?"disabled":""}>Now</button><button type="button" data-bkn="1" aria-label="Next">›</button></div>`,onImg=!!(window.matchMedia&&matchMedia("(max-width:600px)").matches&&UI.strip&&stripSrc());
  var dated=isT&&!!bkRing(R),moved=!mqP;
 
- var L=`${bkStrip(onImg?ctl:"")}${mqP&&isT&&bkOff===0?(onImg?"":`<div class="bkhd" style="justify-content:flex-end">${ctl}</div>`):`<div class="bkhd"><div>${dated?"":`<div class="bkeb"><i></i>${esc(eb)}</div>`}<h2>${esc(gr||R.label)}</h2></div>${onImg?"":ctl}</div>`}${bkBigNote(R)}${isT?bkTop3(R):""}${moved?bkTrend()+bkNotebook():bkHabits(R)}${mqP?tkS:""}<div class="bkft"><b>${esc(n)}</b>${bkStk(3)}<span>hobbiva · planner</span></div>`;
+ var L=`${bkStrip(onImg?ctl:"")}${mqP&&isT&&bkOff===0?(onImg?"":`<div class="bkhd" style="justify-content:flex-end">${ctl}</div>`):`<div class="bkhd"><div>${dated?"":`<div class="bkeb"><i></i>${esc(eb)}</div>`}<h2>${esc(gr||R.label)}</h2></div>${onImg?"":ctl}</div>`}${bkBigNote(R)}${isT?bkTop3(R):""}${moved?bkTrend()+bkNotebook():bkHabits(R)}${mqP?tkS:""}<div class="bkft"><b>${esc(n)}</b>${bkStk(3)}<span>mellodii · planner</span></div>`;
  var Rr=`${bkProfile()}${moved?bkHabits(R)+tkS:""}${bkSched(R)}${moved?"":bkTrend()+(mqP?"":tkS)}${bkMoodSec(R)}${bkGoals()}${moved?"":bkNotebook()}${bkJump()}<div class="bkft"><b>${esc(R.label)}</b>${bkStk(2)}<span>${esc(R.sub)}</span></div>`;
  return[L,Rr]}
 try{matchMedia("(max-width:600px)").addEventListener("change",function(){if(view==="dash")render()})}catch(e){}
@@ -5875,13 +5933,13 @@ async function zipExport(){let busy=null;try{
   else{const m=DURE.exec(v);mt=m[1].toLowerCase();const b=atob(v.slice(m[0].length));bytes=new Uint8Array(b.length);for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i)}
   const ext=MEXT[mt]||(mt.split("/")[1]||"bin").replace(/[^a-z0-9]/gi,"").slice(0,5)||"bin",name="media/"+String(++n).padStart(4,"0")+"."+ext;
   files.push({name,bytes});mime[name]=mt;seen.set(v,"media:"+name);o[k]="media:"+name}
- const man={app:"hobbiva",format:"zip",version:1,exported_at:new Date().toISOString(),media:mime};
- dl(mkZip([{name:"manifest.json",text:JSON.stringify(man,null,1)},{name:"data.json",text:JSON.stringify(root,null,1)}].concat(files)),"hobbiva-backup-"+TODAY+".zip");
+ const man={app:"mellodii",format:"zip",version:1,exported_at:new Date().toISOString(),media:mime};
+ dl(mkZip([{name:"manifest.json",text:JSON.stringify(man,null,1)},{name:"data.json",text:JSON.stringify(root,null,1)}].concat(files)),"mellodii-backup-"+TODAY+".zip");
  if(lost)uiAlert(lost+" GIF"+(lost===1?" was":"s were")+" missing from browser storage, so "+(lost===1?"it isn’t":"they aren’t")+" in this backup.","Backup created with gaps")
 }catch(e){uiAlert("Couldn’t create the backup"+(e&&e.message?" ("+e.message+")":"")+". Nothing was exported.","Export failed")}}
 async function zipRead(file){const ents=await readZip(file,true),dec=new TextDecoder(),by={};ents.forEach(e=>by[e.name]=e);
- const de=by["data.json"];if(!de)throw new Error("This zip has no data.json. It isn’t a Hobbiva backup.");
- const d=JSON.parse(dec.decode(de.bytes));if(!d||!d.habits)throw new Error("data.json isn’t a Hobbiva backup.");
+ const de=by["data.json"];if(!de)throw new Error("This zip has no data.json. It isn’t a Mellodii backup.");
+ const d=JSON.parse(dec.decode(de.bytes));if(!d||!d.habits)throw new Error("data.json isn’t a Mellodii backup.");
  let man={};try{man=by["manifest.json"]?JSON.parse(dec.decode(by["manifest.json"].bytes)):{}}catch(e){}
  const mm=man&&man.media&&typeof man.media==="object"?man.media:{},cache=new Map();let miss=0,jobs=[];zWalk(d,(o,k,v)=>{if(v.startsWith("media:"))jobs.push([o,k,v])});
  for(const[o,k,v]of jobs){const nm=v.slice(6);if(cache.has(nm)){o[k]=cache.get(nm);continue}const e=by[nm];let out="";
@@ -5913,17 +5971,17 @@ function applyBackup(d){const th=d&&d.themes,lk=d&&d.appearance,ux=d&&d.ui;if(d)
  S=d;S.stickers=S.stickers||[];S.journal=S.journal||{};S.logs=S.logs||{};migrate();save();render();gifStat()}
 $("#expj").onclick=async()=>{let t;try{const o=JSON.parse(sJson());o.themes=stList();o.appearance=stLookGet();o.ui=stUIGet();t=JSON.stringify(o)}catch(e){t=sJson()}const ids=[...new Set([...t.matchAll(/"gif:([^"]+)"/g)].map(m=>m[1]))];
  try{for(const id of ids){const rec=await gifReq("readonly",st=>st.get(id));if(!rec)continue;t=t.split('"gif:'+id+'"').join(JSON.stringify(await blobToData(rec.blob)))}}catch(e){return uiAlert("Couldn’t read your GIFs for the backup"+(e&&e.message?" ("+e.message+")":"")+". Nothing was exported.")}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download="hobbiva-backup-"+TODAY+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download="mellodii-backup-"+TODAY+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 $("#imp").onclick=()=>$("#impf").click();
 $("#exp").onclick=zipExport;
 $("#impf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  let pk="";try{pk=await f.slice(0,2).text()}catch(x){}
  if(pk==="PK"||/\.zip$/i.test(f.name)){let r;try{r=await zipRead(f)}catch(x){return x&&x.name==="QuotaExceededError"?gifFail(x,"import cancelled, nothing was changed"):uiAlert((x&&x.message)||"That zip couldn’t be read.","Couldn’t import")}
-  try{applyBackup(r.d)}catch(x){return uiAlert("That zip isn’t a usable Hobbiva backup.","Couldn’t import")}
+  try{applyBackup(r.d)}catch(x){return uiAlert("That zip isn’t a usable Mellodii backup.","Couldn’t import")}
   impDone([[stNote,"Themes"],[r.miss?r.miss+" media file"+(r.miss===1?" was":"s were")+" missing from the zip, so those images are blank.":"","Imported with gaps"]]);return}
- const rd=new FileReader();rd.onload=async()=>{let d;try{d=JSON.parse(rd.result);if(!d.habits)throw 0}catch(x){return uiAlert("That file is not a Hobbiva backup.","Couldn’t import")}
+ const rd=new FileReader();rd.onload=async()=>{let d;try{d=JSON.parse(rd.result);if(!d.habits)throw 0}catch(x){return uiAlert("That file is not a Mellodii backup.","Couldn’t import")}
   if(GDB){try{await gifAdopt(d)}catch(x){return gifFail(x,"import cancelled, nothing was changed")}}
-  try{applyBackup(d);impDone([[stNote,"Themes"]])}catch(x){uiAlert("That file is not a Hobbiva backup.","Couldn’t import")}};rd.readAsText(f)};
+  try{applyBackup(d);impDone([[stNote,"Themes"]])}catch(x){uiAlert("That file is not a Mellodii backup.","Couldn’t import")}};rd.readAsText(f)};
 
 /* ===== Google Sheets sync, through your own Apps Script web app ===== */
 var SYN=null,synBusy=false,synApplying=false,synLeave=false,synGen=0,synTimer=0;
@@ -6151,7 +6209,7 @@ function doPost(e) {
       var at = Date.now();
       meta.getRange('A1:H1').setNumberFormats([['0', '0', '@', '@', '0', '@', '@', '@']]);
       meta.getRange('A1:H1').setValues([[m.ver + 1, at, String(q.name || ''), m.slot, m.parts, id, 'ok', JSON.stringify(names)]]);
-      meta.getRange('A3').setValue('Hobbiva sync data. One tab per kind of data. The grey technical columns are hidden and hold the exact records; do not edit them. The _previous tab (hidden) holds the version before the last sync.');
+      meta.getRange('A3').setValue('Mellodii sync data. One tab per kind of data. The grey technical columns are hidden and hold the exact records; do not edit them. The _previous tab (hidden) holds the version before the last sync.');
       return out_({ ok: true, ver: m.ver + 1, at: at });
     }
     return out_({ ok: false, err: 'Unknown request' });
@@ -6593,7 +6651,7 @@ function vGoals(){
   var tabs=`<div class="row wrap gtabs" style="gap:8px;margin:0 0 20px" role="group" aria-label="Goal status">${GSTAT.map(([k,l])=>`<button class="btn sm ${gtab===k?"":"ghost"}" data-gtab="${k}" aria-pressed="${gtab===k}" aria-label="${l} (${cnt(k)})" title="${l}"><span class="gti" aria-hidden="true">${sv(GSI[k],16,2)}</span><span class="gtl">${l}</span> <span class="gtc"><span class="gtp">(</span>${cnt(k)}<span class="gtp">)</span></span></button>`).join("")}</div>`;
   var none=!A.length?`<div class="card empty">No goals yet. A goal is something you are working towards.${hOn()||plug("tasks")?` Link ${[hOn()&&"the habits you repeat",plug("tasks")&&"the tasks you finish"].filter(Boolean).join(" and ")}, and its progress follows them.`:" Set milestones and tick them off as you go."}<br><br><button class="btn" data-gnew="1">${sv("plus",16,2.5)}New goal</button></div>`:
    `<div class="card empty">${gtab==="active"?"No active goals.":gtab==="done"?"No achieved goals yet.":"Nothing archived."}</div>`;
-  return head("Goals","Say what you are working towards, then set milestones"+(hOn()||plug("tasks")?" and link the "+[hOn()&&"habits",plug("tasks")&&"tasks"].filter(Boolean).join(" and ")+" that get you there. One "+[hOn()&&"habit",plug("tasks")&&"task"].filter(Boolean).join(" or ")+" can serve several goals.":"."),`<button class="btn" data-gnew="1">${sv("plus",16,2.5)}New goal</button>`,"ghd")+
+  return NBbare()+head("Goals","Say what you are working towards, then set milestones"+(hOn()||plug("tasks")?" and link the "+[hOn()&&"habits",plug("tasks")&&"tasks"].filter(Boolean).join(" and ")+" that get you there. One "+[hOn()&&"habit",plug("tasks")&&"task"].filter(Boolean).join(" or ")+" can serve several goals.":"."),`<button class="btn" data-gnew="1">${sv("plus",16,2.5)}New goal</button>`,"ghd")+
    (A.length?xkpi([[act.length,"active goals"],[cnt("done"),"achieved"],[xpc(avg),"average progress"],[soon,"due within 14 days"]]).replace('class="grid kpi"','class="grid kpi gkpi"')+tabs:"")+
    (L.length?`<div class="gg">${L.map(gCard).join("")}</div>`:none)}
 function goalsCard(){
@@ -6688,7 +6746,7 @@ function vGuide(){
   ["adhd","ADHD-friendly tools","brain",`<p>All of these are optional and off by default${plug("tasks")?", apart from the capture button":""}. Find them in <b>Settings, ADHD-friendly</b>.</p>${L([
    "<b>Calm view on Today</b>: shows only the next three things. Tap <b>Show everything</b> to see the rest.",
    ...(plug("tasks")?["<b>Quick capture</b>: press <b>C</b> anywhere, or use the round + button, to jot a thought down. It lands in a Tasks inbox you can sort later."]:[]),
-   "<b>Gentle reminders</b>: set a morning, afternoon and evening time. Leave one empty to skip it. They only show while hobbiva is open in a tab. Allow notifications first.",
+   "<b>Gentle reminders</b>: set a morning, afternoon and evening time. Leave one empty to skip it. They only show while mellodii is open in a tab. Allow notifications first.",
    ...(plug("tasks")?["<b>Tasks ADHD mode</b>: one task at a time with short sprints.","<b>Break it down</b>: split a big task into small steps. Make the first step almost silly-small."]:[])])}`],
   ["data","Your data","shield",`<p>Everything is stored in this browser only. There are no accounts and nothing is sent anywhere. That also means clearing site data erases it. Find these under <b>Settings, Data</b>.</p>${L([
    "<b>Full backup (ZIP)</b>: your data as JSON plus every photo, GIF, sticker and custom sound as its own file. <b>JSON only</b> gives one file with the media inside it.",
@@ -6704,7 +6762,7 @@ function vGuide(){
  ];
  const GC=[["Getting started",["start"]],["Habits and tracking",["habits","today","streaks","insights"]],["Goals and planning",["goals","tasks","schedule","calendar"]],["Journal and notes",["journal","notes"]],["Make it yours",["theme","bg","stickers","custom"]],["Profile and rewards",["profile","ach"]],["Focus and wellbeing",["adhd"]],["Data and tips",["data","tips"]]],gm={};G.forEach(g=>gm[g[0]]=g);
  const grp=GC.map(([n,ids])=>[n,ids.filter(i=>(i!=="goals"||plug("goals"))&&(i!=="tasks"||plug("tasks")||plug("timer"))).map(i=>gm[i]).filter(Boolean)]).filter(x=>x[1].length),sec=g=>`<details class="card gd" id="gd-${g[0]}" data-gd="${g[0]}" ${gOpen.has(g[0])?"open":""}><summary>${sv(g[2],18)}<span>${g[1]}</span></summary><div class="gb">${g[3]}</div></details>`;
- const gHead=head("Guide","Short how-tos to get the most out of hobbiva, grouped by topic. Open any section, or jump straight to one.");
+ const gHead=head("Guide","Short how-tos to get the most out of mellodii, grouped by topic. Open any section, or jump straight to one.");
  const mob=matchMedia("(max-width:600px)").matches;
  if(!mob){return `<div class="glay${gCol?" gc":""}"><button type="button" class="gbar" data-gtoggle aria-expanded="false" aria-controls="gside"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="gbt"><small>Topics</small><b id="gcur">${grp[0][1][0][1]}</b></span></button><div class="gscrim" data-gtoggle></div><nav class="gside" id="gside" aria-label="Guide topics"><div class="gsh"><b>Topics</b><button type="button" class="gsx" data-gtoggle aria-label="Close topics">×</button></div><button type="button" class="gcoll" data-gcol aria-pressed="${gCol}" aria-label="${gCol?"Show topic names":"Collapse topics"}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gCol?"M9 6l6 6-6 6":"M15 6l-6 6 6 6"}"/></svg><span>Collapse</span></button>${grp.map(([n,l])=>`<div class="gng"><span class="gnl">${n}</span>${l.map(g=>`<button type="button" class="gnb" data-gj="${g[0]}" >${sv(g[2],15)}<span>${g[1]}</span></button>`).join("")}</div>`).join("")}</nav><div class="gmain">${gHead}${grp.map(([n,l])=>`<section class="gsc" aria-label="${n}"><h2 class="gch">${n}</h2><div class="guide">${l.map(sec).join("")}</div></section>`).join("")}</div></div>`}
  if(!grp.some(x=>x[0]===guideTab))guideTab=grp[0][0];
@@ -7269,7 +7327,7 @@ function vNoHab(){const nd=new Date(),
  gsuCard()+
  (T.length?`<div class="card"><h2>Immediate priorities</h2>${T.map(p=>`<div class="tr"><div style="flex:1;min-width:0"><b>${esc(p.t.title)}</b>${dueTag(p.t)}</div>${priTag(p.t)}<button class="btn sm" data-fdone="${p.t.id}">✓ Done</button></div>`).join("")}</div>`:"")+
  (plug("goals")?goalsCard():"")+(plug("cd")?cdCard():"")}
-function safe(f,fb){try{return f()}catch(e){console.error("hobbiva: dashboard detail view failed",e);return fb()}}
+function safe(f,fb){try{return f()}catch(e){console.error("mellodii: dashboard detail view failed",e);return fb()}}
 function vMin(){const L=AH(),sc=L.filter(h=>stat(h,TODAY)!=="off"),rest=L.filter(h=>stat(h,TODAY)==="off"),fresh=fcFresh;fcFresh="";const[a,b]=dayStats(TODAY),nd=new Date(),
  date=`<span class="dwk">${nd.toLocaleDateString("en",{weekday:"long"})} · ${nd.getFullYear()}</span>${nd.toLocaleDateString("en",{month:"long",day:"numeric"})}`,
  T=adPicks().filter(p=>p.k==="t").slice(0,5);
@@ -7629,7 +7687,7 @@ function csvRows(id){
   if(id==="journal")return Object.keys(S.journal).map(function(k){return Object.assign({id:k},S.journal[k])}).sort(function(a,b){return(a.date||"").localeCompare(b.date||"")||(a.ts||0)-(b.ts||0)}).map(function(j){return[j.id,j.date||"",j.tm||"",j.mood||"",j.cat||"",j.text||"",j.why||""]});
   if(id==="prefs")return PREFS().map(function(p){return[p.k,p.get(),p.a]});
   var ci=Object.keys(S.logs).sort(),n=0;ci.forEach(function(k){n+=Object.keys(S.logs[k]).length});
-  return[["app","hobbiva"],["export_format","1"],["exported_at",new Date().toISOString()],["timezone",(Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||""],["profile_name",(S.profile&&S.profile.name)||""],["categories",(S.cats||[]).join("|")],
+  return[["app","mellodii"],["export_format","1"],["exported_at",new Date().toISOString()],["timezone",(Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||""],["profile_name",(S.profile&&S.profile.name)||""],["categories",(S.cats||[]).join("|")],
    ["habits",S.habits.length],["active_habits",S.habits.filter(function(h){return!h.archived}).length],["checkins",n],["first_checkin",ci[0]||""],["last_checkin",ci[ci.length-1]||""],["tasks",S.tasks.length],["journal_entries",Object.keys(S.journal).length],["goals",S.goals.length],["countdowns",(S.cds||[]).length]]}
 /* examples with sample rows */
 function csvExample(id){var d=function(n){return dk(addD(new Date(),n))},R={
@@ -7638,7 +7696,7 @@ function csvExample(id){var d=function(n){return dk(addD(new Date(),n))},R={
   tasks:[["","Book dentist appointment","Ask about Saturday slots","todo",d(3),"high","","[ ] Find the number\n[ ] Call before noon","",""],["","Plan weekend trip","","doing",d(7),"med","","[x] Pick a date\n[ ] Book a room","",""],["","Send invoice","","done",d(-2),"low",d(-1),"","",""],["","Look into new keyboard","","todo","","","","","yes",""]],
   journal:[["",d(-2),"21:40",4,"Personal","Good day. Got the workout in and finished the report early.","Felt focused"],["",d(-1),"20:15",2,"Health","Slept badly and it showed. Skipped the gym and that was okay.","Low energy"],["",d(0),"08:05","","Productivity","Plan: three small things, no more.",""]],
   prefs:[["theme","dark","light|dark|..."],["density","compact","comfortable|compact"],["dashboard_detail","comfortable","minimal|comfortable|detailed"],["disabled_plugins","journal|timer","none, or ids separated by |"],["sidebar","full","full|icons"],["navbar_gradient","#ff7e5f,#feb47b","off, or 2-3 #rrggbb colors"],["sidebar_gradient","off","off, or 2-3 #rrggbb colors"],["gui_scale","100","75 to 150, steps of 5"],["habits_layout","detailed","detailed|compact"],["tasks_view","board","board|list"],["calm_view","yes","yes|no"],["capture_button","yes","yes|no"],["gentle_reminders","yes","yes|no"],["reminder_morning","09:00","HH:MM or off"],["reminder_afternoon","15:00","HH:MM or off"],["reminder_evening","off","HH:MM or off"]],
-  meta:[["app","hobbiva"],["profile_name","Alex"],["categories","Health|Learning|Creative|Productivity|Personal"]]};
+  meta:[["app","mellodii"],["profile_name","Alex"],["categories","Health|Learning|Creative|Productivity|Personal"]]};
   return toCSV(id,R[id])}
 /* importers: every one works on X, which is a copy during the preview and the real data when applying */
 var DNL=["sun","mon","tue","wed","thu","fri","sat"];
@@ -7738,7 +7796,7 @@ async function csvLoad(files){var out=[];try{
   $("#csvmsg").textContent="";csvPv();$("#csvdlg").showModal()}
 function drawCsvX(){var b=$("#csvx");if(!b)return;
   b.innerHTML=CSVS.map(function(s){var n=csvRows(s.id).length;return'<div class="csvr"><label class="csvc"><input type="checkbox" data-cx="'+s.id+'" checked aria-label="Include '+s.label+'"><span><b>'+s.label+'</b> <span class="tag">'+(s.id==="prefs"||s.id==="meta"?"settings":n+(n===1?" row":" rows"))+'</span><span class="mini" style="display:block;padding:2px 0 0">'+s.desc+'</span></span></label><span class="csvb"><button class="btn ghost sm" data-cd="'+s.id+'">CSV</button><button class="btn ghost sm" data-ce="'+s.id+'">Example</button></span></div>'}).join("")}
-var csvName=function(s){return"hobbiva-"+s+"-"+dk(new Date())};
+var csvName=function(s){return"mellodii-"+s+"-"+dk(new Date())};
 $("#csvx").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.cd){var s=CSVS.find(function(x){return x.id===b.dataset.cd});dl(new Blob(["\uFEFF"+toCSV(s.id,csvRows(s.id))],{type:"text/csv"}),csvName(s.id)+".csv")}
   else if(b.dataset.ce)dl(new Blob(["\uFEFF"+csvExample(b.dataset.ce)],{type:"text/csv"}),"example-"+CSVS.find(function(x){return x.id===b.dataset.ce}).file)});
@@ -7746,7 +7804,7 @@ $("#csvdl").onclick=function(){var ids=[].map.call(document.querySelectorAll("[d
   if(!ids.length){$("#csvmsg").textContent="Tick at least one section to export.";return}$("#csvmsg").textContent="";
   if(ids.length===1)dl(new Blob(["\uFEFF"+toCSV(ids[0],csvRows(ids[0]))],{type:"text/csv"}),csvName(ids[0])+".csv");
   else dl(mkZip(ids.map(function(i){return{name:CSVS.find(function(x){return x.id===i}).file,text:"\uFEFF"+toCSV(i,csvRows(i))}})),csvName("export")+".zip")};
-$("#csvex").onclick=function(){dl(mkZip(CSVS.map(function(s){return{name:"example-"+s.file,text:"\uFEFF"+csvExample(s.id)}})),"hobbiva-csv-examples.zip")};
+$("#csvex").onclick=function(){dl(mkZip(CSVS.map(function(s){return{name:"example-"+s.file,text:"\uFEFF"+csvExample(s.id)}})),"mellodii-csv-examples.zip")};
 $("#csvim").onclick=function(){$("#csvf").click()};
 $("#csvf").onchange=function(e){var f=[].slice.call(e.target.files);e.target.value="";if(f.length)csvLoad(f)};
 $("#csvpv").addEventListener("change",function(e){var c=e.target.dataset.cf;if(!c)return;var p=c.split("|"),f=csvF[+p[0]];if(p[1]==="sec"){f.sec=e.target.value;f.mode="merge"}else f.mode=e.target.value;csvPv()});
@@ -8357,7 +8415,7 @@ function wStats(){var jOn=wOn("journal"),n=pd(TODAY),i,k,
  return h+"</div>"}
 function vWrite(){
  const T=wTypes();if(ntPurge())save();
- if(!T.length)return head("Notebook","Journal, notes and docs are all switched off in Settings.","","mhd");
+ if(!T.length)return NBbare()+head("Notebook","Journal, notes and docs are all switched off in Settings.","","mhd");
  if(wtf!=="all"&&!T.includes(wtf))wtf="all";if(!T.includes(wt))wt=T[0];
  if(wv==="stats")wv="ovw";wPurge();const edit=wv==="edit",L=wList();
  if(edit&&!wSelId()){const f=L[0]||wAll().sort((a,b)=>b.ts-a.ts)[0];if(f)wSel(f.t,f.id)}
@@ -8366,7 +8424,7 @@ function vWrite(){
  let main;
  if(!edit)main=`<div class="card dmain wmain"><div id="wgrid">${wCards(L)}</div></div>`;
  else main=!wSelId()?`<div class="card"><div class="empty">Nothing here yet. Add an entry, a note or a doc with the buttons above.</div></div>`:wt==="journal"?jEditor():wt==="note"?nEditor():dEditor();
- return `<div class="dfs${wlibOpen?" wlibon":""}">`+head("Notebook","",`<span class="row" style="gap:8px;flex-wrap:wrap;max-width:100%">${tg}${nb}</span>`,"mhd")+`<div class="wlibbar">${edit?`<button type="button" class="btn ghost wback" data-wv="ovw" aria-label="Back to all items">\u2039</button>`:""}<div class="wsrch2">${sv("nsearch")}<input type="text" id="wqm" inputmode="search" enterkeyhint="search" autocomplete="off" value="${esc(wq)}" placeholder="Search notebook" aria-label="Search journal, notes and docs"></div><button type="button" class="btn ghost wlibt${wActive()?" on":""}" data-wlib="1" aria-haspopup="dialog" aria-label="Search and filters">Filters<span class="wlbc" id="wcnt2">${L.length}</span></button></div><div class="wlibbd" data-wlibx="1"></div><div class="dsp${dcol?" col":""}">${main}${wlibSide(L)}</div>${wFab(T)}</div>`}
+ return NBbare()+`<div class="dfs${wlibOpen?" wlibon":""}">`+head("Notebook","",`<span class="row" style="gap:8px;flex-wrap:wrap;max-width:100%">${tg}${nb}</span>`,"mhd")+`<div class="wlibbar">${edit?`<button type="button" class="btn ghost wback" data-wv="ovw" aria-label="Back to all items">\u2039</button>`:""}<div class="wsrch2">${sv("nsearch")}<input type="text" id="wqm" inputmode="search" enterkeyhint="search" autocomplete="off" value="${esc(wq)}" placeholder="Search notebook" aria-label="Search journal, notes and docs"></div><button type="button" class="btn ghost wlibt${wActive()?" on":""}" data-wlib="1" aria-haspopup="dialog" aria-label="Search and filters">Filters<span class="wlbc" id="wcnt2">${L.length}</span></button></div><div class="wlibbd" data-wlibx="1"></div><div class="dsp${dcol?" col":""}">${main}${wlibSide(L)}</div>${wFab(T)}</div>`}
 function wFab(T){return `<details class="wfab"><summary aria-label="Create a new entry, note or doc">${sv("plus",24,2.5)}</summary><div class="wfm">${T.slice().reverse().map(k=>`<button type="button" ${k==="journal"?'data-jnew="1"':`data-wnew="${k}"`}>${sv("plus",14,2.5)}${k==="journal"?"Entry":WT[k].l}</button>`).join("")}</div></details>`}
 function wlibSide(L){return dside("Library",wAside(L)+`<div class="wlibft"><button type="button" class="btn" data-wlibx="1">Show <span id="wlibn">${L.length}</span> item${L.length===1?"":"s"}</button></div>`).replace('class="card dside','class="card dside wlib'+(wlibOpen?'" role="dialog" aria-modal="true" aria-label="Search and filters':"")).replace('class="dsb" inert','class="dsb"').replace('<button type="button" class="btn ghost sm dcb"','<button type="button" class="btn ghost sm wlibcl" data-wlibx="1" aria-label="Close search and filters">\u2715</button><button type="button" class="btn ghost sm dcb"')}
 function wNew(k){const now=Date.now(),id=uid(),c=wcf.startsWith("c:")?wcf.slice(2):"";
@@ -8515,7 +8573,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
   if((b=g("a"))&&ed(b)){if(e.ctrlKey||e.metaKey)window.open(b.href,"_blank","noopener");return}
   if(b=g("[data-jv]")){jview=b.dataset.jv;render();return}
   if(b=g("[data-jovo]")){jd=b.dataset.jovo;jview="write";render();return}
-  if(g("[data-jmod]")){const m=$("#jmod");if(m){jmo=true;m.showModal()}return}
+  if(g("[data-jmod]")){const m=$("#jmod");if(m){document.querySelectorAll(".wdd[open]").forEach(d=>{d.open=false});jmo=true;m.showModal()}return}
   if(g("[data-jclose]")){jmo=false;const m=$("#jmod");if(m)m.close();return}
   if(e.target.id==="jmod"){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){jmo=false;e.target.close()}return}
   if(b=g("[data-wsv]")){view=b.dataset.wsv;render();return}
@@ -8561,7 +8619,7 @@ const RS=[
    Object.values(S.journal).forEach(j=>{if(Array.isArray(j.st))j.st=j.st.filter(v=>!bad(v))})}},
  {id:"achievements",t:"Achievements",d:"Clears unlock dates. Anything your current data still qualifies for unlocks again.",
   fn(){delete S.ach}},
- {id:"profile",t:"Profile",d:"Clears your name, picture, cover, frame and titles. The confirm phrase then uses “hobbiva”.",
+ {id:"profile",t:"Profile",d:"Clears your name, picture, cover, frame and titles. The confirm phrase then uses “mellodii”.",
   fn(){S.profile={name:"",pic:""}}},
  {id:"everything",t:"Everything",d:"Erases all of the above and the preferences saved with your data. Display settings are kept; use Reset display for those.",
   fn(){S=FRESH();stopTimers();dropFocus();["streaks-hcat","streaks-tmtab","streaks-dtab","streaks-cdtab","streaks-itab","streaks-calm","streaks-calv","streaks-gs-hide","streaks-welcomed"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}}
@@ -8578,7 +8636,7 @@ function uiType(o){const run=()=>new Promise(res=>{let d=document.getElementById
  d.showModal();inp.focus()});
  const p=uiTail.then(run);uiTail=p.catch(()=>{});return p}
 async function doReset(id){const r=RS.find(x=>x.id===id);if(!r)return;
- const nm=((S.profile&&S.profile.name)||"").trim(),phrase=(nm||"hobbiva")+"/"+(id==="habits"?"habits":id);
+ const nm=((S.profile&&S.profile.name)||"").trim(),phrase=(nm||"mellodii")+"/"+(id==="habits"?"habits":id);
  const ok=await uiType({title:"Reset "+r.t.toLowerCase()+"?",msg:r.d+"\n\nThis cannot be undone.",phrase,ok:"Reset"});
  if(!ok)return;
  r.fn();migrate();edit=null;save();render();gifGC(false);
@@ -8839,7 +8897,7 @@ function prefill(v){var P={new:{d:"min",f:"min",den:"comfortable",n:true},some:{
 function seg(id,opts,cur){return '<div class="ob-seg" role="group" aria-label="'+id+'">'+opts.map(function(o){return '<button type="button" data-ob="'+id+'" data-v="'+o[0]+'" aria-pressed="'+(String(cur)===String(o[0]))+'">'+o[1]+'</button>'}).join("")+'</div>'}
 function sw(id,on,t,d){return '<button type="button" class="ob-row" role="switch" aria-checked="'+on+'" data-ob="'+id+'"><span class="t"><b>'+t+'</b><small>'+d+'</small></span><span class="ob-tg"></span></button>'}
 function body(){
- if(i===0)return '<h2>Welcome to Hobbiva</h2><p>Answer a few quick questions and the app will be set up your way. You can change everything later in Settings.</p><label class="ob-lab" for="ob-nm">What should we call you?</label><input id="ob-nm" class="ob-in" maxlength="30" autocomplete="nickname" placeholder="Your name or nickname" value="'+esc(nm)+'"><div class="ob-hint">Shown on your profile. Stays on this device.</div>';
+ if(i===0)return '<h2>Welcome to Mellodii</h2><p>Answer a few quick questions and the app will be set up your way. You can change everything later in Settings.</p><label class="ob-lab" for="ob-nm">What should we call you?</label><input id="ob-nm" class="ob-in" maxlength="30" autocomplete="nickname" placeholder="Your name or nickname" value="'+esc(nm)+'"><div class="ob-hint">Shown on your profile. Stays on this device.</div>';
  if(i===1){var XD=[["new","I\u2019m new to this","Start simple. Analytics, priority and difficulty labels and extra features stay hidden until you want them."],["some","I\u2019ve used a few","A balanced setup with the main features and key statistics."],["exp","I use them a lot","Everything on: full analytics, every feature and compact spacing."]],DN3={min:"Minimal",std:"Default",full:"Power user"};return '<h2>Are you new to productivity apps?</h2><p>Your answer prefills the settings in the next steps, so you may not need to change anything. You can still customize every option.</p>'+XD.map(function(o){return '<button type="button" class="ob-row" data-ob="ex" data-v="'+o[0]+'" aria-pressed="'+(ex===o[0])+'"><span class="t"><b>'+o[1]+'</b><small>'+o[2]+'</small></span><span class="ob-rd"></span></button>'}).join("")+(ex?'<div class="ob-hint">Prefilled: '+DN3[UI.dd]+' detail, '+PLUG.filter(function(q){return plug(q[0])}).length+' of '+PLUG.length+' features shown, '+(UI.pd?'priority and difficulty labels on':'priority and difficulty labels off')+'.</div>':'')}
  if(i===2)return '<h2>Choose a look</h2><p>Pick a theme. It applies right away.</p><div class="ob-themes">'+THEMES.filter(function(t){return!t.pk}).map(function(t){var c=document.documentElement.dataset.theme===t.id&&!UI.custom,s=t.sw||[t.v.bg,t.v.panel,t.v.acc];return '<button type="button" class="ob-sw" data-ob="theme" data-v="'+t.id+'" aria-pressed="'+c+'"><i>'+s.map(function(x){return '<span style="background:'+x+'"></span>'}).join("")+'</i>'+esc(t.name)+'</button>'}).join("")+'</div><span class="ob-lab">Spacing</span>'+seg("den",[["comfortable","Comfortable"],["compact","Compact"]],UI.den);
  if(i===3)return '<h2>How much detail do you want?</h2><p>This sets the dashboard, Habits, Insights and Tasks. Analytics you hide stay in the app and can be shown again. In Settings you can change each page separately.</p>'+[["min","Minimal","Low stimulation","Today\u2019s habits and priorities. Analytics, charts, reports, and priority and difficulty labels are hidden."],["std","Default","Balanced","Key statistics and the most useful widgets. Advanced analytics are tucked away."],["full","Power user","Everything","Full analytics, reports, historical comparisons and extra metrics."]].map(function(o){return '<button type="button" class="ob-row" data-ob="dd" data-v="'+o[0]+'" aria-pressed="'+(UI.dd===o[0])+'"><span class="t"><b>'+o[1]+' <span style="color:var(--mute);font-weight:500">\u2013 '+o[2]+'</span></b><small>'+o[3]+'</small></span><span class="ob-rd"></span></button>'}).join("");
@@ -8878,7 +8936,7 @@ function act(b){
  var y=w.scrollTop;paint();w.scrollTop=y;var s=w.querySelector('[data-ob="'+k+'"]'+(v!==undefined?'[data-v="'+v+'"]':''));if(s)s.focus({preventScroll:true})}
 window.obOpen=function(){
  if(w)return;prevF=document.activeElement;try{if(!localStorage.getItem("streaks-ui")){setDetail("std",1)}}catch(e){}i=0;ex="";adv=false;nm=(S.profile&&S.profile.name)||"";hb="";ct="Health";
- w=document.createElement("div");w.className="ob";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Set up Hobbiva");w.innerHTML='<div class="ob-bg" aria-hidden="true"></div><div class="ob-ui"></div>';ui=w.querySelector(".ob-ui");w.querySelector(".ob-bg").innerHTML=bgsvg();document.body.appendChild(w);
+ w=document.createElement("div");w.className="ob";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Set up Mellodii");w.innerHTML='<div class="ob-bg" aria-hidden="true"></div><div class="ob-ui"></div>';ui=w.querySelector(".ob-ui");w.querySelector(".ob-bg").innerHTML=bgsvg();document.body.appendChild(w);
  w.addEventListener("click",function(e){var b=e.target.closest("[data-ob]");if(b)act(b)});
  w.addEventListener("input",function(e){if(e.target.id==="ob-nm")nm=e.target.value;else if(e.target.id==="ob-hb")hb=e.target.value});
  w.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();act(w.querySelector('[data-ob="next"]'))}});
@@ -8907,7 +8965,7 @@ window.obOpen=function(){
   var T=S.trash||[];
   q$("#mdstt").innerHTML=T.length?'<details class="mdd"><summary>Recently deleted · '+T.length+'</summary><p class="mini" style="padding:8px 0 0">Anything that used a deleted sticker shows a placeholder until you restore it.</p>'+T.map(function(t){return '<div class="mdr"><span class="stk big" aria-hidden="true"><img src="'+t.data+'" alt=""></span><div class="mdn"><span class="mdt">'+esc(t.name)+'</span><span class="mini" style="padding:0">Deleted '+esc(t.at||"")+'</span></div><div class="mdb">'+btn("data-mdtr",t.id,"repeat","Restore")+btn("data-mdtx",t.id,"tmtrash","Delete forever")+'</div></div>'}).join("")+'<div class="row" style="margin-top:10px"><button type="button" class="btn ghost sm" data-mdtclr="1">Empty recently deleted</button></div></details>':"";
   var C=stCats(GL);
-  q$("#mdstb").innerHTML='<details class="mdd"><summary>Built-in stickers · '+GL.length+'</summary><p class="mini" style="padding:8px 0 0">'+lock("Built in")+' These ship with hobbiva and cannot be edited or deleted.</p>'+C.map(function(c){return '<div class="mdg"><b>'+esc(c[0])+'</b><div class="tray">'+c[1].map(function(v){return '<span class="stk" title="'+esc(stname(v))+'">'+icon(v,20)+'</span>'}).join("")+'</div></div>'}).join("")+'</details>'}
+  q$("#mdstb").innerHTML='<details class="mdd"><summary>Built-in stickers · '+GL.length+'</summary><p class="mini" style="padding:8px 0 0">'+lock("Built in")+' These ship with mellodii and cannot be edited or deleted.</p>'+C.map(function(c){return '<div class="mdg"><b>'+esc(c[0])+'</b><div class="tray">'+c[1].map(function(v){return '<span class="stk" title="'+esc(stname(v))+'">'+icon(v,20)+'</span>'}).join("")+'</div></div>'}).join("")+'</details>'}
  function drawSn(){var sd=S.tsnd,cs=sd.cs||[],used=function(k){return S.timers.filter(function(t){return t.snd&&(t.snd.f===k||(t.mode==="pomo"&&t.snd.b===k))}).length},
   row=function(k,n,c){var o=tmSV(k),u=used(k);
    return '<div class="mdr"><div class="mdn">'+(c?'<input type="text" data-mdsren="'+c.id+'" maxlength="40" value="'+esc(n)+'" aria-label="Sound name">':'<span class="mdt">'+esc(n)+'</span>')+
@@ -8916,7 +8974,7 @@ window.obOpen=function(){
   q$("#mdsnl").innerHTML=['a','b','beep'].map(function(k){return row(k,SNDN[k])}).join("")+cs.map(function(c){return row("c:"+c.id,c.name,c)}).join("");
   var v=q$("#mdvol");if(v&&document.activeElement!==v){v.value=sd.vol;q$("#mdvoll").textContent=sd.vol+"%"}
   q$("#mdslots").textContent=(TSMAX-cs.length)+" slot"+(TSMAX-cs.length===1?"":"s")+" left"}
- window.drawMedia=function(){if(!q$("#sec-stickers")||!q$("#udlg").open)return;try{drawSt();drawSn()}catch(e){console.error("hobbiva: stickers & sounds list failed",e)}};
+ window.drawMedia=function(){if(!q$("#sec-stickers")||!q$("#udlg").open)return;try{drawSt();drawSn()}catch(e){console.error("mellodii: stickers & sounds list failed",e)}};
  function later(){clearTimeout(mdt);mdt=setTimeout(window.drawMedia,40)}
  var _save=window.save;window.save=function(){var r=_save.apply(this,arguments);later();return r};
  var _os=window.openSettings;window.openSettings=function(){var r=_os.apply(this,arguments);window.drawMedia();return r};
@@ -8980,9 +9038,9 @@ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});a
 /* PWA: register service worker + install prompt (only on http/https, not file://) */
 (()=>{
   if(!/^https?:$/.test(location.protocol))return;
-  window.hobbivaInstall={ev:null,prompt:async()=>{const e=window.hobbivaInstall.ev;if(!e)return null;e.prompt();const r=await e.userChoice;window.hobbivaInstall.ev=null;return r.outcome}};
-  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.hobbivaInstall.ev=e;document.dispatchEvent(new CustomEvent("hobbiva-installable"))});
-  window.addEventListener("appinstalled",()=>{window.hobbivaInstall.ev=null});
+  window.mellodiiInstall={ev:null,prompt:async()=>{const e=window.mellodiiInstall.ev;if(!e)return null;e.prompt();const r=await e.userChoice;window.mellodiiInstall.ev=null;return r.outcome}};
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.mellodiiInstall.ev=e;document.dispatchEvent(new CustomEvent("mellodii-installable"))});
+  window.addEventListener("appinstalled",()=>{window.mellodiiInstall.ev=null});
   if(!("serviceWorker" in navigator))return;
   window.addEventListener("load",()=>{
     navigator.serviceWorker.register("sw.js").then(reg=>{
@@ -8990,7 +9048,7 @@ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});a
         const w=reg.installing;if(!w)return;
         w.addEventListener("statechange",()=>{
           if(w.state==="installed"&&navigator.serviceWorker.controller){
-            document.dispatchEvent(new CustomEvent("hobbiva-update",{detail:w}));
+            document.dispatchEvent(new CustomEvent("mellodii-update",{detail:w}));
           }
         });
       });
@@ -9254,7 +9312,8 @@ sync();if(window.ResizeObserver&&nav)new ResizeObserver(()=>{ix=-1;ind()}).obser
   const on=v.querySelector(".psb.on")||v.querySelector(".psb"),b=document.createElement("button");
   b.type="button";b.className="pvm";b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded","false");
   b.innerHTML='<span class="pvl"></span>'+chev;b.firstChild.textContent=on?on.textContent:"Views";n.insertBefore(b,v)});
- new MutationObserver(enhance).observe(main,{childList:true});enhance();
+ /* the planner arrows update #main in place, which rebuilds the .nbar children and drops the injected .pvm "Views" button; watch the whole subtree (batched to one frame) so it is put back */
+ {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;enhance()})}).observe(main,{childList:true,subtree:true})}enhance();
  document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest(".pvm");
   document.querySelectorAll(".nbar.pvopen").forEach(n=>{if(!m||!n.contains(m)){n.classList.remove("pvopen");const x=n.querySelector(".pvm");if(x)x.setAttribute("aria-expanded","false")}});
   if(m){const n=m.closest(".nbar"),o=!n.classList.contains("pvopen");n.classList.toggle("pvopen",o);m.setAttribute("aria-expanded",o)}});
@@ -9291,9 +9350,14 @@ sync();if(window.ResizeObserver&&nav)new ResizeObserver(()=>{ix=-1;ind()}).obser
 /* habits header: New habit always sits at the far right, in Detailed or Compact, even when the row wraps */
 .hd.hhd>[data-a="new"]{margin-left:auto!important}
 .hd.hhd>.pager.hpgh{margin:0!important;flex:1 1 auto;justify-content:flex-end}
-.hd.hhd>.pager.hpgh+[data-a="new"]{margin-left:0!important}
+@media(max-width:600px){.hd.hhd{flex-wrap:nowrap!important;gap:10px!important}.hd.hhd>[data-a="new"]{flex:none;white-space:nowrap}}
 /* goals header, phone: reserve room for New goal so it never overlaps the title */
-@media(max-width:600px){.hd.ghd{padding-right:136px;padding-left:0}.hd.ghd h1{overflow-wrap:anywhere}.hd.ghd>.btn{white-space:nowrap}}
+@media(max-width:600px){.hd.ghd{justify-content:flex-start;align-items:center;gap:10px;padding:0}.hd.ghd>div{text-align:left;min-width:0}.hd.ghd h1{margin:0;overflow-wrap:anywhere}.hd.ghd>.btn{position:static;transform:none;margin:0 0 0 auto!important;flex:none;white-space:nowrap}}
+@media(max-width:360px){.hd.hhd{gap:6px!important}.hd.hhd>[data-a="new"]{padding-left:10px!important;padding-right:10px!important}.hd.hhd h1{font-size:calc(22px*var(--tsz,1))!important}}
+@media(max-width:600px){#mw>main:has(>.nbbare){padding-top:env(safe-area-inset-top,0px)!important}}
+@media(max-width:600px){main:has(>.dfs .wmain)>.nbar.nbbare,main:has(>.pp)>.nbar.nbbare{margin-left:0;margin-right:0}}
+/* Goals and Notebook: the textured top bar on its own, with no navigation items */
+.nbar.nbbare>button{display:none!important}.nbar.nbbare{min-height:56px}
 /* phone top bar: the coloured bar always runs the full width (behind the avatar), open or closed; only the controls stay compact */
 @media(max-width:600px){
  .nbar{width:auto;max-width:none;margin-right:calc(-1*var(--mpx,18px));padding-right:calc(var(--mpx,18px) + 52px)}
@@ -9563,7 +9627,7 @@ body:has(.pmd) #btpb{display:none!important}
  .wdd>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--cell);font-weight:700;font-size:calc(13px*var(--tsz,1));cursor:pointer;position:relative;z-index:31;-webkit-tap-highlight-color:transparent}
  .wdd>summary::-webkit-details-marker{display:none}
  .wdd>summary svg{transition:transform .15s}.wdd[open]>summary svg{transform:rotate(180deg)}
- .wtop:has(.wdd[open])~*{opacity:.3;pointer-events:none;transition:opacity .15s}
+ .wtop:has(.wdd[open])~*:not(dialog){opacity:.3;pointer-events:none;transition:opacity .15s}
  .wddp{position:absolute;left:0;right:0;top:100%;z-index:30;max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--panel);border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:12px}
  .wddp .wddr{display:flex;align-items:center;justify-content:space-between;gap:12px}
  .wddp .wddr>label,.wddp .wddr>span:first-child{font-weight:700;font-size:calc(13px*var(--tsz,1));margin:0}

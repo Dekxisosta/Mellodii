@@ -1,6 +1,6 @@
 {
-  "name": "hobbiva – habit tracker",
-  "short_name": "hobbiva",
+  "name": "mellodii – habit tracker",
+  "short_name": "mellodii",
   "description": "Habits, goals, tasks, timer and journal in one place. Works offline.",
   "id": "./",
   "start_url": "./index.html",
