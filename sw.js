@@ -1,7 +1,8 @@
-/* hobbiva service worker: offline-first app shell.
+/* mellodii service worker: offline-first app shell.
    Bump CACHE_VERSION on every release so users get the update. */
-const CACHE_VERSION = "v12";
-const CACHE = "hobbiva-" + CACHE_VERSION;
+const CACHE_VERSION = "v13";
+const PREFIX = "mellodii-";
+const CACHE = PREFIX + CACHE_VERSION;
 const SHELL = [
   "./",
   "./index.html",
@@ -11,16 +12,23 @@ const SHELL = [
   "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png"
 ];
+const NAV_TIMEOUT = 4000; // on a weak/hanging connection, open from cache instead of waiting forever
+
+// Only keep good, same-origin, non-redirected responses (never a 404 / error page / redirect).
+const cacheable = (res) => res && res.ok && res.type === "basic" && !res.redirected;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  // cache:"reload" skips the browser's HTTP cache so a new version never precaches stale files
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))));
   // Do not skipWaiting here: the page asks for it so an update never swaps mid-session.
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("hobbiva-") && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys
+        .filter((k) => (k.startsWith(PREFIX) || k.startsWith("hobbiva-")) && k !== CACHE)
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -35,16 +43,19 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // leave cross-origin calls alone
 
-  // Page navigations: network first (fresh), fall back to cached shell offline.
+  // Page navigations: network first (fresh) but with a timeout, falling back to the cached shell.
   if (req.mode === "navigate") {
+    const fromCache = () =>
+      caches.match("./index.html", { ignoreSearch: true }).then((r) => r || caches.match("./", { ignoreSearch: true }));
+    const net = fetch(req).then((res) => {
+      if (res.status >= 500 && res.status < 600) throw new Error("server " + res.status);
+      if (cacheable(res)) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("./index.html", copy)); }
+      return res;
+    });
+    net.catch(() => {}); // avoid an unhandled rejection if the timeout wins the race
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), NAV_TIMEOUT));
     e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("./index.html", copy));
-          return res;
-        })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+      Promise.race([net, timeout]).catch(() => fromCache().then((r) => r || net))
     );
     return;
   }
@@ -54,7 +65,7 @@ self.addEventListener("fetch", (e) => {
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        if (cacheable(res)) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       });
     })
