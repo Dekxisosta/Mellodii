@@ -1,0 +1,61 @@
+/* ===== Achievement titles (phase 8.2): Duolingo-style badge pills, everywhere a title shows =====
+   Replaces the Discord-style gradient tags cut into shapes (16-title-flair.css). Every title is made by tgh()
+   (05-achievements.js), so this one file restyles the profile, sidebar, Titles tab, Achievements page,
+   pickers and toasts at once. Each title keeps its own colours (--t1 main, --t2 light). */
+span.tg{
+ position:relative;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:24px;
+ padding:2px 11px 4px 3px;border-radius:999px;clip-path:none!important;
+ background:var(--t1);
+ box-shadow:inset 0 -3px 0 rgba(0,0,0,.24),inset 0 2px 0 rgba(255,255,255,.22);
+ color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);
+ font:800 calc(10.5px*var(--tsz,1))/1.2 var(--fb,var(--fdef));letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:middle;
+ animation:none}
+/* the icon sits in a small white circle, tinted with the title colour */
+span.tg>svg{box-sizing:content-box;flex:none;width:12px;height:12px;padding:3px;border-radius:50%;background:#fff;color:var(--t1);filter:none}
+span.tg>span{overflow:hidden;text-overflow:ellipsis;padding-top:1px}
+/* light colours (silver ranks): dark text */
+span.tg.dk{color:#2b3140;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+span.tg.dk>svg{color:#5b6478}
+/* rank and group titles marked special: a soft shine sweeps across now and then */
+span.tg.fx{overflow:hidden}
+span.tg.fx::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:tgShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes tgShine{0%,62%{left:-40%}100%{left:130%}}
+/* the top rank keeps its rainbow, as a moving gradient */
+span.tg.lg{background:linear-gradient(100deg,#ff5f6d,#ffb347,#47c97a,#4facfe,#a78bfa,#ff5f6d);background-size:300% 100%;animation:tgRain 6s linear infinite;color:#fff}
+span.tg.lg>svg{color:#a35ed6}
+@keyframes tgRain{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){span.tg.fx::after,span.tg.lg{animation:none}span.tg.fx::after{display:none}}
+/* the shapes from the old style are no longer used */
+span.tg:is(.s-tag,.s-cut,.s-slant,.s-swallow,.s-hex,.s-oct,.s-ticket,.s-crest){padding:2px 11px 4px 3px}
+
+/* ---------- where titles sit ---------- */
+/* sidebar profile and small places: a touch smaller */
+.ptag span.tg{min-height:20px;padding:1px 9px 3px 2px;font-size:calc(9.5px*var(--tsz,1))}
+.ptag span.tg>svg{width:10px;height:10px;padding:2px}
+/* profile page: titles under the name, a little larger */
+.pp2 .p2-who .pct span.tg{min-height:28px;padding:3px 13px 5px 4px;font-size:calc(11.5px*var(--tsz,1))}
+.pp2 .p2-who .pct span.tg>svg{width:13px;height:13px;padding:4px}
+/* rank tile on the profile page */
+.pp2 .p2-t b.p2-rk span.tg{font-size:calc(11px*var(--tsz,1))}
+/* title pickers: the chosen title gets the Duolingo selected-answer box */
+.ttc:has(.tg){padding:6px;border:2px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.ttc:has(.tg):active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.ttc.on:has(.tg){border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 12%,var(--panel));box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,var(--line))}
+.ttc:not(.on) .tg{opacity:1;filter:saturate(.75)}
+/* titles not earned yet (locked lists) stay readable but quiet */
+.lock span.tg,[aria-disabled=true] span.tg,.ttc[disabled] span.tg{filter:grayscale(1);opacity:.55}
+
+/* ---------- rank titles: a shape per tier, fancier as you climb ----------
+   rk0 Apprentice hexagon ends · rk1 Adept ticket notches · rk2 Veteran swallowtail + arrow banner
+   rk3 Master shield crest · rk4 Grandmaster starburst edges · rk5 Legend folded ribbon (plus the rainbow).
+   The shapes replace the rounded ends, so they get a little extra side padding to keep the icon clear. */
+span.tg.rk{border-radius:0}
+span.tg.rk0{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)!important;padding-left:11px;padding-right:15px}
+span.tg.rk1{clip-path:polygon(0 0,100% 0,100% 28%,calc(100% - 6px) 50%,100% 72%,100% 100%,0 100%,0 72%,6px 50%,0 28%)!important;padding-left:10px;padding-right:15px;border-radius:3px}
+span.tg.rk2{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,9px 50%)!important;padding-left:13px;padding-right:19px}
+span.tg.rk3{clip-path:polygon(0 0,50% 4px,100% 0,100% calc(100% - 6px),50% 100%,0 calc(100% - 6px))!important;padding:6px 14px 8px 6px}
+span.tg.rk4{clip-path:polygon(0 0,100% 0,calc(100% - 7px) 25%,100% 50%,calc(100% - 7px) 75%,100% 100%,0 100%,7px 75%,0 50%,7px 25%)!important;padding-left:13px;padding-right:17px}
+span.tg.rk5{clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%)!important;padding-left:16px;padding-right:20px}
+/* smaller places (sidebar, planner) scale the extra padding down a touch */
+.ptag span.tg.rk{padding-left:9px;padding-right:13px}
+.ptag span.tg.rk3{padding:4px 11px 6px 4px}

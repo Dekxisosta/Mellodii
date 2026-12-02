@@ -1,0 +1,10 @@
+/* keychains hanging from the top of the planner pen; they show whenever the planner is in its two-page layout (the pen is hidden in the one-column layout, and they hide with it) */
+.kcl{position:absolute;inset:0;z-index:20;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .18s ease}
+.kcl.on{visibility:visible;opacity:1}
+@media(prefers-reduced-motion:reduce){.kcl{transition:none}}
+.kcl>svg.kcw{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.kcl .kcc{fill:none;stroke:color-mix(in srgb,var(--ink) 60%,transparent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 2.5}
+.kcl .kcr{fill:var(--panel);stroke:var(--acc);stroke-width:2.5}
+.kct{position:absolute;left:0;top:0;width:68px;height:68px;display:block;transform-origin:50% 0;background:none;border:0;box-shadow:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.kct.drag{cursor:grabbing;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+.kct img,.kct svg{display:block;width:68px;height:68px;object-fit:contain;pointer-events:none;-webkit-user-drag:none}

@@ -1,0 +1,53 @@
+/* ---- adhd-friendly layer ---- */
+#qcb{position:fixed;right:20px;bottom:20px;z-index:110;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#qcb[hidden]{display:none}
+#qcb svg{width:24px;height:24px}
+#ntoast{position:fixed;right:20px;bottom:84px;z-index:121;display:flex;flex-direction:column;gap:10px;max-width:min(340px,calc(100vw - 40px))}
+#atoast{bottom:84px}
+#ntoast .nt{background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#ntoast .nt b{display:block;margin-bottom:2px}
+#ntoast .nt span{color:var(--mute);font-size:calc(13px*var(--tsz,1))}
+.tkm{margin:3px 0 0;color:var(--mute);font-size:calc(11px*var(--tsz,1))}
+.tdet{margin-top:10px!important}.tdet .tag:empty{display:none}.tlogd{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.tlogd summary{cursor:pointer;padding:10px 0;font-size:calc(12px*var(--tsz,1));font-weight:700;color:var(--mute);list-style:none;display:flex;align-items:center;gap:8px}
+.tlogd summary::-webkit-details-marker{display:none}.tlogd summary::after{content:"\25BE";margin-left:auto;transition:transform .15s}.tlogd[open] summary::after{transform:rotate(180deg)}
+.tlogd #tlog{padding:0 0 12px;max-height:240px;overflow:auto}
+.tlm{margin:0 0 10px;font-size:calc(12px*var(--tsz,1));color:var(--mute)}
+.tll{list-style:none;margin:0;padding:0 0 0 4px}
+.tll li{position:relative;display:flex;gap:12px;padding:0 0 12px}
+.tll li::before{content:"";position:absolute;left:5px;top:12px;bottom:0;width:2px;background:var(--line)}.tll li:last-child::before{display:none}
+.tll li i{width:12px;height:12px;border-radius:50%;background:var(--mute);flex:none;margin-top:3px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--bg)}
+.tll li.tl-created i{background:var(--acc)}.tll li.tl-done i{background:#2fa37a}.tll li.tl-reopened i{background:#e59a1e}.tll li.tl-edited i{background:#9b5de5}.tll li.tl-moved i{background:#2a9fd6}
+.tll b{font-size:calc(13px*var(--tsz,1));margin-right:6px}.tll span{font-size:calc(12px*var(--tsz,1))}.tll small{display:block;color:var(--mute);font-size:calc(11px*var(--tsz,1));margin-top:1px}
+/* animated notifications */
+@keyframes toIn{0%{opacity:0;transform:translateX(48px) scale(.94)}60%{opacity:1;transform:translateX(-5px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes toOut{to{opacity:0;transform:translateX(48px) scale(.94)}}
+@keyframes toInUp{0%{opacity:0;transform:translateY(32px) scale(.96)}60%{opacity:1;transform:translateY(-4px)}100%{opacity:1;transform:none}}
+@keyframes toOutDn{to{opacity:0;transform:translateY(32px) scale(.96)}}
+@keyframes toPop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:none}}
+@keyframes toShine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(420%) skewX(-20deg)}}
+@keyframes toBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#atoast>*,#ntoast>*{animation:toIn .42s cubic-bezier(.2,.8,.2,1) both}
+#atoast>.tout,#ntoast>.tout{animation:toOut .24s ease-in both;pointer-events:none}
+#atoast button{position:relative;overflow:hidden}
+#atoast .ai{animation:toPop .55s .15s cubic-bezier(.34,1.56,.64,1) both}
+#atoast button::before{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent),transparent);animation:toShine .9s .35s ease-out both;pointer-events:none}
+#atoast button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);transform-origin:left;animation:toBar 5s linear both;pointer-events:none}
+#ntoast .nt{position:relative;overflow:hidden}
+@media(max-width:600px){#atoast>*,#ntoast>*{animation-name:toInUp}#atoast>.tout,#ntoast>.tout{animation-name:toOutDn}}
+@media(prefers-reduced-motion:reduce){#atoast>*,#ntoast>*,#atoast .ai,#atoast button::before,#atoast button::after{animation:none!important}#atoast>.tout,#ntoast>.tout{animation:toFade .12s both!important}@keyframes toFade{to{opacity:0}}}
+.calm{border-top:4px solid var(--acc)}
+.calm .tr:last-of-type{border-bottom:0}
+/* ---- analytics ---- */
+.abars{display:flex;align-items:flex-end;gap:6px}
+.ab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:calc(10px*var(--tsz,1));color:var(--mute)}
+.ab em{font-style:normal;min-height:12px}
+.abt{height:90px;width:100%;display:flex;align-items:flex-end}
+.abt i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}
+.ab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* ---- csv import and export ---- */
+.csvr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.csvc{display:flex;align-items:flex-start;gap:10px;margin:0;color:var(--ink);cursor:pointer;flex:1;min-width:0;font-weight:400}
+.csvc input{width:auto;margin:3px 0 0}
+.csvb{display:flex;gap:6px;flex:none}
+@media(max-width:640px){.csvr{flex-direction:column;align-items:stretch}}

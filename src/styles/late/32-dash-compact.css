@@ -1,0 +1,106 @@
+/* ===== Dashboard, compact pass (phase 8.2c) =====
+   Goal: habits, tasks, goals and notebook entries show up at first glance. Nothing is hidden behind a
+   fixed 100vh; the pages just waste less height. Left page: slimmer banner, the big counter, ring and
+   stats share one band, the "N to go" line goes (the focus roll does that job), habit rows are one line.
+   Right page: profile shrinks to a header strip, then goals and notebook come straight after it. */
+
+/* section rhythm */
+.bkw .bkpg .bks{margin-top:18px!important}
+.bkw .bkpg .bks>h3{margin-bottom:8px!important}
+.bkw .bks .bksh{margin-bottom:8px!important;padding-bottom:6px!important}
+
+@media(min-width:601px){
+ .bkw .bkpg{padding-top:22px!important}
+ .bkw .bkstrip{height:56px!important;min-height:0!important;margin-bottom:10px!important}
+ .bkw .bkstrip img{height:100%!important;object-fit:cover}
+ .bkw .bkhd{margin-bottom:4px!important;min-height:0!important}
+ .bkw .bkhd h2{font-size:calc(26px*var(--tsz,1))!important}
+ /* counter band: number, ring and the three stats on one compact block */
+ .bkw .bkpg.bkl>.bknote{display:none!important}
+}
+@media(min-width:1101px){
+ .bkw .bkbig{min-height:0!important;padding:4px 0 0!important;margin:0!important;gap:6px 12px!important;align-items:center!important}
+ .bkw .bkbig>b{font-size:calc(58px*var(--tsz,1))!important;line-height:.9!important}
+ .bkw .bkbig>span{font-size:calc(26px*var(--tsz,1))!important}
+ .bkw .bkbig .bkring{transform:scale(.72);transform-origin:right center;margin:-18px 0!important}
+ .bkw .bkbig .bkmx{margin-top:4px!important;gap:8px!important}
+ .bkw .bkbig .bkmx>*{padding:5px 8px!important;min-height:0!important}
+ .bkw .bkbig .bkmx b{font-size:calc(18px*var(--tsz,1))!important}
+}
+/* habit rows: name and meta on one line, smaller tiles */
+.bkw .bkhl{gap:6px!important}
+.bkw .bkhr{min-height:0!important;padding:6px 10px!important;gap:10px!important;align-items:center}
+.bkw .bkhn{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:2px 10px!important;min-width:0}
+.bkw .bkhn .bkt{font-size:calc(14.5px*var(--tsz,1))!important;line-height:1.3}
+.bkw .bkhm{margin:0!important;gap:6px!important}
+.bkw .bkhr .bkck{width:30px!important;height:30px!important;min-width:30px!important}
+.bkw .bkhr .bkhs:has(svg)~.bkhn{flex:1}
+/* profile on the right page becomes a slim header strip */
+.bkw .bkpc>h3{display:none!important}
+.bkw .bkpc{margin-top:0!important}
+.bkw .bkpc .bkpr{min-height:0!important;padding:10px 12px!important;gap:12px!important}
+.bkw .bkpc .avw{transform:scale(.82);transform-origin:left center;margin-right:-6px}
+.bkw .bkpc .bkpcs{margin:8px 0 0!important;padding:0!important;gap:4px 10px!important;row-gap:4px!important}
+.bkw .bkpc .bkpcs>div{padding:0!important}
+.bkw .bkpc .bkpcs dt,.bkw .bkpc .bkpcs>div>:first-child{font-size:calc(11px*var(--tsz,1))!important}
+.bkw .bkpc .bkpl{display:none!important}
+/* mood: one row, the caption only when something is logged */
+.bkw .bkpg .bks .mood{min-height:36px!important;padding:2px!important}
+.bkw .bkpg .bks:has(.mood)>p.mini{padding-top:2px!important;font-size:calc(12px*var(--tsz,1))}
+/* goals and notebook rows a touch tighter */
+.bkw .bkrow{padding-top:6px!important;padding-bottom:6px!important}
+@media(max-width:600px){
+ .bkw .bkbig .bkmx>*,.bkw .bkrr .bkmx>*{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important}
+ .bkw .bkpg .bks{margin-top:16px!important}
+}
+/* the three stat boxes become a slim chip row */
+@media(min-width:1101px){
+ .bkw .bkbig .bkmx{justify-content:stretch!important;width:100%}
+ .bkw .bkbig .bkmts{flex:1 1 0!important}
+ .bkw .bkbig .bkmx{flex-wrap:nowrap!important}
+ .bkw .bkbig .bkmts{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:center!important;gap:6px!important;padding:6px 8px!important;min-height:0!important}
+ .bkw .bkbig .bkmts>*{margin:0!important}
+}
+/* task rows on one line: title, due date, priority, tick */
+.bkw .bkpg .tr{padding-top:7px!important;padding-bottom:7px!important;min-height:0!important;align-items:center}
+.bkw .bkpg .tr>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.bkw .bkpg .tr>div:first-child .kd{margin:0!important;font-size:calc(12px*var(--tsz,1))}
+.bkw .bkpg .tr .bktk{width:30px!important;height:30px!important}
+/* mood: just the faces; the selected face already says how today went */
+.bkw .bkr .bks:has(.mood)>p.mini{display:none}
+@media(min-width:1101px){
+ .bkw .bkbig>.bkmx{flex:1 1 100%!important}
+ .bkw .bkbig .bkmts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%;padding:0!important}
+ .bkw .bkbig .bkmt{display:flex!important;align-items:baseline;justify-content:center;gap:6px;padding:6px 10px!important;min-height:0!important}
+}
+/* tablets: stats on the left, ring on the right, instead of a ring floating alone under the chips */
+@media(min-width:601px) and (max-width:1100px){
+ .bkw .bkbig:has(>.bkmx){display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:4px!important}
+ .bkw .bkbig:has(>.bkmx)>.bkmx{order:-1}
+ .bkw .bkbig:has(>.bkmx)>.bkring{margin:0!important}
+ .bkw .bkbig .bkmts{gap:8px!important}
+ .bkw .bkbig .bkmt{padding:8px 10px!important}
+ .bkw .bkstrip{height:64px!important;min-height:0!important}
+}
+
+/* habit rows: each habit's sticker sits on the left like a real sticker stuck on the page,
+   a little tilted, with a white die-cut edge, peeking just past the row's top and bottom */
+.bkw .bkhl .bkhr{position:relative;overflow:visible!important;padding-left:8px!important}
+.bkw .bkhl .bkhr .bkhs{position:relative!important;inset:auto!important;right:auto!important;top:auto!important;left:auto!important;flex:none!important;order:-1;
+ width:56px!important;height:56px!important;margin:-16px 4px -16px -6px!important;opacity:1!important;display:grid!important;place-items:center;
+ transform:rotate(-8deg)!important;transition:transform .2s cubic-bezier(.3,1.4,.5,1);z-index:2;pointer-events:none;-webkit-mask-image:none!important;mask-image:none!important}
+.bkw .bkhl .bkhr:nth-child(even) .bkhs{transform:rotate(7deg)!important}
+.bkw .bkhl .bkhr:hover .bkhs{transform:rotate(0) scale(1.08)!important}
+.bkw .bkhl .bkhr .bkhs img{width:56px!important;height:56px!important;object-fit:contain;opacity:1!important;
+ filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 2px rgba(0,0,0,.22))!important}
+/* habits with a plain icon get a sticker-style tile in the habit's colour */
+.bkw .bkhl .bkhr .bkhs:not(:has(img)){width:42px!important;height:42px!important;margin:-8px 11px -8px 1px!important;border-radius:12px;
+ background:var(--hc,var(--acc));color:#fff!important;border:3px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.bkw .bkhl .bkhr .bkhs svg{width:20px!important;height:20px!important;opacity:1!important;color:#fff!important;stroke:currentColor}
+/* a done habit's sticker stays bright: it's the reward */
+.bkw .bkhl .bkhr.on .bkhs{filter:none!important;opacity:1!important}
+@media(max-width:600px){.bkw .bkhl .bkhr .bkhs:has(img),.bkw .bkhl .bkhr .bkhs img{width:48px!important;height:48px!important}.bkw .bkhl .bkhr .bkhs:has(img){margin:-12px 2px -12px -4px!important}}
+.bkw .bkhl{padding-top:6px}
+
+.bkw .bkhl:has(img){gap:12px!important}
+.bkw .bkhl .bkhr{min-height:48px!important}

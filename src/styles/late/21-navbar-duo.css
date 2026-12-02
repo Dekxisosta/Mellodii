@@ -1,0 +1,88 @@
+/* ===== Duolingo-style navigation, part 2 (phase 8.2) =====
+   1 phones: the bottom bar, tools card and profile menu use the sidebar's illustrated icons
+   2 tablet + desktop: the top navbar tabs become chunky 3D buttons (2px border, solid bottom edge that
+     presses down), bold uppercase labels and coloured icons; the chosen tab is tinted with the accent. */
+
+/* dark themes: the soft grey parts of the artwork step down so they do not glare (sidebar has its own rule) */
+:root:is([data-theme=dark],[data-theme=midnight],[data-theme=forest],[data-theme=mocha],[data-theme=black]) :is(#bnav,#bfan,#bpm) .nart [fill="#d5dce6"]{fill:#5b6478}
+
+/* ---------- 1. phones ---------- */
+@media(max-width:600px){
+ #bnav .bw .nart{width:27px;height:27px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+ #bnav .bi.on .bw .nart{transform:translateY(-1px) scale(1.08)}
+ #bnav .bi:not(.on) .bw .nart{filter:saturate(.85)}
+ #btools .nart{width:26px;height:26px}
+ body.toolsopen #btools .nart.bo{display:none}
+ /* tools card: the artwork sits on its own, no grey chip behind it */
+ #bfan .bf svg.nart{width:32px;height:32px;padding:0;background:none;border-radius:0}
+ #bfan .bf.on svg.nart{background:none}
+ /* profile menu rows */
+ #bpm .bpi .nart{width:24px;height:24px}
+}
+
+/* ---------- 2. tablet + desktop navbar ---------- */
+@media(min-width:601px){
+ .nbar{align-items:center;padding-top:8px;padding-bottom:10px}
+ .nbar .dtabs,.nbar .htabs>div[role=tablist],.nbar .htabs{gap:10px;align-items:center;padding:4px 2px 7px!important;margin-bottom:0!important}
+ /* the old bookmark ribbon let the strip hang 22px below the bar; the buttons now sit inside it */
+ /* every tab, the habit "add category" button and the planner's Today/Week/Month/Year */
+ .nbar .dtabs>button,.nbar .htabs>div>button,.nbar .htabs .hadd,html .nbar .pvs .psb{
+  position:relative;flex:0 0 auto;display:inline-flex;flex-direction:row;align-items:center;gap:8px;height:42px;margin:0!important;padding:0 16px!important;
+  border:2px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 0 var(--line);clip-path:none!important;
+  color:var(--mute);font:800 calc(12.5px*var(--tsz,1))/1 var(--fb,var(--fdef));letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  transition:transform .08s,box-shadow .08s,background .15s,border-color .15s,color .15s}
+ .nbar .dtabs>button:hover,.nbar .htabs>div>button:hover,.nbar .htabs .hadd:hover,html .nbar .pvs .psb:hover{background:color-mix(in srgb,var(--ink) 4%,var(--panel));color:var(--ink)}
+ /* pressing pushes the button down onto its edge */
+ .nbar .dtabs>button:active,.nbar .htabs>div>button:active,.nbar .htabs .hadd:active,html .nbar .pvs .psb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+ /* the chosen tab: tinted face, accent border and edge, accent label (Duolingo's selected answer) */
+ .nbar .dtabs>button.on,.nbar .htabs>div>button.on,html .nbar .pvs .psb.on{
+  background:color-mix(in srgb,var(--acc) 13%,var(--panel));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));
+  box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc)}
+ .nbar .dtabs>button.on:active,.nbar .htabs>div>button.on:active,html .nbar .pvs .psb.on:active{box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,var(--line))}
+ .nbar .dtabs>button.on::before,.nbar .dtabs>button.on::after,.nbar .htabs>div>button.on::before,.nbar .htabs>div>button.on::after{display:none!important}
+ .nbar .dtabs>button:focus-visible,.nbar .htabs>div>button:focus-visible,.nbar .htabs .hadd:focus-visible,html .nbar .pvs .psb:focus-visible{outline:none;border-color:var(--acc)}
+ /* icons: thicker strokes and a different colour per tab, like a box of crayons */
+ .nbar .dtabs>button svg,.nbar .htabs>div>button svg,.nbar .htabs .hadd svg{width:19px!important;height:19px!important;stroke-width:2.4;flex:none}
+ .nbar .dtabs>button:nth-child(8n+1) svg,.nbar .htabs>div>button:nth-child(8n+1) svg{color:#1c8ef6}
+ .nbar .dtabs>button:nth-child(8n+2) svg,.nbar .htabs>div>button:nth-child(8n+2) svg{color:#ff4b4b}
+ .nbar .dtabs>button:nth-child(8n+3) svg,.nbar .htabs>div>button:nth-child(8n+3) svg{color:#58cc02}
+ .nbar .dtabs>button:nth-child(8n+4) svg,.nbar .htabs>div>button:nth-child(8n+4) svg{color:#ce82ff}
+ .nbar .dtabs>button:nth-child(8n+5) svg,.nbar .htabs>div>button:nth-child(8n+5) svg{color:#ff9600}
+ .nbar .dtabs>button:nth-child(8n+6) svg,.nbar .htabs>div>button:nth-child(8n+6) svg{color:#00b894}
+ .nbar .dtabs>button:nth-child(8n+7) svg,.nbar .htabs>div>button:nth-child(8n+7) svg{color:#7a6cff}
+ .nbar .dtabs>button:nth-child(8n+8) svg,.nbar .htabs>div>button:nth-child(8n+8) svg{color:#ff7eb6}
+ .nbar .htabs .hadd{border-style:dashed;box-shadow:none;color:var(--mute)}
+ .nbar .htabs .hadd svg{color:var(--mute)}
+ /* planner: the view switch reads as its own group, a little smaller */
+ html .nbar .pvs{gap:8px;padding:4px 2px 6px;border:0;background:none;align-items:center}
+ html .nbar .pvs .psb{height:38px;padding:0 14px!important;border-radius:12px}
+ /* the scroll arrows match: small round 3D buttons */
+ .nbar .nsc{width:34px;height:34px;min-height:0;align-self:center;flex:none;border:2px solid var(--line);border-radius:50%;background:var(--panel);box-shadow:0 3px 0 var(--line);color:var(--mute);transition:transform .08s,box-shadow .08s}
+ .nbar .nsc:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+ .nbar .nsc:disabled{opacity:.35;box-shadow:none}
+ /* "icons only" navbar setting: square buttons */
+ :root[data-nbl=icons] .nbar .dtabs>button,:root[data-nbl=icons] .nbar .htabs>div>button{padding:0 11px!important}
+}
+@media(prefers-reduced-motion:reduce){.nbar .dtabs>button,.nbar .htabs>div>button,.nbar .htabs .hadd,html .nbar .pvs .psb,.nbar .nsc,#bnav .bw .nart{transition:none}}
+
+/* ---------- the chosen section tab hangs like a bookmark again, in the chunky style ----------
+   Solid accent face with white label, square bottom corners, and a notched tail that drops below the bar.
+   The strip gets 24px of room underneath (taken back with a negative margin) so the tail is not clipped. */
+@media(min-width:601px){
+ .nbar .dtabs,.nbar .htabs{padding-bottom:28px!important;margin-bottom:-24px!important}
+ .nbar .dtabs>button.on,.nbar .htabs>div>button.on{
+  z-index:3;background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff);
+  border-bottom-left-radius:0;border-bottom-right-radius:0;
+  box-shadow:inset -5px 0 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.22)}
+ .nbar .dtabs>button.on svg,.nbar .htabs>div>button.on svg{color:var(--onacc,#fff)!important}
+ .nbar .dtabs>button.on:active,.nbar .htabs>div>button.on:active{transform:none;box-shadow:inset -5px 0 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.22)}
+ .nbar .dtabs>button.on::after,.nbar .htabs>div>button.on::after{
+  content:"";display:block!important;position:absolute;left:-2px;right:-2px;top:calc(100% - 1px);height:22px;pointer-events:none;
+  background:linear-gradient(90deg,var(--acc) calc(100% - 7px),color-mix(in srgb,var(--acc) 82%,#000) calc(100% - 7px));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 62%,0 100%)}
+ :root[data-nbl=icons] .nbar .dtabs>button.on::after,:root[data-nbl=icons] .nbar .htabs>div>button.on::after{height:16px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:601px){
+ .nbar .dtabs>button.on::after,.nbar .htabs>div>button.on::after{animation:bmDrop .32s cubic-bezier(.34,1.56,.64,1)}
+ @keyframes bmDrop{from{transform:scaleY(.2);transform-origin:top}}
+}

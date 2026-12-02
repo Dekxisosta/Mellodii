@@ -1,0 +1,79 @@
+/* ===== Buddy v4 (phase 8.3f): centred console, keychains, rooms, shop modal, planner card ===== */
+main[data-view=pet]{padding-top:0!important}
+main[data-view=pet] .pv4{position:relative;padding:16px 0 40px;background:none!important}
+.pv4top{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pv4top .btn{display:inline-flex;align-items:center;gap:6px}
+.pshopb{background:#ffc83d!important;border-color:#e0a21a!important;color:#5a3d00!important;box-shadow:0 3px 0 #c88a0a!important}
+.pshopb .pcoin{box-shadow:inset -2px -2px 0 #e0a21a,inset 2px 2px 0 #ffe28a,0 0 0 1.5px #7a4f00}
+.pshopb span{padding-left:6px;margin-left:2px;border-left:2px solid rgba(90,61,0,.25)}
+.pv4c{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pv4c .pdev{width:min(400px,100%)}
+/* earn summary */
+.pearn2{display:flex;align-items:center;gap:12px;width:min(560px,100%);padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 3px 0 var(--line)}
+.pe2i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,#e8962e 16%,var(--panel));color:#e8962e}
+.pe2t{flex:1;min-width:0;font-size:calc(13.5px*var(--tsz,1));line-height:1.4}
+.pe2w{color:#c0335c;font-weight:700}
+.pe2b{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.pearn2{flex-wrap:wrap}.pe2b{width:100%;justify-content:flex-start}}
+/* keychain hanging from the top-right corner */
+.pkey{position:absolute;right:-6px;top:-30px;z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:50% 0}
+.kyR{display:block;width:22px;height:22px;border-radius:50%;border:4px solid #c9cfda;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.18)}
+.kyC{display:block;width:4px;height:16px;margin-top:-2px;background:repeating-linear-gradient(#b5bcc9 0 4px,#8d96a8 4px 6px)}
+.kyCh{display:block;margin-top:-2px;filter:drop-shadow(1px 0 0 #2a1f33) drop-shadow(-1px 0 0 #2a1f33) drop-shadow(0 1px 0 #2a1f33) drop-shadow(0 -1px 0 #2a1f33) drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.kyCh svg{display:block}
+@media(prefers-reduced-motion:no-preference){.pv4 .pkey{animation:pkSw 3.2s ease-in-out infinite}}
+@keyframes pkSw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+.pdev.shell-egg .pkey{right:auto;left:50%;top:-14px;margin-left:-11px}
+.pdev.shell-egg .pkey .kyR{visibility:hidden}
+.pkey.mini{position:static;transform:none}
+.mkkey{display:grid!important;place-items:center;height:80px!important;background:var(--cell)!important;border-radius:10px}
+.mkno{color:var(--mute);font-size:12px;font-weight:700}
+/* ===== rooms: minimal pixel page backgrounds ===== */
+.proom{background-color:var(--bg)}
+.room-grid{background-image:linear-gradient(color-mix(in srgb,var(--p1) 10%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--p1) 10%,transparent) 2px,transparent 2px);background-size:24px 24px}
+.room-dots{background-image:radial-gradient(color-mix(in srgb,var(--p2) 30%,transparent) 2px,transparent 2.5px);background-size:22px 22px}
+.room-checker{background-image:repeating-conic-gradient(color-mix(in srgb,var(--p4) 9%,var(--bg)) 0 25%,var(--bg) 0 50%);background-size:48px 48px}
+.room-stripes{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--p3) 12%,var(--bg)) 0 16px,var(--bg) 16px 32px)}
+.room-clouds{background-color:#d7efff;background-image:
+ linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),
+ linear-gradient(#fff,#fff),linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);
+ background-size:48px 12px,24px 12px,72px 12px,40px 10px,20px 10px,60px 10px;
+ background-position:10% 80px,calc(10% + 12px) 68px,12% 92px,78% 200px,calc(78% + 10px) 190px,76% 210px;background-repeat:no-repeat}
+:root:is([data-theme=dark],[data-theme=midnight],[data-theme=forest],[data-theme=mocha],[data-theme=black]) .room-clouds{background-color:#1e2a44}
+.room-stars{background-color:#141a3f;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#ffd36b 1.5px,transparent 2px),radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.5px);background-size:120px 90px,170px 130px,60px 50px;background-position:0 0,40px 60px,20px 30px}
+.room-stars .pearn2{background:#1e2552;border-color:#2f3772;color:#e6ebfa;box-shadow:0 3px 0 #2f3772}
+.room-grass{background-image:linear-gradient(transparent calc(100% - 64px),#6cc35a calc(100% - 64px),#6cc35a calc(100% - 56px),#58b049 calc(100% - 56px)),linear-gradient(#cfeeff,#eef9ff 60%)}
+main.room-grass{background-attachment:fixed}
+.room-bricks{background-image:linear-gradient(color-mix(in srgb,var(--line) 80%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--line) 80%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--line) 80%,transparent) 2px,transparent 2px);background-size:48px 24px,48px 48px,48px 48px;background-position:0 0,0 0,24px 24px;background-color:color-mix(in srgb,var(--p5) 6%,var(--bg))}
+.mkroom{display:block!important;height:80px!important;border-radius:10px;border:2px solid var(--line);position:relative;overflow:hidden}
+.mkdev{position:absolute;left:50%;top:50%;width:26px;height:36px;margin:-18px 0 0 -13px;border-radius:5px 5px 10px 5px;background:var(--p1);box-shadow:0 3px 0 color-mix(in srgb,var(--p1) 60%,#000),inset 0 0 0 4px rgba(0,0,0,.0)}
+.mkdev::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:14px;border-radius:2px;background:#bfe6ff}
+/* ===== shop modal ===== */
+.pshopd{width:min(760px,calc(94vw/var(--ui,1)));max-height:88vh;padding:16px 18px!important;flex-direction:column}
+.pshopd[open]{display:flex}
+.pshh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pshh h2{flex:1;margin:0;font-family:var(--fb,var(--fdef))!important;font-weight:800!important;font-size:calc(19px*var(--tsz,1))!important}
+.pshx{width:38px;height:38px;border:0;border-radius:10px;background:var(--cell);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.pshopd .mkg{overflow:auto;padding:4px 2px 8px;min-height:240px}
+.pshn{display:flex;align-items:center;gap:4px;padding:8px 0 0!important}
+@media(max-width:600px){.pshopd{width:100vw;max-width:100vw;max-height:92vh;padding:12px!important}}
+/* ===== planner: Buddy card under the profile ===== */
+.bkbud{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:8px 12px 8px 8px;border:2px solid color-mix(in srgb,var(--p2) 45%,var(--line));border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--p2) 12%,var(--panel)),color-mix(in srgb,var(--p3) 12%,var(--panel)));color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--p2) 40%,var(--line));transition:transform .1s,box-shadow .1s}
+.bkbud:hover{transform:translateY(-1px)}
+.bkbud:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--p2) 40%,var(--line))}
+.bkbudp{flex:none;display:grid;place-items:end center;width:64px;height:60px;border-radius:12px;border:2px solid #2a1f33;overflow:hidden;background:linear-gradient(#a9dcff 0 60%,#6cc35a 60%)!important;image-rendering:pixelated}
+.bkbudp svg.pet{margin-bottom:-2px}
+@media(prefers-reduced-motion:no-preference){.bkbud .pet .pbod{animation:pxBob 1s steps(1,end) infinite!important}}
+.bkbudt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bkbudt small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--p2) 70%,var(--ink))}
+.bkbudt b{font-size:calc(14px*var(--tsz,1));line-height:1.25}
+.bkbudm{display:flex;gap:4px}
+.bkbudm i{display:block;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--v),var(--cell) var(--v))}
+.bkbudg{flex:none;display:flex;align-items:center;gap:4px;color:var(--mute)}
+.bkbudg b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff4b4b;color:#fff;font-size:12px;line-height:22px;text-align:center}
+
+main[data-view=pet].proom{transition:background-color .3s}
+@media(max-width:600px){.pv4top{flex-wrap:nowrap;justify-content:flex-start;padding-right:44px}.pv4top .btn:not(.pshopb){font-size:0;gap:0;padding:0 10px}.pv4top .btn:not(.pshopb) svg{width:18px;height:18px}.pv4c{padding-top:26px}}
+.pv4c .pdev{margin-top:20px}
+@media(max-width:600px){.pv4 .pkey{right:12px}}
+.pshopd:not([open]){display:none!important}

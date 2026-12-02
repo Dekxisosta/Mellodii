@@ -1,0 +1,81 @@
+/* ===== Notebook: touch layout for phones and tablets ===== */
+.wsrch2,.wfab{display:none}
+@media(max-width:820px),(pointer:coarse) and (max-width:1100px){
+ .dfs button,.dfs [role=button],.dfs summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ /* search lives in the bar; Filters opens the sheet */
+ .dfs .wlibbar{gap:8px;align-items:stretch}
+ .dfs .wsrch2{display:block;position:relative;flex:1 1 auto;min-width:0}
+ .wsrch2 svg{position:absolute;left:13px;top:50%;margin-top:-8px;width:16px;height:16px;color:var(--mute);pointer-events:none}
+ .wsrch2 input{width:100%;height:44px;padding-left:38px}
+ .dfs .wlibt{flex:none;width:auto;min-height:44px;padding:0 14px;gap:8px}
+ .dfs .wlibt .wlbc{min-width:22px;padding:1px 7px;border-radius:999px;background:var(--cell);font-weight:700;text-align:center;color:var(--mute)}
+ .dfs .wlibt.on .wlbc{background:var(--acc);color:var(--onacc)}
+ /* header controls */
+ .dfs .jseg{padding:3px}
+ .dfs .jseg button{min-height:40px;padding:6px 14px}
+ .dfs .wnew button{min-height:40px}
+ /* editor */
+ .dfs .dsp>.card{padding:14px 16px}
+ .dfs .dtitle{font-size:calc(22px*var(--tsz,1))}
+ .dfs .jhd{gap:8px;margin-bottom:8px}
+ .dfs .jhd>.row{flex:1 1 100%;gap:8px}
+ .dfs .jhd>.row .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;white-space:nowrap}
+ .dfs .mood{min-width:44px;min-height:44px;display:grid;place-items:center}
+ .dfs .md{margin-top:8px}
+ .dfs .mdtb{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;padding:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .dfs .mdtb::-webkit-scrollbar{display:none}
+ .dfs .mdtb button{flex:none;min-width:44px;height:42px;font-size:calc(15px*var(--tsz,1))}
+ .dfs .mdf{display:flex;justify-content:flex-end;padding:6px 12px}
+ .dfs .mdf>span:first-child{display:none}
+ /* inputs at 16px so iOS does not zoom the page on focus */
+ .dfs input:not([type=checkbox]):not([type=radio]):not(.dtitle),.dfs select,.dfs .dce{font-size:max(16px,calc(15px*var(--tsz,1)))}
+ .dfs select{height:44px}
+ /* chips, rows and pins: easier to hit */
+ .dfs .nch{min-height:40px;padding:8px 14px;font-size:calc(13px*var(--tsz,1))}
+ .dfs .je{padding:12px 14px;min-height:56px}
+ body:has(.dfs .dmain .md) #qcb{display:none}
+ .dfs .jcadd{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;margin-bottom:8px}
+ .wopts{margin:6px 0 4px}
+ .dmain>details.wopts{max-height:none;overflow:visible}
+ .wopts>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--cell);cursor:pointer;list-style:none}
+ .wopts>summary::-webkit-details-marker{display:none}
+ .wopts>summary::after{content:"\203A";margin-left:auto;flex:none;font-size:20px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+ .wopts[open]>summary::after{transform:rotate(-90deg)}
+ .wopts>summary b{flex:none}
+ .wopts>summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:calc(12px*var(--tsz,1))}
+ .wopts[open]>summary{margin-bottom:8px}
+ .wopts .wnmeta{margin:0 0 8px!important}
+ .dfs .wcard .nib.wpin{opacity:.8}
+ .dfs .wcard .nib.wpin::after{content:"";position:absolute;inset:-8px}
+}
+/* no sticky "hover lift" after a tap */
+@media(hover:none){
+ .wcard.wj:hover,.wcard.clip:hover{transform:none;box-shadow:none}
+ .wcard:hover{border-color:var(--line);border-left-color:var(--tc,var(--line))}
+ .wcard:hover .wpg{transform:translateY(20px) rotate(var(--r,2deg))}
+ .wcard.wj:hover .wbm{transform:none}
+ .wcard.clip:hover .wclip{transform:rotate(-6deg)}
+}
+@media(hover:none) and (max-width:600px){.wcard:hover .wpg{transform:translateY(14px) rotate(var(--r,2deg))}}
+/* phones */
+@media(max-width:600px){
+ .dfs>.hd.mhd{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:6px;padding-right:46px}
+ .dfs>.hd.mhd .sub{display:none}
+ .dfs>.hd.mhd>*{margin-bottom:6px}
+ .dfs .hd .wnew{display:none}
+ .dfs .hd .jseg button{flex:1}
+ /* floating create button replaces the header buttons */
+ .wfab{display:block;position:fixed;right:14px;bottom:calc(var(--bnt,60px) + 14px);z-index:60}
+ /* one + on this page: the Notebook button replaces the global quick-add */
+ body:has(.dfs .wfab) #qcb{display:none}
+ .wfab>summary{list-style:none;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
+ .wfab>summary::-webkit-details-marker{display:none}
+ .wfab>summary svg{width:24px;height:24px;transition:transform .2s}
+ .wfab[open]>summary svg{transform:rotate(45deg)}
+ .wfab .wfm{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+ .wfab .wfm button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+ /* the sheet's "Show N items" button sits where the bottom bar is */
+ body:has(.dfs.wlibon) :is(#bnav,#btools){visibility:hidden}
+ body:has(.dfs .dmain .md) .wfab,body.toolsopen .wfab,body.profopen .wfab,body.navopen .wfab,body:has(.dfs.wlibon) .wfab,body:has(dialog[open]) .wfab,body:has(input:focus,textarea:focus,select:focus,[contenteditable]:focus) .wfab{display:none}
+}
+@media(prefers-reduced-motion:reduce){.wfab>summary svg{transition:none}}

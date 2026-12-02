@@ -1,0 +1,44 @@
+/* ===== Theme look (phase 8.2): navbar texture + theme preview tiles ===== */
+
+/* ---------- navbar texture ----------
+   Replaces the old game-banner SVG (dots, ring marks, hatch strip, triangles). Four soft layers, all tinted by the
+   navbar accent so they follow every theme, skin and gradient:
+   1. a gentle accent wash that deepens toward the right
+   2. a glow in the top-right corner
+   3. flowing contour lines (an SVG mask filled with the accent), fading out toward the tabs on the left
+   4. a very fine grain so flat colors look like paper rather than plastic */
+.nbar .nbtx{
+ background:
+  radial-gradient(70% 160% at 100% 0%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 62%),
+  linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--acc) 5%,transparent) 45%,color-mix(in srgb,var(--acc) 11%,transparent) 100%)}
+.nbar .nbtx::before,.nbar .nbtx::after{content:"";position:absolute;inset:0;pointer-events:none}
+.nbar .nbtx::before{
+ background:var(--acc);opacity:.55;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.3' d='M-10 60C140 34 300 80 480 52S800 12 1010 30'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.8' d='M-10 70C150 46 320 88 500 62S820 24 1010 42'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.9' opacity='.65' d='M-10 48C120 22 290 66 470 38S790 0 1010 17'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.8' opacity='.5' d='M60 86C210 62 380 96 560 72S860 38 1010 55'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.7' opacity='.4' d='M-10 36C110 10 270 54 450 26S770-12 1010 5'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat,linear-gradient(90deg,transparent 30%,#000 85%);
+ -webkit-mask-composite:source-in;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.3' d='M-10 60C140 34 300 80 480 52S800 12 1010 30'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.8' d='M-10 70C150 46 320 88 500 62S820 24 1010 42'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.9' opacity='.65' d='M-10 48C120 22 290 66 470 38S790 0 1010 17'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.8' opacity='.5' d='M60 86C210 62 380 96 560 72S860 38 1010 55'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.7' opacity='.4' d='M-10 36C110 10 270 54 450 26S770-12 1010 5'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat,linear-gradient(90deg,transparent 30%,#000 85%);
+ mask-composite:intersect}
+.nbar .nbtx::after{
+ opacity:.16;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=contrast] .nbar .nbtx,:root[data-theme=contrast] .nbar .nbtx::before,:root[data-theme=contrast] .nbar .nbtx::after{background:none;opacity:0}
+/* dark themes: lines a touch brighter, grain a touch quieter */
+:root:is([data-theme=dark],[data-theme=midnight],[data-theme=forest],[data-theme=mocha],[data-theme=black]) .nbar .nbtx::before{opacity:.6}
+:root:is([data-theme=dark],[data-theme=midnight],[data-theme=forest],[data-theme=mocha],[data-theme=black]) .nbar .nbtx::after{opacity:.12}
+/* the bottom edge: a hairline in the accent instead of a plain grey rule */
+.nbar::after{background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--acc) 35%,var(--line)) 70%,color-mix(in srgb,var(--acc) 55%,var(--line)))}
+@media(prefers-reduced-transparency:reduce){.nbar .nbtx::after{display:none}}
+
+/* ---------- theme preview tiles (Settings > Theme & colors > Presets, and onboarding) ----------
+   A tiny page mock-up instead of three flat stripes: page background, a card, and an accent button */
+.thg:has(.tbx){grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tb.tbx{gap:8px;padding:6px 6px 9px;border-radius:12px;font-size:calc(12px*var(--tsz,1))}
+.tb.tbx>i.tpv{position:relative;display:block;height:58px;border-radius:8px;overflow:hidden;border:1px solid rgba(128,128,128,.28);background:var(--b)}
+.tb.tbx>i.tpv span{position:absolute;display:block}
+.tb.tbx .tpb{left:9px;right:9px;top:9px;height:6px;border-radius:3px;background:var(--a);opacity:.35}
+.tb.tbx .tpc{left:9px;right:9px;top:21px;bottom:9px;border-radius:6px;background:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.tb.tbx .tpa{right:15px;bottom:15px;width:26px;height:10px;border-radius:5px;background:var(--a)}
+.tb.tbx.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tb.tbx:hover>i.tpv{transform:translateY(-1px)}
+.tb.tbx>i.tpv{transition:transform .15s}
+@media(prefers-reduced-motion:reduce){.tb.tbx>i.tpv{transition:none}}

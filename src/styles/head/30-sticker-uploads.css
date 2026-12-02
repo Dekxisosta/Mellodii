@@ -1,0 +1,109 @@
+.ustrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ustrg button{display:flex;flex-direction:column;gap:5px;align-items:stretch;padding:5px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:calc(11px*var(--tsz,1));font-weight:700;cursor:pointer;text-align:left;color:var(--ink)}.ustrg button i{display:block;height:34px;border-radius:6px;background-size:cover;background-position:center}.ustrg button[aria-pressed=true]{border-color:var(--acc)}.bkstrip{flex:none;margin:0 0 14px;border-radius:10px;border:1px solid var(--line);background-color:var(--accsoft);position:relative;overflow:hidden}.bkstrip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}.bkstrip .bksp{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 calc(12px*var(--tsz,1))/1 inherit;cursor:pointer;opacity:0;transition:opacity .15s}.bkstrip:hover .bksp,.bkstrip:focus-within .bksp{opacity:1}@media (hover:none){.bkstrip .bksp{opacity:1}}.bkstrip .bksp:hover{background:rgba(0,0,0,.8)}
+/* mobile settings: centered title + back button, search, plain icon rows, full page per category */
+.sback,.si,.smob{display:none}
+@media(max-width:640px){
+ #udlg{width:calc(100vw/var(--ui,1));max-width:none;height:100vh;height:calc(100dvh/var(--ui,1));max-height:none;margin:0;border:0;border-radius:0;inset:0}
+ #udlg .sh{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:0;padding:max(10px,env(safe-area-inset-top)) 12px 10px}
+ #udlg[data-m=list] .sh{border-bottom:0}
+ #udlg .sh::after{content:"";flex:none;width:40px}
+ #udlg .sh h2{flex:1;min-width:0;text-align:center;font-size:calc(17px*var(--tsz,1));font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #udlg .sback{display:inline-flex;flex:none;width:40px;height:40px;border:0;background:none;color:var(--ink);border-radius:50%;align-items:center;justify-content:center;cursor:pointer}
+ #udlg .sback:active{background:rgba(127,127,127,.18)}
+ #udlg .sdt{display:none}
+ #udlg .smain{flex-direction:column}
+ #udlg[data-m=list] .smain{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;flex:1 1 0}
+ #udlg[data-m=list] .sbody,#udlg[data-m=list] .sft{display:none}
+ #udlg[data-m=page] .snav,#udlg[data-m=page] .smob{display:none}
+ #udlg[data-m=page] .sbody{flex:1;padding:4px 16px 22px}
+ #udlg .sft{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ #udlg[data-m=list] .smob{display:block;padding:6px 20px 10px}
+ .smq{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:10px;background:rgba(127,127,127,.14);color:var(--mute)}
+ .smq svg{flex:none}
+ .smq input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;box-shadow:none;padding:0;color:var(--ink);font:inherit;font-size:16px}
+ .smq input::placeholder{color:var(--mute);opacity:.8}
+ .smq input::-webkit-search-cancel-button{-webkit-appearance:none}
+ .smob .nores{padding:18px 4px;color:var(--mute);font-size:calc(13px*var(--tsz,1))}
+ #udlg[data-m=list] .snav{flex:none;width:auto;flex-direction:column;gap:0;padding:0 20px calc(40px + env(safe-area-inset-bottom,0px));border:0;overflow:visible;background:none}
+ #udlg[data-m=list] .snav button{display:flex;align-items:center;gap:16px;width:100%;white-space:normal;padding:13px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:calc(14px*var(--tsz,1));font-weight:500;text-align:left}
+ #udlg[data-m=list] .snav button.on{background:none;color:var(--ink)}
+ #udlg[data-m=list] .snav button:active{background:rgba(127,127,127,.1)}
+ #udlg[data-m=list] .snav button::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+ #udlg .snav button.sx-h{display:none!important}
+ #udlg .si{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;color:var(--ink)}
+ #udlg .tt{flex:1;min-width:0}
+ /* the phone sidebar rule hides every .mini; keep the helper text visible inside settings (Privacy & terms etc.) */
+ #udlg .sbody .mini{display:block}
+}
+
+/* planner habit rows, all screen sizes: compact; the sticker is a faded watermark behind the row instead of taking a column */
+.bkw .bkhl .bkhr{position:relative;gap:8px;padding:7px 10px}
+.bkw .bkhl .bkhr .bkhs{position:absolute;right:44px;top:50%;left:auto;width:46px;height:46px;margin:0;display:grid;place-items:center;transform:translateY(-50%)!important;opacity:.2;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent);mask-image:linear-gradient(to left,#000 35%,transparent)}
+.bkw .bkhl .bkhr .bkhs img{width:46px;height:46px}.bkw .bkhl .bkhr .bkhs svg{width:34px;height:34px}
+.bkw .bkhl .bkhr .bkhn,.bkw .bkhl .bkhr .bkck{position:relative;z-index:1}
+.bkw .bkhl .bkhn{gap:2px}
+.bkw .bkhl .bkhn .bkt{font-size:calc(15px*var(--tsz,1));line-height:1.2}
+.bkw .bkhl .bkchip{padding:1px 7px;font-size:calc(11px*var(--tsz,1))}
+.bkw .bkhl .bkhr .bkck{width:28px;height:28px}
+
+/* mobile planner: no book container, content uses the full width */
+@media(max-width:640px){
+ /* the planner page runs edge to edge: its side space is padding inside the page, not margin that shows the background */
+ main:has(.bkw){--mpx:12px;padding-left:0;padding-right:0}
+ main:has(.bkw)>.nbar{margin-left:0;margin-right:0;margin-bottom:0}
+ /* planner header: prev/now/next first, then the date and greeting, then the counter, all centered */
+ .bkw .bkhd{flex-direction:column;align-items:center;gap:12px;text-align:center}
+ .bkw .bkhd .bkctl{order:-1}
+ /* with a banner image the prev/now/next controls sit inside it, at the bottom, on a dark glass backing so they stay readable */
+ .bkstrip .bkctl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;gap:6px}
+ .bkstrip .bkctl button{height:30px;min-width:34px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(10,12,20,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+ .bkstrip .bkctl button:hover:not(:disabled){border-color:#fff;color:#fff}
+ .bkstrip .bkctl button:disabled{opacity:.7}
+ .bkstrip .bksp{top:8px;bottom:auto}
+ .bkw .bkhd>div:first-child{width:100%}
+ .bkw .bkeb{justify-content:center}
+ .bkw .bkbig{justify-content:center;text-align:center}
+ main:has(.bkw){scrollbar-gutter:auto;scrollbar-width:none}
+ main:has(.bkw)::-webkit-scrollbar{display:none}
+ main:has(.bkw)>:not(.bkw):not(.nbar){margin-left:12px;margin-right:12px}
+}
+@container(max-width:700px){
+ .bkbook{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ .bkbook .bkl,.bkbook .bkr{padding:14px 14px 14px!important;border-radius:0!important}
+ .bkbook .bkr{border-top:1px dashed var(--line)}
+}
+/* the banner only loses its rounded corners when it really runs edge to edge (phone width); otherwise it stays a rounded card */
+@media(max-width:640px){@container(max-width:700px){.bkbook .bkl>.bkstrip{margin:-14px -14px 14px;border:0;border-radius:0}}}
+
+/* mobile: keep the profile avatar centered on the top dropdown row */
+@media(max-width:600px){
+ .nbar{top:env(safe-area-inset-top,0px);align-content:flex-start}
+ #btp .avw,#btp .av{line-height:1;align-items:center;justify-content:center}
+}
+
+/* tablet + phone: Get started shows one step (the next one), no descriptions, a quiet completed counter */
+@media(max-width:1024px){
+ .gsu-card .gsu-t small{display:none}
+ .gsu-card .gsu-row:not(.nx){display:none}
+ .gsu-card .gsu-list{grid-template-columns:1fr}
+ .gsu-card .gsu-cnt{display:inline-block!important;font-weight:600;font-variant-numeric:tabular-nums}
+ .gsu-card .gsu-row.nx{border-color:var(--line);background:var(--bg)}
+ .gsu-card .gsu-next{color:var(--mute)}
+}
+
+/* settings pop-up: animated open and close */
+#udlg{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.3,1),overlay .3s allow-discrete,display .3s allow-discrete}
+#udlg[open]{opacity:1;transform:none}
+@starting-style{#udlg[open]{opacity:0;transform:translateY(22px) scale(.97)}}
+#udlg::backdrop{opacity:0;transition:opacity .25s ease,overlay .3s allow-discrete,display .3s allow-discrete}
+#udlg[open]::backdrop{opacity:1}
+@starting-style{#udlg[open]::backdrop{opacity:0}}
+@media(max-width:640px){
+ #udlg{transform:translateY(100%);transition:opacity .2s ease,transform .34s cubic-bezier(.22,.9,.28,1),overlay .34s allow-discrete,display .34s allow-discrete}
+ #udlg[open]{transform:none}
+ @starting-style{#udlg[open]{opacity:1;transform:translateY(100%)}}
+ #udlg[data-m=page] .sbody{animation:setIn .28s cubic-bezier(.22,.9,.28,1)}
+ #udlg[data-m=list] .snav,#udlg[data-m=list] .smob{animation:setFade .22s ease}
+}
+@keyframes setIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes setFade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#udlg,#udlg::backdrop{transition:none!important}#udlg .sbody,#udlg .snav,#udlg .smob{animation:none!important}}

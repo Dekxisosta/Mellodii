@@ -1,0 +1,18 @@
+/* achievements + guide: top navbar like the other tabs, one group per tab */
+.amain{max-width:980px}
+.amain .gsc .gch{margin-top:0}
+.gnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.gnr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin:0;padding:12px 14px}
+.gnr:hover{border-color:var(--acc)}
+.gnr svg{flex:none;color:var(--acc)}
+.gnr small{display:block;color:var(--mute);font-size:calc(12px*var(--tsz,1))}
+@media(max-width:600px){.gnav{grid-template-columns:1fr}.amain .ach-g{grid-template-columns:1fr}}
+
+.ach-h[data-acol]{cursor:pointer;user-select:none}
+.ach-h[data-acol]:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.ach-h .acv{margin-left:auto;display:grid;place-items:center;color:var(--mute);transition:transform .15s}
+.asec.acol .acv{transform:rotate(-90deg)}
+.asec.acol .gtitle,.asec.acol .ach-g{display:none}
+.asec.acol .ach-h{margin-bottom:0}
+.asec.acol .ach-h h2{margin:0}
+.asec.acol{padding-top:12px;padding-bottom:12px}

@@ -1,0 +1,61 @@
+/* notebook overview + library sheet, phone: full-width list, implied scrolling, compact sheet */
+@media(max-width:820px),(pointer:coarse) and (max-width:1100px){
+ main:has(.dfs .wmain){padding-left:0!important;padding-right:0!important}
+ .dfs:has(.wmain)>.hd,.dfs:has(.wmain) .wlibbar{padding-left:12px;padding-right:12px}
+ .dfs .dsp>.card.wmain{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+ .dfs .wmain #wgrid{padding:2px 12px 90px}
+ .dfs .wmain .ngrid{grid-template-columns:minmax(0,1fr)!important}
+ .dfs .wmain .nsec{margin:14px 0 8px}
+ .dfs .wmain .wcard{width:100%}
+ #wgrid,.dfs .wmain,.dfs.wlibon .dside.wlib .dsb,.wddp,.wfull .dce,.dfs .dlst,.dfs .wfil2{scrollbar-width:none;-ms-overflow-style:none}
+ #wgrid::-webkit-scrollbar,.dfs .wmain::-webkit-scrollbar,.dfs.wlibon .dside.wlib .dsb::-webkit-scrollbar,.wddp::-webkit-scrollbar,.wfull .dce::-webkit-scrollbar,.dfs .dlst::-webkit-scrollbar,.dfs .wfil2::-webkit-scrollbar{display:none}
+ /* library sheet */
+ .dfs.wlibon .dside.wlib .dsph{padding:8px 8px 8px 16px}
+ .dfs.wlibon .dside.wlib h2{font-size:calc(16px*var(--tsz,1))}
+ .dside.wlib .wlibcl{width:34px;height:34px}
+ .dfs.wlibon .dside.wlib .dsb{padding:0 16px}
+ .dside.wlib .wsec{padding:10px 0}
+ .dside.wlib .wsec:has(.nsrch){display:none}
+ .dside.wlib .wsec>h4{margin:0 0 6px;font-size:calc(11px*var(--tsz,1));letter-spacing:.08em;text-transform:uppercase}
+ .dside.wlib .wsec:has(.wqa)>h4{display:none}
+ .dside.wlib .wqa{gap:8px}.dside.wlib .wqa input{height:40px}.dside.wlib .wqa .btn{min-height:40px}
+ .dside.wlib .nchips{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .dside.wlib .nchips::-webkit-scrollbar{display:none}
+ .dside.wlib .nchips .nch{flex:none;min-height:34px;padding:5px 12px;font-size:calc(12.5px*var(--tsz,1));white-space:nowrap}
+ .dside.wlib .wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+ .dside.wlib .wrow>.btn{grid-column:1/-1;order:0;min-height:38px}
+ .dside.wlib .wrow .wsel select{height:40px}
+ .dside.wlib .wsec.wact{padding:8px 0 4px}
+ .dside.wlib .wsec.wact .row{gap:6px!important;margin-bottom:6px!important}
+ .dside.wlib .wsec.wact .btn{min-height:36px;font-size:calc(12px*var(--tsz,1))}
+ .dside.wlib .wsec.wact .mini{display:none}
+ .dside.wlib #wcnt{display:none}
+ .dside.wlib .wlibft{margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+ .dside.wlib .wlibft .btn{min-height:44px}
+}
+
+/* notebook overview only: full width, hidden scrollbar, fade implies more below, 1 or 2 in a row */
+main:has(>.dfs .wmain){padding-left:0!important;padding-right:0!important;scrollbar-width:none;scrollbar-gutter:auto}
+main:has(>.dfs .wmain)::-webkit-scrollbar{display:none}
+.dfs:has(.wmain)>.hd,.dfs:has(.wmain) .wlibbar{padding-left:12px;padding-right:12px}
+@media(max-width:600px){.dfs:has(.wmain)>.hd.mhd{padding-right:46px}}
+@media(min-width:821px){.dfs:has(.wmain) .dsp{padding-right:12px}}
+.dfs .dsp>.card.wmain{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+.dfs .wmain #wgrid{padding:2px 12px 40px;scrollbar-width:none;-ms-overflow-style:none}
+.dfs .wmain #wgrid::-webkit-scrollbar{display:none}
+.dfs .wmain #wgrid.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.dfs .wmain .ngrid:not(.mas){grid-template-columns:minmax(0,1fr)!important}
+html[data-nbn="2"] .dfs .wmain .ngrid:not(.mas){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-nbn="3"] .dfs .wmain .ngrid:not(.mas){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-nbn="4"] .dfs .wmain .ngrid:not(.mas){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html[data-nbn="5"] .dfs .wmain .ngrid:not(.mas){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.dfs .wmain .wcard{width:100%}
+@media(max-width:820px),(pointer:coarse) and (max-width:1100px){.dfs .wmain #wgrid{padding-bottom:90px}}
+
+/* the page that slides out of journal + doc cards: a solid sheet of paper with a folded corner */
+.dfs .wcard .wpgw{top:-18px;height:18px;overflow:visible;clip-path:inset(-12px -12px 0 -12px);filter:drop-shadow(0 0 1px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.dfs .wcard .wpg{--paper:#fffdf8;--fold:#d9d4c8;height:48px;border:0;border-radius:2px 0 0 0;background:linear-gradient(225deg,transparent 0 7.8px,var(--paper) 8px)}
+.dfs .wcard.wj .wpg{--paper:#f5e6bf;--fold:#d6c08a}
+.dfs .wcard .wpg::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;background:linear-gradient(225deg,transparent 0 50%,var(--fold) 50%);border-radius:0 0 0 2px}
+@media(hover:hover){.dfs .wcard:is(:hover,:focus-visible) .wpg{transform:translateY(3px) rotate(var(--r,2deg))}}
+.dfs .wmain #wgrid:has(>.ngrid:first-child){padding-top:24px}

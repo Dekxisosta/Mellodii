@@ -1,0 +1,16 @@
+/* ===== Calendar + timetable comfort (phase 8.2b) ===== */
+@media(min-width:601px){
+ main[data-view=cal] .hd{flex-wrap:nowrap;align-items:flex-start;gap:12px}
+ main[data-view=cal] .hd>div:first-child{flex:1;min-width:0}
+ main[data-view=cal] .hd>*:last-child{flex:none}
+}
+/* timetable help: one tidy line until opened, on every screen size */
+main[data-view=cal] details.wkhelp{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+main[data-view=cal] details.wkhelp>summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;font-size:calc(13px*var(--tsz,1));color:var(--mute);cursor:pointer;list-style:none;box-shadow:0 3px 0 var(--line)}
+main[data-view=cal] details.wkhelp>summary::-webkit-details-marker{display:none}
+main[data-view=cal] details.wkhelp>summary::before{content:"?";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,var(--panel));color:var(--acc);font-size:11px;font-weight:800}
+main[data-view=cal] details.wkhelp[open]>summary{color:var(--ink)}
+/* the hour labels and today column are easier to scan */
+main[data-view=cal] .wkg .wkt,main[data-view=cal] .wkg [class*=wkh]{font-variant-numeric:tabular-nums}
+/* month grid: weekend columns get a faint tint, today's cell already has the accent outline */
+@media(min-width:601px){main[data-view=cal] .cal-c{min-height:92px}}

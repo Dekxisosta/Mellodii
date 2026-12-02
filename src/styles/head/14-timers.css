@@ -1,0 +1,46 @@
+/* timers */
+input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tmc{display:flex;flex-direction:column;gap:6px;margin:0;padding:20px}
+.tmc.run{border-color:var(--acc)}.tmc.done{border:2px solid var(--acc);background:var(--accsoft)}
+.tmc .tmh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.tmc .tmh b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmc .tm{margin:2px 0}
+.tmc .pbar{height:6px}
+.tmc .row{gap:8px;flex-wrap:wrap;margin-top:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tmq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px}
+#tmsnd .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tmph{display:flex;flex-wrap:wrap;gap:6px}
+.tmph span{font-size:calc(11px*var(--tsz,1));font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tmph span.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.tmc.brk{background:var(--accsoft)}
+.tmc>.tag{align-self:flex-start}
+.tmg{margin-bottom:28px}
+.tmck{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--ink);font-size:calc(13px*var(--tsz,1));font-weight:600}
+.tmck input{width:auto;margin:0}
+/* compact timer UI */
+.tmf label{margin:10px 0 4px}.tmf .tmr2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}.tmf .tmr2 label{margin-top:0}
+.tmf .g3,.tmf .g4{gap:8px}.tmf .tmq{margin-top:8px;gap:4px}.tmf .tmck{margin-top:10px}.tmf input,.tmf select{padding-top:7px;padding-bottom:7px}.tmf select{height:36px}
+#tmnew{padding:16px;margin-bottom:16px}#tmnew h2{margin:0 0 2px;font-size:calc(16px*var(--tsz,1))}#tmnew .row{margin-top:8px!important}#tmerr:empty{display:none}
+.tmg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.tmc{padding:12px 14px;gap:4px;margin:0}.tmc .tm{font-size:calc(30px*var(--tsz,1));margin:0;line-height:1.1}.tmc .pbar{height:4px}.tmc .row{gap:6px;margin-top:4px}
+.tmc .btn.sm{padding:4px 10px;font-size:calc(12px*var(--tsz,1))}.tmc .tmph span{font-size:calc(10px*var(--tsz,1));padding:2px 8px}.tmc .tag{font-size:calc(11px*var(--tsz,1));padding:1px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tmsnd{padding:16px}
+#tsvol{width:100%;accent-color:var(--acc)}
+.tmc .tmsb{display:inline-flex;align-items:center;gap:4px}
+.tmlr{border-top:1px solid rgba(128,128,128,.25);padding:10px 0}
+.tmg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tmcrud{display:flex;gap:2px;flex:none;margin:-4px -6px 0 0}
+.tmc .tmcrud .btn{padding:5px 6px;line-height:0;border-color:transparent;background:transparent}
+.tmc .tmcrud .btn:hover,.tmc .tmcrud .btn:focus-visible{background:var(--accsoft);color:var(--acc)}
+#tsedlg label{display:block;margin:14px 0 4px}#tsedlg input[type=range]{width:100%;accent-color:var(--acc)}#tsedlg input[type=file]{width:100%}
+#tmsnd{margin-bottom:16px}
+.tmadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px;border:2px dashed var(--line);border-radius:12px;background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:16px}
+.tmadd:hover,.tmadd:focus-visible{border-color:var(--acc);outline:none}
+.tmc.card{--tb:var(--panel)}.tmc.card.brk,.tmc.card.done{--tb:var(--accsoft)}
+.tmc.card,.tmadd,#tmsnd{background:var(--tb,var(--panel))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tmadd:hover,.tmadd:focus-visible{background:var(--accsoft)!important}
+#tsdlg select{flex:1;min-width:0}#tsdlg label{display:block;margin:14px 0 4px}#tsdlg .row{flex-wrap:nowrap}#tsdlg input[type=range]{width:100%;accent-color:var(--acc)}
+.tlbig{font-size:calc(44px*var(--tsz,1));font-weight:700;font-variant-numeric:tabular-nums;text-align:center;margin:14px 0 2px}
+.tlq{font-size:calc(16px*var(--tsz,1));font-weight:700;margin:18px 0 6px;line-height:1.5}

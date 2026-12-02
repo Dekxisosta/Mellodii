@@ -1,0 +1,49 @@
+/* ===== Buddy, pixel edition (phase 8.3b) ===== */
+.pet.pix{width:auto!important;height:auto!important;image-rendering:pixelated;overflow:visible}
+.ppet{display:flex;align-items:flex-end;justify-content:center}
+.pet.pix .pbod{transform:none!important;animation:none}
+.pet.pix .pec{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .pet.pix.duck .pbod{animation:pxBob 1.2s steps(1,end) infinite!important}
+ .pet.pix.egg .pbod{animation:pxWob 2.4s steps(1,end) infinite!important}
+ .pet.pix .peo{animation:pxBlinkO 4s steps(1,end) infinite}
+ .pet.pix .pec{animation:pxBlinkC 4s steps(1,end) infinite}
+ .pet.pix .pwgp{animation:pxWing .8s steps(1,end) infinite}
+ .pet.pix.f-joy .pbod{animation:pxHop .8s steps(1,end) infinite!important}
+ .pet.pix.f-sleep .pbod{animation-duration:2.4s!important}
+ .pet.pix .pleafp{animation:pxBob 1.6s steps(1,end) infinite}
+ .pet.pix .ptear{animation:pxTear 1.6s steps(1,end) infinite}
+}
+@keyframes pxBob{0%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes pxHop{0%{transform:translateY(0)}25%{transform:translateY(-2px)}50%{transform:translateY(-1px)}75%{transform:translateY(0)}}
+@keyframes pxWob{0%,60%{transform:translateX(0)}70%{transform:translateX(-1px)}80%{transform:translateX(1px)}90%{transform:translateX(0)}}
+@keyframes pxBlinkO{0%,92%{visibility:visible}93%,97%{visibility:hidden}98%{visibility:visible}}
+@keyframes pxBlinkC{0%,92%{visibility:hidden}93%,97%{visibility:visible}98%{visibility:hidden}}
+@keyframes pxWing{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes pxTear{0%{transform:translateY(0);opacity:1}50%{transform:translateY(1px)}75%{opacity:0}}
+.ppet.fx-play svg{animation:pxSpin .8s steps(6,end)!important}
+@keyframes pxSpin{0%{transform:translateY(0)}30%{transform:translateY(-28px)}60%{transform:translateY(-28px) scaleX(-1)}100%{transform:translateY(0)}}
+.ppet.fx-love svg,.ppet.fx-eat svg{animation:pxSquish .45s steps(3,end) 2!important;transform-origin:50% 100%}
+@keyframes pxSquish{50%{transform:scale(1.08,.92)}}
+
+/* the screen: pixel sky bands, stepped hills, blocky sun/moon and clouds, an LCD grid on top */
+.pscr{border-radius:14px!important;image-rendering:pixelated}
+.pscr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px)}
+.t-day .psky{background:linear-gradient(#7cc4ff 0 25%,#95d0ff 25% 45%,#b0ddff 45% 62%,#cbe9ff 62%)!important}
+.t-dawn .psky{background:linear-gradient(#ffb59a 0 25%,#ffc6a8 25% 45%,#ffd8bb 45% 62%,#ffead2 62%)!important}
+.t-dusk .psky{background:linear-gradient(#8f7cff 0 25%,#b08cf0 25% 45%,#e7a0c8 45% 62%,#ffc0a0 62%)!important}
+.t-night .psky{background:linear-gradient(#141a3f 0 25%,#1c2352 25% 45%,#252c63 45% 62%,#30387a 62%)!important}
+.pgr{border-radius:0!important;bottom:0!important;height:86px!important;left:0!important;right:0!important;box-shadow:none!important;
+ clip-path:polygon(0 24px,8% 24px,8% 16px,20% 16px,20% 8px,40% 8px,40% 0,62% 0,62% 8px,78% 8px,78% 16px,90% 16px,90% 24px,100% 24px,100% 100%,0 100%)}
+.pgr::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px);clip-path:inherit}
+.psun{border-radius:0!important;width:32px!important;height:32px!important;box-shadow:none!important;clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
+.pmoon{border-radius:0!important;width:28px!important;height:28px!important;box-shadow:none!important;background:#fff6c8!important;clip-path:polygon(28% 0,72% 0,72% 14%,86% 14%,86% 28%,100% 28%,100% 72%,86% 72%,86% 86%,72% 86%,72% 100%,28% 100%,28% 86%,14% 86%,14% 72%,0 72%,0 28%,14% 28%,14% 14%,28% 14%)}
+.pmoon::after{content:"";position:absolute;right:0;top:0;width:43%;height:58%;background:#e8d98a}
+.pstar{border-radius:0!important;width:4px!important;height:4px!important}
+.pcl{border-radius:0!important;height:8px!important;box-shadow:8px -8px 0 0 rgba(255,255,255,.85),16px -8px 0 0 rgba(255,255,255,.85)}
+.pcl::before{display:none}
+.pstat span{border-radius:0!important;border:2px solid #2a1f33;background:#fff!important;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace!important;font-size:11px!important;padding:1px 6px!important;box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.psay{border-radius:0!important;border:3px solid #2a1f33;background:#fffdf5!important;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace!important;font-size:calc(12px*var(--tsz,1))!important;letter-spacing:.02em;box-shadow:3px 3px 0 rgba(0,0,0,.25)!important}
+.pzz{font-family:ui-monospace,monospace;font-weight:900}
+.pfxl i{font-family:ui-monospace,monospace}
+.ppet{bottom:62px!important}

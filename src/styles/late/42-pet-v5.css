@@ -1,0 +1,59 @@
+/* ===== Buddy v5 (phase 8.3g): meadow scene + planner mini console ===== */
+/* meadow: soft layered pixel hills, a little tree, a fence and flowers */
+.bg-meadow .psky{background:linear-gradient(#78c2ff 0 20%,#8ecdff 20% 38%,#a7d9ff 38% 54%,#c4e6ff 54% 68%,#ddf1ff 68%)!important}
+.bg-meadow .pgr{background:#64c159!important}
+.bg-meadow .pgr::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 6px,transparent 6px 18px) 0 8px/100% 4px no-repeat,repeating-linear-gradient(90deg,transparent 0 10px,rgba(0,0,0,.06) 10px 16px) 0 40px/100% 4px no-repeat!important}
+.phill{bottom:56px;height:70px;background:#9fd98a}
+.phill.h1{left:-6%;width:62%;clip-path:polygon(0 100%,0 60%,10% 60%,10% 44%,22% 44%,22% 30%,40% 30%,40% 18%,58% 18%,58% 30%,72% 30%,72% 46%,86% 46%,86% 62%,100% 62%,100% 100%)}
+.phill.h2{right:-8%;width:58%;height:54px;background:#86cc72;clip-path:polygon(0 100%,0 64%,14% 64%,14% 44%,30% 44%,30% 26%,52% 26%,52% 40%,70% 40%,70% 56%,88% 56%,88% 70%,100% 70%,100% 100%)}
+.ptree2{left:9%;bottom:66px;width:34px;height:58px;background:linear-gradient(#3f9b5a,#3f9b5a) 50% 0/100% 70% no-repeat,linear-gradient(#8a5a2b,#8a5a2b) 50% 100%/22% 34% no-repeat;clip-path:polygon(30% 0,70% 0,70% 6%,88% 6%,88% 18%,100% 18%,100% 54%,88% 54%,88% 66%,62% 66%,62% 100%,38% 100%,38% 66%,12% 66%,12% 54%,0 54%,0 18%,12% 18%,12% 6%,30% 6%)}
+.ptree2::after{content:"";position:absolute;left:6px;top:8px;width:6px;height:6px;background:#5bb874;box-shadow:12px 4px 0 #5bb874,4px 14px 0 #5bb874,18px 18px 0 #2f7d47}
+.pfence{right:6%;bottom:58px;width:70px;height:20px;background:linear-gradient(#fff6e6,#fff6e6) 0 6px/100% 3px no-repeat,linear-gradient(#fff6e6,#fff6e6) 0 13px/100% 3px no-repeat,repeating-linear-gradient(90deg,#fff6e6 0 5px,transparent 5px 14px);filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}
+.pflw{bottom:22px;width:6px;height:6px;background:#ff8fb1;box-shadow:0 -6px 0 #ff8fb1,-6px 0 0 #ff8fb1,6px 0 0 #ff8fb1,0 6px 0 #3a8f4b;z-index:1}
+.pflw.f0{background:#ffc83d}.pflw.f1{background:#ffd6e5}
+.pflw.f0,.pflw.f2{box-shadow:0 -6px 0 #ffffff,-6px 0 0 #ffffff,6px 0 0 #ffffff,0 6px 0 #3a8f4b}
+.pflw:nth-of-type(odd){bottom:30px}
+.pscr.mini .phill{bottom:20px;height:24px}.pscr.mini .ptree2,.pscr.mini .pfence{display:none}.pscr.mini .pflw{transform:scale(.5);bottom:6px}
+/* planner: tiny console next to the profile card */
+.bkw .bkpc{position:relative}
+.bkbud3{position:absolute;right:-4px;top:-18px;z-index:3;width:62px;padding:0;border:0;background:none;cursor:pointer;transform:rotate(6deg);transition:transform .2s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.bkbud3:hover,.bkbud3:focus-visible{transform:rotate(0) scale(1.08)}
+.bkbud3:active{transform:scale(.95)}
+.bkbud3:focus-visible{outline:none}.bkbud3:focus-visible .pdev{outline:3px solid var(--acc);outline-offset:2px}
+.bkbud3 .pdev.mini{display:block;width:62px;padding:5px 5px 13px!important;border-radius:9px 9px 18px 9px!important;box-shadow:0 3px 0 var(--sh2)!important}
+.bkbud3 .pdev.mini .pbez{display:block;padding:3px;border-radius:5px}
+.bkbud3 .pdev.mini .pscr.mini{display:block;position:relative;height:46px!important;border-radius:3px!important}
+.bkbud3 .pdev.mini.shell-egg{padding:12px 8px 12px!important;border-radius:50% 50% 44% 44%/58% 58% 42% 42%!important}
+.bkbud3 .pdev.mini:is(.scr-circle,.scr-oval) .pbez,.bkbud3 .pdev.mini:is(.scr-circle,.scr-oval) .pscr{border-radius:50%!important}
+.bkbud3 .pmb2{right:6px;bottom:3px;gap:2px}.bkbud3 .pmb2 i{width:5px;height:5px}
+.bkbud3 .mkpet{bottom:2px}
+.bkbud3 .pet .pbod{animation:pxBob 1s steps(1,end) infinite!important}
+.bkbud3n{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff4b4b;color:#fff;font-size:11px;font-weight:800;line-height:20px;border:2px solid var(--panel);transform:rotate(-6deg)}
+.bkw .bkpc .bkpr{padding-right:64px!important}
+.bkbud,.bkw .bkpc>.bkbud{display:none!important}
+.bkw .bkpc{z-index:7}.bkbud3{z-index:8}
+/* ===== keychains threaded through a lug on the console (phase 8.4) ===== */
+.pkey{right:-22px!important;top:30px!important;left:auto!important;margin:0!important}
+.pklug{position:absolute;right:-13px;top:22px;z-index:2;width:22px;height:20px;border-radius:0 10px 10px 0;background:radial-gradient(circle at 60% 50%,#1b1630 0 3.5px,transparent 4.5px),var(--sh,var(--p1));box-shadow:inset -2px -3px 0 rgba(0,0,0,.18),0 2px 0 var(--sh2,rgba(0,0,0,.2))}
+.pkey .kyR{width:18px;height:18px;border-width:3px;margin-top:-8px}
+.pkey{z-index:3}
+.pdev.shell-egg .pklug{right:auto;left:50%;top:-10px;margin-left:-10px;width:20px;height:16px;border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 60%,#1b1630 0 3px,transparent 4px),var(--sh)}
+.pdev.shell-egg .pkey{right:auto!important;left:50%!important;top:-6px!important;margin-left:-9px!important}
+.pdev.shell-egg .pkey .kyR{visibility:visible}
+.pdev.shell-egg .pring{display:none}
+.pdev.shell-neon .pklug{background:radial-gradient(circle at 60% 50%,#000 0 3.5px,transparent 4.5px),#17142b;box-shadow:0 0 0 2px #ff4fd8}
+.pdev.shell-wood .pklug{background:radial-gradient(circle at 60% 50%,#1b1630 0 3.5px,transparent 4.5px),#a8733f}
+.pdev.shell-pastel .pklug{background:radial-gradient(circle at 60% 50%,#4b3a7a 0 3.5px,transparent 4.5px),#c9b8ff}
+/* in the shop: the keychain on a mini console */
+.mkkey2 .pdev.mini{margin-right:14px!important;width:calc(100% - 14px)!important}
+.mkkey2 .pklug{right:-8px;top:10px;width:12px;height:12px;border-radius:0 6px 6px 0;background:radial-gradient(circle at 60% 50%,#1b1630 0 2px,transparent 2.6px),var(--sh,var(--p1))}
+.mkkey2 .pkey{position:absolute!important;right:-12px!important;top:14px!important;transform:none!important;animation:none!important}
+.mkkey2 .pkey .kyR{width:11px;height:11px;border-width:2px;margin-top:-5px}
+.mkkey2 .pkey .kyC{width:3px;height:8px}
+.mkkey2 .pdev.mini.shell-egg .pklug{left:50%;top:4px;right:auto}
+.mkkey2 .pdev.mini.shell-egg .pkey{left:50%!important;right:auto!important;top:6px!important}
+@media(max-width:600px){.pv4 .pkey{right:-18px!important}.pv4 .pv4c .pdev{width:calc(100% - 22px)}}
+.pdev.shell-egg .pklug{left:auto;right:-10px;top:150px;margin-left:0;width:20px;height:18px;border-radius:0 10px 10px 0;background:radial-gradient(circle at 60% 50%,#1b1630 0 3px,transparent 4px),var(--sh)}
+.pdev.shell-egg .pkey{left:auto!important;right:-20px!important;top:158px!important;margin-left:0!important}
+.mkkey2 .pdev.mini.shell-egg .pklug{left:auto;right:-6px;top:30px}
+.mkkey2 .pdev.mini.shell-egg .pkey{left:auto!important;right:-12px!important;top:34px!important}

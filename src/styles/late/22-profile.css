@@ -1,0 +1,139 @@
+/* ===== Profile (phase 8.2): Duolingo-style profile page, sidebar mini card, profile card dialog =====
+   Markup comes from vProfile (09-profile-charts.js) and 19-profile-card.js. The shared look: 2px borders,
+   rounded corners and a solid 3D bottom edge on cards, buttons and tiles. */
+
+/* ---------- page shell: no outer box any more, the sections are their own cards ---------- */
+main>.pp.pp2{max-width:1040px;margin:0 auto 32px;border:0;border-radius:0;overflow:visible;background:none}
+.pp2 .p2-hero,.pp2 .p2-lvl,.pp2 .p2-act,.pp2 .p2-t,.pp2 .p2-more,.pp2 .pp-bd2{border:2px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 4px 0 var(--line)}
+
+/* ---------- hero ---------- */
+.pp2 .p2-hero{overflow:hidden;margin-top:18px}
+.pp2 .pp-bn{height:clamp(120px,18vw,190px);border-radius:0}
+.pp2 .pp-bn .pp-circ{width:36px;height:36px}
+.pp2 .p2-id{position:relative;display:flex;align-items:flex-start;gap:22px;padding:0 28px}
+/* only the avatar overlaps the cover; the name sits on the card */
+.pp2 .pp-av{margin:-62px 0 0;flex:none}
+.pp2 .pp-av .av{width:132px;height:132px;font-size:calc(50px*var(--tsz,1));box-shadow:0 0 0 6px var(--panel)}
+.pp2 .p2-who{min-width:0;flex:1;padding-top:16px}
+.pp2 .p2-nm{margin:0;font:800 calc(30px*var(--tsz,1))/1.15 var(--fb,var(--fdef));letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
+.pp2 .p2-who .pct{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pp2 .p2-meta{margin:8px 0 0;padding:0;color:var(--mute);font-size:calc(14px*var(--tsz,1))}
+.pp2 .p2-meta b{color:var(--ink)}
+.pp2 .p2-acts{display:flex;flex-wrap:wrap;gap:12px;padding:18px 28px 24px}
+/* Duolingo-style buttons */
+.p2b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:2px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 0 var(--line);color:var(--acc);font:800 calc(13px*var(--tsz,1))/1 var(--fb,var(--fdef));letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s}
+.p2b:hover{background:color-mix(in srgb,var(--ink) 4%,var(--panel))}
+.p2b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.p2b-pri{border-color:transparent;background:var(--acc);color:var(--onacc,#fff);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 65%,#000)}
+.p2b-pri:hover{background:color-mix(in srgb,var(--acc) 90%,#fff)}
+.p2b-pri:active{box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 65%,#000)}
+.p2b-ic{width:44px;padding:0;margin-left:auto;color:var(--mute)}
+.p2b svg{flex:none}
+.p2b:focus-visible{outline:none;border-color:var(--acc)}
+
+/* ---------- level + activity ---------- */
+.pp2 .p2-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin:22px 0 0}
+.pp2 .p2-lvl{display:flex;align-items:center;gap:18px;padding:18px 20px}
+.pp2 .p2-lvl .phx{width:68px;height:68px}
+.pp2 .p2-lvl .phx text{font:800 calc(20px*var(--tsz,1)) var(--fb,var(--fdef));fill:var(--acc)}
+.pp2 .p2-lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pp2 .p2-lt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pp2 .p2-lt b{font:800 calc(18px*var(--tsz,1)) var(--fb,var(--fdef));color:var(--ink)}
+.pp2 .p2-lt small{color:var(--mute);font-size:calc(13px*var(--tsz,1))}
+.pp2 .plb{width:100%;max-width:none;height:16px;border-radius:8px;background:var(--cell)}
+.pp2 .plb i{height:100%;border-radius:8px;background:var(--acc);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.25)}
+.pp2 .pp-pl{display:flex;gap:8px;flex-wrap:wrap}
+.pp2 .ppill{padding:6px 12px;gap:6px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:calc(13px*var(--tsz,1));font-weight:700}
+.pp2 .ppill svg{color:#ff9600}
+.pp2 .ppill b{color:var(--ink)}
+.pp2 .p2-act{display:flex;flex-direction:column;gap:8px;padding:18px 20px}
+.pp2 .p2-act .psp{height:74px}
+
+/* ---------- statistics grid ---------- */
+.pp2 .p2-h{margin:28px 0 12px;font:800 calc(22px*var(--tsz,1))/1.2 var(--fb,var(--fdef));color:var(--ink)}
+.pp2 .p2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pp2 .p2-t{display:flex;align-items:center;gap:14px;padding:14px 16px;min-width:0}
+.pp2 .p2-t .part{width:40px;height:40px;flex:none}
+.pp2 .p2-t>div{min-width:0}
+.pp2 .p2-t b{display:block;font:800 calc(22px*var(--tsz,1))/1.15 var(--fb,var(--fdef));color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp2 .p2-t b.p2-rk{display:block;overflow:visible;font-size:calc(14px*var(--tsz,1));line-height:1;padding:2px 0 3px;white-space:normal}
+.pp2 .p2-t b.p2-rk span.tg{max-width:100%}
+/* the label under the value; scoped so it does not reach inside the rank badge */
+.pp2 .p2-t>div>span{display:block;color:var(--mute);font-size:calc(13px*var(--tsz,1));margin-top:2px}
+.pp2 .p2-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:28px;margin:14px 0 0;padding:10px 20px 14px}
+.pp2 .p2-more .pp-row{padding:10px 0;border-bottom:1px dashed var(--line);font-size:calc(14px*var(--tsz,1))}
+.pp2 .p2-more .pp-row dt{color:var(--mute)}
+.pp2 .p2-more .pp-row dd{margin:0;font-weight:800;color:var(--ink)}
+.pp2 .p2-more .pp-bd{grid-column:1/-1;margin:12px 0 0;align-items:center;gap:6px}
+
+/* ---------- tabs: 3D buttons; the open tab is tinted ---------- */
+.pp2 .pp-tb{gap:10px;padding:0;margin:30px 0 14px;border:0}
+.pp2 .pp-tb button{height:42px;margin:0;padding:0 18px;border:2px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 0 var(--line);color:var(--mute);font:800 calc(12.5px*var(--tsz,1))/1 var(--fb,var(--fdef));letter-spacing:.06em;text-transform:uppercase;transition:transform .08s,box-shadow .08s}
+.pp2 .pp-tb button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pp2 .pp-tb button[aria-selected=true]{background:color-mix(in srgb,var(--acc) 13%,var(--panel));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc)}
+.pp2 .pp-bd2{padding:22px 24px 14px}
+
+/* ---------- phones ---------- */
+@media(max-width:600px){
+ main>.pp.pp2{margin:0 0 24px;padding:0 12px}
+ .pp2 .p2-hero{margin-top:10px}
+ .pp2 .p2-id{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 18px}
+ .pp2 .pp-av{margin-top:-54px}
+ .pp2 .pp-av .av{width:104px;height:104px;font-size:calc(40px*var(--tsz,1))}
+ .pp2 .p2-who{padding:0}
+ .pp2 .p2b{padding:0 12px;font-size:calc(12px*var(--tsz,1));letter-spacing:.03em;white-space:nowrap}
+ .pp2 .p2-who .pct{justify-content:center}
+ .pp2 .p2-nm{font-size:calc(26px*var(--tsz,1))}
+ .pp2 .p2-acts{padding:16px 16px 20px;justify-content:center}
+ .pp2 .p2-acts .p2b:not(.p2b-ic){flex:1 1 0;min-width:0}
+ .pp2 .p2-acts .p2b-ic{margin-left:0}
+ .pp2 .p2-top{grid-template-columns:1fr;gap:12px;margin-top:16px}
+ .pp2 .p2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pp2 .p2-t{gap:10px;padding:12px}
+ .pp2 .p2-t .part{width:34px;height:34px}
+ .pp2 .p2-t b{font-size:calc(20px*var(--tsz,1))}
+ .pp2 .p2-more{grid-template-columns:1fr;padding:6px 16px 12px}
+ .pp2 .pp-tb{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:2px 2px 6px;margin:24px -2px 10px}
+ .pp2 .pp-tb::-webkit-scrollbar{display:none}
+ .pp2 .pp-tb button{flex:none}
+ .pp2 .pp-bd2{padding:18px 16px 10px}
+}
+
+/* ---------- sidebar: little profile card ---------- */
+@media(min-width:601px){
+ aside .prof.pmini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av nm md" "av mx mx";align-items:center;column-gap:10px;row-gap:3px;padding:10px;border:2px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 4px 0 var(--line);text-align:left;transition:transform .08s,box-shadow .08s}
+ aside .prof.pmini:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+ aside .prof.pmini.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,var(--line))}
+ aside .prof.pmini .avw{grid-area:av}
+ aside .prof.pmini .pn{grid-area:nm;min-width:0}
+ aside .prof.pmini .pnn{font-weight:800;font-size:calc(13.5px*var(--tsz,1))}
+ aside .prof.pmini .ptag{display:none}
+ aside .prof.pmini .pm{grid-area:md}
+ aside .prof.pmini .pmx{grid-area:mx;display:flex;flex-direction:column;gap:5px;min-width:0}
+ aside .pmx-r{display:flex;align-items:center;gap:6px;font-size:calc(11px*var(--tsz,1));font-weight:800;color:var(--mute);white-space:nowrap;min-width:0}
+ aside .pmx-lv{padding:1px 6px;border-radius:6px;background:var(--accsoft);color:var(--acc);font-size:calc(10.5px*var(--tsz,1));letter-spacing:.04em}
+ aside .pmx-st{display:inline-flex;align-items:center;gap:2px;color:#e07f00}
+ aside .pmx-st .part{width:14px;height:14px}
+ /* the XP number is in the tooltip; the bar shows progress to the next level */
+ aside .pmx-xp{display:none}
+ aside .pmx-bar{display:block;height:6px;border-radius:3px;background:var(--cell);overflow:hidden}
+ aside .pmx-bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+ /* icons-only sidebar: just the avatar */
+ :root[data-nav=icons] aside .prof.pmini{display:flex;padding:4px;border:0;box-shadow:none;background:none}
+ :root[data-nav=icons] aside .prof.pmini .pmx{display:none}
+}
+
+/* ---------- profile card dialog ---------- */
+#pcdlg{width:min(520px,calc(100vw - 24px))}
+#pcdlg .pcpv{display:grid;place-items:center;min-height:240px;border-radius:16px;background:var(--cell);overflow:hidden}
+#pcdlg .pcpv img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+#pcdlg .pcld{padding:40px 20px;color:var(--mute);text-align:center}
+#pcdlg a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+#pcdlg a.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+@media(max-width:600px){#pcdlg .row:last-child{flex-wrap:nowrap}#pcdlg .row:last-child>.btn{flex:1 1 auto;min-width:0;padding-left:10px;padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.p2b,.pp2 .pp-tb button,aside .prof.pmini{transition:none}}
+
+/* touch screens: no hover-style popups (chart tooltips and their crosshair, the planner ring's details) */
+@media(hover:none) and (pointer:coarse){
+ .pgt,.pgc .pgh,.bkrtip{display:none!important}
+}

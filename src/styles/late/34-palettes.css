@@ -1,0 +1,54 @@
+/* ===== Theme palettes in use (phase 8.2d) =====
+   --p1 is the accent; --p2..--p5 are its companions (set per theme in 24-palettes.js). */
+:root{--acc2:var(--p2);--acc3:var(--p3);--acc4:var(--p4);--acc5:var(--p5)}
+
+/* navbar: palette glows behind the contour lines, and the lines shift through the palette */
+.nbar .nbtx{
+ background:
+  radial-gradient(55% 170% at 100% 0%,color-mix(in srgb,var(--p2) 22%,transparent),transparent 62%),
+  radial-gradient(35% 140% at 72% 100%,color-mix(in srgb,var(--p4) 14%,transparent),transparent 70%),
+  radial-gradient(30% 120% at 45% 0%,color-mix(in srgb,var(--p3) 10%,transparent),transparent 70%),
+  linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--acc) 5%,transparent) 45%,color-mix(in srgb,var(--acc) 10%,transparent) 100%)}
+.nbar .nbtx::before{background:linear-gradient(90deg,var(--p1),var(--p2) 55%,var(--p4))}
+.nbar::after{background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--p1) 40%,var(--line)) 45%,color-mix(in srgb,var(--p2) 50%,var(--line)) 75%,color-mix(in srgb,var(--p3) 50%,var(--line)))}
+
+/* sidebar: a soft wash from the palette at the bottom corner */
+aside{background-image:radial-gradient(120% 40% at 0% 100%,color-mix(in srgb,var(--p2) 9%,transparent),transparent 70%),radial-gradient(90% 30% at 100% 100%,color-mix(in srgb,var(--p4) 7%,transparent),transparent 70%)}
+
+/* planner: month tabs, washi tape and the little page stickers take the companion colours */
+.bk{--pa:var(--p2);--pb:var(--p3);--pc:var(--p4);--pd:var(--p5)}
+
+/* progress bars: accent fading into the second colour */
+.bkbar i,.pbar i{background:linear-gradient(90deg,var(--p1),color-mix(in srgb,var(--p1) 45%,var(--p2)))}
+
+/* phone bottom nav: the sliding pill picks up a hint of the second colour */
+#bind{background:linear-gradient(90deg,var(--accsoft),color-mix(in srgb,var(--p2) 18%,var(--accsoft)))!important}
+
+/* text selection and the + button */
+::selection{background:color-mix(in srgb,var(--p2) 35%,transparent)}
+#fab,.fab{background-image:linear-gradient(135deg,var(--p1),color-mix(in srgb,var(--p1) 60%,var(--p5)))}
+
+/* settings theme tiles: the palette strip under each preview */
+.tb.tbx>i.tpv .tpal{position:absolute;left:9px;bottom:6px;display:flex;gap:3px}
+.tb.tbx>i.tpv .tpal i{display:block;width:12px;height:6px;border-radius:3px}
+.tb.tbx .tpc{bottom:17px!important}
+.tb.tbx .tpa{bottom:23px!important}
+
+/* high contrast keeps things flat */
+:root[data-theme=contrast] aside{background-image:none}
+:root[data-theme=contrast] .bkbar i,:root[data-theme=contrast] .pbar i{background:var(--acc)}
+:root[data-theme=contrast] #fab{background-image:none}
+
+/* planner sections: each heading gets a short underline in a different palette colour */
+.bkw .bkpg .bks>h3,.bkw .bkpg .bks>.bksh{position:relative}
+.bkw .bkpg .bks>h3::after,.bkw .bkpg .bks>.bksh::after{content:"";position:absolute;left:0;bottom:-1px;width:34px;height:3px;border-radius:2px;background:var(--p2)}
+.bkw .bkpg .bks:nth-of-type(4n+2)>h3::after,.bkw .bkpg .bks:nth-of-type(4n+2)>.bksh::after{background:var(--p3)}
+.bkw .bkpg .bks:nth-of-type(4n+3)>h3::after,.bkw .bkpg .bks:nth-of-type(4n+3)>.bksh::after{background:var(--p4)}
+.bkw .bkpg .bks:nth-of-type(4n+4)>h3::after,.bkw .bkpg .bks:nth-of-type(4n+4)>.bksh::after{background:var(--p5)}
+.bkw .bkpc>h3::after{display:none}
+/* the three stat chips under today's count */
+.bkw .bkmt:nth-child(1) b{color:var(--p1)}.bkw .bkmt:nth-child(2) b{color:color-mix(in srgb,var(--p2) 80%,var(--ink))}.bkw .bkmt:nth-child(3) b{color:color-mix(in srgb,var(--p4) 80%,var(--ink))}
+/* page titles get a palette squiggle-free dot trio after them */
+main>.hd h1::after,main .dfs>.hd h1::after{content:"";display:inline-block;width:26px;height:8px;margin-left:10px;vertical-align:middle;border-radius:4px;
+ background:radial-gradient(circle at 4px 4px,var(--p2) 3.5px,transparent 4px),radial-gradient(circle at 13px 4px,var(--p3) 3.5px,transparent 4px),radial-gradient(circle at 22px 4px,var(--p4) 3.5px,transparent 4px)}
+:root[data-theme=contrast] main>.hd h1::after,:root[data-theme=contrast] main .dfs>.hd h1::after{display:none}

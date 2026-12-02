@@ -1,0 +1,53 @@
+/* ===== Buddy: screen shapes, bezel fills, egg fit (phase 8.3e) ===== */
+/* shop tabs: seven now, so they scroll on narrow screens */
+.mktb{overflow-x:auto;scrollbar-width:none}.mktb::-webkit-scrollbar{display:none}
+.mktb button{flex:1 0 auto;padding:0 12px;white-space:nowrap}
+/* --- screen shapes --- */
+.pdev .pbez .pscr{transition:border-radius .3s}
+.pdev.scr-round .pbez .pscr{border-radius:26px!important}
+.pdev.scr-arch .pbez .pscr{border-radius:50% 50% 10px 10px/34% 34% 10px 10px!important}
+.pdev.scr-octa .pbez .pscr{border-radius:0!important;clip-path:polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%)}
+.pdev.scr-tv .pbez .pscr{border-radius:20%/14%!important;box-shadow:inset 0 0 40px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.3)!important}
+.pdev.scr-tv .pbez .pscr::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.22),transparent 45%)}
+.pdev.scr-oval .pbez .pscr{border-radius:50%!important}
+.pdev.scr-circle .pbez .pscr{border-radius:50%!important;aspect-ratio:1/1;height:auto!important;width:min(100%,300px);margin:0 auto}
+.pdev:is(.scr-oval,.scr-circle,.scr-arch) .pbez .pscr .psay{left:17%;right:17%;bottom:16px;font-size:calc(11px*var(--tsz,1))!important}
+.pdev:is(.scr-oval,.scr-circle) .pbez .pscr .pstat{left:50%;top:16px;transform:translateX(-50%)}
+.pdev:is(.scr-oval,.scr-circle,.scr-arch) .pbez .pscr .psun,.pdev:is(.scr-oval,.scr-circle,.scr-arch) .pbez .pscr .pmoon{right:22%!important;top:44px!important}
+.pdev.scr-arch .pbez .pscr .pstat{top:40px;left:14%}
+.pdev.scr-octa .pbez .pscr .pstat{left:14%}
+.pdev.scr-octa .pbez .pscr .psay{left:10%;right:10%}
+.pdev:is(.scr-circle,.scr-oval) .pbez{border-radius:50%!important;padding:14px!important}
+.pdev.scr-circle .pbez{width:min(100%,328px);margin:0 auto}
+.pdev:is(.scr-circle,.scr-oval) .pbrand{display:none}
+/* --- bezel fills (the band between the shell and the screen) --- */
+.pdev.bez-light .pbez{background:#ecebf3!important}.pdev.bez-light .pbrand{color:#8a86a3}
+.pdev.bez-pink .pbez{background:#ffd3e3!important}.pdev.bez-pink .pbrand{color:#d9628a}
+.pdev.bez-mint .pbez{background:#c9f1e1!important}.pdev.bez-mint .pbrand{color:#3a9a78}
+.pdev.bez-stars .pbez{background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(#ffd36b 1px,transparent 1.6px) 7px 7px/14px 14px,#1b1838!important}
+.pdev.bez-checker .pbez{background:repeating-conic-gradient(#2a2440 0 25%,#4a4170 0 50%) 0 0/16px 16px!important}
+.pdev.bez-candy .pbez{background:repeating-linear-gradient(135deg,#ff8fb1 0 8px,#fff 8px 16px)!important}.pdev.bez-candy .pbrand{color:#c23a6b;text-shadow:0 1px 0 #fff}
+.pdev.bez-gold .pbez{background:linear-gradient(135deg,#a8741a,#ffd36b 30%,#c8922a 55%,#ffe6a0 75%,#a8741a)!important}.pdev.bez-gold .pbrand{color:#5a3d00}
+.pdev.bez-rainbow .pbez{background:linear-gradient(90deg,#ff6b6b,#ffb347,#ffe66d,#6bd38a,#5ac8fa,#8b7cff,#ff8fd0)!important}.pdev.bez-rainbow .pbrand{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+/* --- egg shell: everything fits inside the egg --- */
+.pdev.shell-egg{padding:64px 42px 34px!important}
+.pdev.shell-egg .pbez{border-radius:48px 48px 30px 30px;padding:12px 12px 22px}
+.pdev.shell-egg .pbez .pscr{height:250px!important}
+.pdev.shell-egg.scr-rect .pbez .pscr{border-radius:34px 34px 14px 14px!important}
+.pdev.shell-egg .pdtop{position:absolute;left:0;right:0;top:20px;justify-content:center;gap:10px;padding:0!important}
+.pdev.shell-egg .pbase{display:none}
+@media(max-width:600px){.pdev.shell-egg{padding:58px 30px 28px!important}.pdev.shell-egg .pbez .pscr{height:220px!important}}
+/* --- mini devices in the shop --- */
+.mksh .pdev.mini .pbez{display:block;padding:5px 5px 9px;border-radius:8px}
+.mksh .pdev.mini .pbez .pscr.mini{height:56px!important}
+.mksh .pdev.mini.shell-egg{padding:16px 16px 14px!important}
+.mksh .pdev.mini.shell-egg .pbez{border-radius:16px 16px 10px 10px}
+.mksh .pdev.mini.scr-round .pscr{border-radius:12px!important}
+.mksh .pdev.mini.scr-arch .pscr{border-radius:50% 50% 6px 6px/40% 40% 6px 6px!important}
+.mksh .pdev.mini.scr-octa .pscr{clip-path:polygon(14% 0,86% 0,100% 18%,100% 82%,86% 100%,14% 100%,0 82%,0 18%)}
+.mksh .pdev.mini.scr-tv .pscr{border-radius:20%/16%!important;box-shadow:inset 0 0 14px rgba(0,0,0,.45)!important}
+.mksh .pdev.mini:is(.scr-oval,.scr-circle) .pscr{border-radius:50%!important}
+.mksh .pdev.mini.scr-circle .pbez{width:76px;margin:0 auto;border-radius:50%}
+.mksh .pdev.mini.scr-circle .pscr{aspect-ratio:1/1;height:auto!important}
+.mksh .pdev.mini:is(.scr-oval,.scr-circle) .pbez{border-radius:50%}
+.mksh .pdev.mini .pscr .mkpet{bottom:4px}

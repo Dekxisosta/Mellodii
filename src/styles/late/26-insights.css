@@ -1,0 +1,60 @@
+/* ===== Insights (phase 8.2): tighter layout on every sub-tab, plus styles for the added charts =====
+   Scoped with main[data-view=insights] (set by render()). */
+main[data-view=insights] .hd{margin-bottom:14px}
+main[data-view=insights] .hd .sub{margin-top:2px}
+main[data-view=insights] .grid{gap:14px;margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+main[data-view=insights] .card{padding:16px 18px;margin-bottom:14px;border-radius:16px}
+main[data-view=insights] .grid>.card{margin-bottom:0}
+main[data-view=insights] .card h2,main[data-view=insights] .card h3{font-size:calc(15px*var(--tsz,1));margin:0 0 10px}
+main[data-view=insights] .card .sub,main[data-view=insights] .card .mini{font-size:calc(12px*var(--tsz,1))}
+/* stat tiles: number and label stacked tight */
+main[data-view=insights] .card.stat{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 16px;min-height:0}
+main[data-view=insights] .card.stat b{font-size:calc(24px*var(--tsz,1));line-height:1.1}
+main[data-view=insights] .card.stat span{font-size:calc(12px*var(--tsz,1));color:var(--mute);line-height:1.35}
+main[data-view=insights] .grid>.card.row{gap:12px;align-items:center}
+main[data-view=insights] .grid>.card.row>svg{width:72px;height:72px;flex:none}
+/* the sub-view switch (Consistency / Correlations / Trends ...) reads as one segmented control */
+main[data-view=insights] [role=group][aria-label$=" views"]{gap:6px!important;margin:0 0 14px!important}
+main[data-view=insights] [role=group][aria-label$=" views"] .btn{min-height:34px;padding:4px 14px}
+/* charts: a little shorter */
+main[data-view=insights] .pgx .pgc{max-height:220px}
+
+/* ---------- added charts ---------- */
+.iex h2{display:flex;align-items:center;gap:8px}
+.idn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.idn{display:flex;align-items:center;gap:16px}
+.idn svg{flex:none}
+.idn-n{font:800 22px var(--fb,var(--fdef));fill:var(--ink)}
+.idn-l{font:600 9px var(--fb,var(--fdef));fill:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.idn-k{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.idn-k li{display:flex;align-items:center;gap:8px;font-size:calc(13px*var(--tsz,1))}
+.idn-k li i{width:12px;height:12px;border-radius:4px;flex:none}
+.idn-k li span{flex:1;min-width:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idn-k li b{font-weight:800}
+.ibars,.imp{display:flex;flex-direction:column;gap:10px}
+.ibr{display:grid;grid-template-columns:minmax(110px,180px) 1fr 44px;align-items:center;gap:12px}
+.ibn{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700;font-size:calc(13px*var(--tsz,1))}
+.ibn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibt,.imp-t{display:block;height:14px;border-radius:7px;background:var(--cell);overflow:hidden}
+.ibt i,.imp-t i{display:block;height:100%;border-radius:7px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.ibr>b{text-align:right;font-weight:800}
+.imp-k{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 12px;font-size:calc(12px*var(--tsz,1));color:var(--mute)}
+.imp-k span{display:inline-flex;align-items:center;gap:6px}.imp-k i{width:12px;height:12px;border-radius:4px}.imp-k em{margin-left:auto;font-style:normal}
+.imp-r{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:12px;align-items:center}
+.imp-b{display:flex;flex-direction:column;gap:4px}
+.imp-b>div{display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center}
+.imp-b b{font-size:calc(12px*var(--tsz,1));font-weight:800;text-align:right}
+.imp-n{color:var(--mute)}
+
+@media(max-width:600px){
+ main[data-view=insights] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ main[data-view=insights] .grid:not(:has(>.stat)){grid-template-columns:1fr}
+ main[data-view=insights] .grid>.card.row{grid-column:1/-1}
+ main[data-view=insights] .card{padding:14px;border-radius:14px}
+ main[data-view=insights] .card.stat b{font-size:calc(21px*var(--tsz,1))}
+ main[data-view=insights] [role=group][aria-label$=" views"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ main[data-view=insights] [role=group][aria-label$=" views"] .btn{flex:none}
+ .ibr{grid-template-columns:minmax(90px,1fr) 1.2fr 34px;gap:8px}
+ .imp-r{grid-template-columns:1fr}
+ .idn{gap:12px}.idn svg{width:96px;height:96px}
+}

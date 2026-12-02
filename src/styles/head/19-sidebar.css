@@ -1,0 +1,39 @@
+/* Sidebar: only the nav list scrolls; logo, profile and footer (clock + save note) stay put */
+aside{overflow:hidden}
+aside .logo,aside .prof,aside .pb,aside .sfoot,#sx{flex:none}
+.navs{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:inherit;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.navs::-webkit-scrollbar{width:6px}
+.navs::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.navs .nav{flex:none}
+.navs #navtg{margin-top:auto}.navs #set{margin-top:0}
+/* v85: Collapse and Settings stay pinned to the bottom of the sidebar while the other items scroll */
+.navs #set{position:sticky;bottom:0;z-index:3;background:var(--panel)}
+.navs #navtg{position:sticky;bottom:var(--pinh,40px);z-index:3;background:var(--panel);margin-bottom:0}
+.navs #navtg::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:linear-gradient(to top,var(--panel),transparent);pointer-events:none}
+.sfoot{display:flex;flex-direction:column;gap:4px;padding-top:12px}
+:root:root:root[data-sdt=off] aside .sfoot #adt{display:none}
+.adi{display:none;color:var(--mute);align-items:center;justify-content:center;padding:8px 0;border-radius:10px;cursor:default;outline:none}
+.adi:hover,.adi:focus-visible{color:var(--ink)}
+#saveNote:empty{display:none}
+@media(min-width:601px){
+ :root[data-nav=icons] .sfoot{display:flex;align-items:center;width:100%}
+ :root[data-nav=icons] .sfoot .mini{display:none}
+ :root[data-nav=icons]:not([data-sdt=off]) .adi{display:flex;width:100%}
+}
+@media(max-width:600px){
+ :root:root:root aside{overflow:hidden;height:100vh;height:100dvh;bottom:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ :root:root:root aside .navs{display:flex;flex:1 1 auto;min-height:0}
+ :root:root:root aside .navs .nav{flex:none}
+ :root:root:root aside .sfoot{display:flex;flex:none}
+ :root:root:root aside .sfoot .mini{display:block;padding:0 14px}
+ :root:root:root aside .sfoot #saveNote:empty{display:none}
+}
+
+/* the sticky navbar paints/underlines 100vmax past its edges; keep that from creating a horizontal scrollbar on <main> */
+main{overflow-x:hidden;scrollbar-gutter:stable}
+/* navbar stability: reserve the scrollbar's space so the bar (tabs, scroll arrows) no longer jumps sideways when a page gets long enough to show a scrollbar, and keep the sticky bar's repaint isolated from the content scrolling under it */
+.nbar{contain:layout style;overflow-anchor:none}
+.nbar .dtabs,.nbar .htabs{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nbar::after{left:0;right:0}
+#sndpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(92vw,540px);padding:10px 12px 10px 16px;border-radius:12px;background:var(--panel);color:var(--ink);border:1px solid var(--acc);box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:calc(13px*var(--tsz,1));line-height:1.35}
+#sndpill .btn{flex:none}

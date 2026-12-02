@@ -1,0 +1,54 @@
+/* ===== Dashboard / Planner Today (phase 8.2): calmer, more even, same features =====
+   1 every section heading looks the same · 2 rows and buttons · 3 phones · 4 wide screens
+   The planner's older layers use !important heavily, so a few rules here have to as well. */
+
+/* ---------- 1. one heading style for every section ---------- */
+/* "Coming up" / "Schedule" was a 28-34px display heading while every other section used the small one */
+.bkw .bks .bksh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px!important;padding:0 0 8px!important;border-bottom:1px solid var(--line)!important}
+.bkw .bks .bksh h2{font:700 calc(18px*var(--tsz,1))/1.3 var(--bkdisp)!important;letter-spacing:0!important;color:var(--mute)!important}
+.bkw .bks .bksh span{font-size:calc(12px*var(--tsz,1))}
+html[data-pnt] .bkw .bks .bksh{border-bottom:0!important;padding:0!important;line-height:32px;min-height:32px}
+/* "Top 3 for today" was a small letter-spaced caption: same heading as the rest, with its hint beside it */
+.bkw section.bks>.bkt3h{display:flex;align-items:baseline;gap:10px;padding:0 0 8px;margin:0 0 4px!important;border-bottom:1px solid var(--line);font:700 calc(18px*var(--tsz,1))/1.3 var(--bkdisp)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)}
+.bkw section.bks>.bkt3h span{display:inline;font:400 calc(12px*var(--tsz,1)) var(--fb,var(--fdef));color:var(--mute);opacity:.85}
+html[data-pnt] .bkw section.bks>.bkt3h{border-bottom:0;padding:0}
+/* the hero block and Top 3 get a little room between them */
+.bkw .bknote+.bks,.bkw .bkbig+.bks{margin-top:22px}
+/* even spacing between sections on both pages */
+.bkw .bkpg>.bks+.bks,.bkw .bkpg>.bks+section,.bkw .bkpg>section+section{margin-top:26px}
+
+/* ---------- 2. rows and buttons ---------- */
+/* tasks: an outline circle like the habit circles (the old filled square with a tick read as "already done") */
+.bkw .bks .tr{display:flex;align-items:center;gap:12px;padding:10px 0}
+.bkw .bktk{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid color-mix(in srgb,var(--acc) 60%,var(--line));border-radius:50%;background:none;color:transparent;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.bkw .bktk::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.bkw .bktk:hover,.bkw .bktk:focus-visible{background:var(--accsoft);color:var(--acc)}
+.bkw .bktk:active{transform:scale(.88);background:var(--acc);color:var(--onacc)}
+@media(prefers-reduced-motion:reduce){.bkw .bktk{transition:none}}
+/* goal and schedule rows: a little more air */
+.bkw .bks .bkrow{padding-top:8px;padding-bottom:8px}
+/* "Add an event" sits apart from the list */
+.bkw .bks .bkadd{margin-top:8px}
+
+/* ---------- 3. phones ---------- */
+@media(max-width:600px){
+ /* today: the three counters stack beside the date ring instead of the ring floating alone under them */
+ .bkw .bkbig:has(>.bkunder){display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:6px}
+ .bkw .bkbig:has(>.bkunder) .bkmx{min-width:0;margin:0}
+ .bkw .bkbig:has(>.bkunder) .bkmts{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:6px}
+ .bkw .bkbig:has(>.bkunder) .bkmt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
+ .bkw .bkbig:has(>.bkunder) .bkmt span{order:-1;margin:0}
+ .bkw .bkbig:has(>.bkunder) .bkmt b{font-size:calc(20px*var(--tsz,1))}
+ .bkw .bkbig>.bkunder{flex:none;margin:0;justify-content:center}
+ .bkw .bkbig>.bkunder .bkstk{display:none}
+ /* profile numbers: two by two, so "Master" and other rank names are not cut off */
+ .bkw .bkpcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+ /* top 3 cards: a touch shorter, names get two lines */
+ .bkw .bks .tr{padding:11px 0}
+}
+
+/* ---------- 4. wide screens ---------- */
+@media(min-width:601px){
+ /* the two pages now carry about the same amount, so let both run to the same bottom edge */
+ .bkw .bkbook{align-items:stretch}
+}

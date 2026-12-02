@@ -1,0 +1,22 @@
+/* ===== Dialogs (phase 8.2b): Basics / Advanced tabs and phone comfort ===== */
+.dlg .dtb{display:flex;gap:6px;margin:2px 0 14px;padding:4px;border:2px solid var(--line);border-radius:14px;background:var(--cell)}
+.dlg .dtb button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-weight:800;font-size:calc(13px*var(--tsz,1));cursor:pointer}
+.dlg .dtb button[aria-selected=true]{background:var(--panel);color:var(--acc);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 40%,var(--line)),inset 0 0 0 2px color-mix(in srgb,var(--acc) 45%,var(--line))}
+.dlg .dtb button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:1px}
+.dtdot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.dlg .dadv{display:none}
+.dlg.adv .dadv{display:block}
+.dlg.adv .dbas{display:none}
+.dlg .dpane>label:first-child{margin-top:0}
+.dlg .dpane{animation:dpIn .18s ease-out}
+@keyframes dpIn{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.dlg .dpane{animation:none}}
+#cddlg .g2:has(>div:only-child){grid-template-columns:1fr}
+/* profile editor on phones: section tabs become a row that scrolls instead of getting cut off */
+@media(max-width:600px){
+ #pdlg .smain{display:flex;flex-direction:column}
+ #pdlg .snav{width:auto!important;display:flex!important;flex-direction:row!important;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 12px!important;border-right:0!important;border-bottom:1px solid var(--line)}
+ #pdlg .snav::-webkit-scrollbar{display:none}
+ #pdlg .snav button{flex:none;white-space:nowrap;min-height:38px;padding:6px 14px!important;width:auto!important}
+ #pdlg .sbody{padding:4px 16px 20px!important}
+}

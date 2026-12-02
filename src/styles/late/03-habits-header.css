@@ -1,0 +1,115 @@
+/* habits header: New habit always sits at the far right, in Detailed or Compact, even when the row wraps */
+.hd.hhd>[data-a="new"]{margin-left:auto!important}
+.hd.hhd>.pager.hpgh{margin:0!important;flex:1 1 auto;justify-content:flex-end}
+@media(max-width:600px){.hd.hhd{flex-wrap:nowrap!important;gap:10px!important}.hd.hhd>[data-a="new"]{flex:none;white-space:nowrap}}
+/* goals header, phone: reserve room for New goal so it never overlaps the title */
+@media(max-width:600px){.hd.ghd{justify-content:flex-start;align-items:center;gap:10px;padding:0}.hd.ghd>div{text-align:left;min-width:0}.hd.ghd h1{margin:0;overflow-wrap:anywhere}.hd.ghd>.btn{position:static;transform:none;margin:0 0 0 auto!important;flex:none;white-space:nowrap}}
+@media(max-width:360px){.hd.hhd{gap:6px!important}.hd.hhd>[data-a="new"]{padding-left:10px!important;padding-right:10px!important}.hd.hhd h1{font-size:calc(22px*var(--tsz,1))!important}}
+@media(max-width:600px){#mw>main:has(>.nbbare){padding-top:env(safe-area-inset-top,0px)!important}}
+@media(max-width:600px){main:has(>.dfs .wmain)>.nbar.nbbare,main:has(>.pp)>.nbar.nbbare{margin-left:0;margin-right:0}}
+/* Goals and Notebook: the textured top bar on its own, with no navigation items */
+.nbar.nbbare>button{display:none!important}.nbar.nbbare{min-height:56px}
+/* phone top bar: the coloured bar always runs the full width (behind the avatar), open or closed; only the controls stay compact */
+@media(max-width:600px){
+ .nbar{width:auto;max-width:none;margin-right:calc(-1*var(--mpx,18px));padding-right:calc(var(--mpx,18px) + 52px)}
+ .nbar.open .dtabs,.nbar.open .htabs{min-width:180px}
+}
+/* planner Today / Week / Month / Year: only as wide as its buttons */
+html .nbar>.pvs{flex:0 1 auto;width:fit-content;max-width:100%}
+html .nbar .pvs .psb{flex:0 0 auto;padding-left:14px;padding-right:14px}
+html .nbar.pvopen>.pvs{width:max-content;min-width:min(140px,calc(100vw - 36px));max-width:calc(100vw - 36px)}
+html .nbar.pvopen>.pvs .psb{padding-left:16px;padding-right:20px;white-space:nowrap}
+/* timetable, phone: three days per page, tap to paint, optional drag-to-paint */
+.wkpg{display:none}
+@media(max-width:600px){
+ .wkpg{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+ .wkpg>b{flex:1;text-align:center;font-size:calc(15px*var(--tsz,1))}
+ .wkpg .btn{min-height:40px;min-width:40px}
+ .wkpg [data-wklock]{padding:0 12px;font-size:calc(12px*var(--tsz,1));white-space:nowrap}
+ html #wkbox .wkg{grid-template-columns:50px repeat(3,minmax(0,1fr));min-width:0}
+ #wkbox .wkw{overflow-x:visible}
+ #wkbox .wkx{height:38px;touch-action:pan-y}
+ #wkbox .wkx.s30{height:28px}
+ #wkbox .wkw.wkpaint .wkx{touch-action:none}
+ #wkbox .wkt{font-size:calc(11px*var(--tsz,1));padding-right:6px}
+ #wkbox .wkh{padding:8px 2px}
+ #wkbox .wkw+p.mini{display:none}
+}
+.twm{display:flex;align-items:center;gap:8px;margin:0 0 14px}.twm>b{flex:1;text-align:center;font-size:calc(16px*var(--tsz,1));cursor:pointer;user-select:none}.twm .btn.sm{min-width:40px;min-height:40px}
+@media(max-width:600px){#tbody .kb .ka [data-mv]{display:none}#tbody .kb .ka{justify-content:flex-end}}
+/* Gantt: swipe sideways, no scrollbar */
+.gscr{scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gscr::-webkit-scrollbar{display:none}
+/* tasks, phone: compact header buttons, icon-only sort and clear */
+@media(max-width:600px){
+ html main.tl-pg .hd .btn{min-height:36px;padding:0 11px;font-size:calc(12px*var(--tsz,1))}
+ html main.tl-pg .hd .btn svg{width:14px;height:14px}
+ html main.tl-pg .hd h1{font-size:calc(22px*var(--tsz,1))}
+ html main.tl-pg .row.wrap:has(#tq){flex-wrap:wrap}
+ html main.tl-pg #tq{flex:1 1 0!important;order:1}
+ html main.tl-pg #tsort{order:2;flex:none!important;width:44px!important;min-width:44px;padding:0;appearance:none;-webkit-appearance:none;color:transparent;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8299' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/20px no-repeat;border-radius:10px}
+ html main.tl-pg #tsort option{color:#1c2230}
+ html main.tl-pg [data-tclear]{order:3;flex:none;width:44px;min-width:44px;height:44px;padding:0;font-size:0;color:transparent;background:var(--accsoft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8299' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12l5 5L18 7M10 17l1.5 1.5L21 9'/%3E%3C/svg%3E") center/20px no-repeat}
+ html main.tl-pg .jseg[aria-label="Board layout"]{order:4}
+}
+/* tasks: no little scrollbars inside calendar days or columns (they still scroll) */
+#tbody .tcd,#tbody .twc,#tbody .tws,#tbody .twnl,#tbody .tcw,#tbody .kcol{scrollbar-width:none}
+#tbody .tcd::-webkit-scrollbar,#tbody .twc::-webkit-scrollbar,#tbody .tws::-webkit-scrollbar,#tbody .twnl::-webkit-scrollbar,#tbody .tcw::-webkit-scrollbar,#tbody .kcol::-webkit-scrollbar{display:none}
+/* habit pagination (top and bottom), phone: smaller */
+@media(max-width:600px){.pager{gap:4px}.pager .btn.sm{min-height:28px;height:28px;padding:0 9px;font-size:calc(12px*var(--tsz,1));border-radius:7px;min-width:28px}.pager+p.mini{font-size:calc(11px*var(--tsz,1))}}
+/* tasks, phone: roomier touch targets */
+@media(max-width:600px){
+ #tbody .kt:not(.tcc){padding:14px}
+ #tbody .kt:not(.tcc) input[type=checkbox]{width:22px;height:22px}
+ #tbody .btn.sm,#tbody .kadd,#tbody select,.twn .btn.sm{min-height:44px}
+ #tbody .kadd{font-size:16px;padding:10px 12px}
+ #tbody .tr{padding:14px 0}
+ #tbody .tcn .tcc{padding:8px 10px!important;font-size:calc(13px*var(--tsz,1))}
+ #tbody .tcn .tcc input{display:inline-block;width:20px;height:20px}
+ #tbody .tcp{min-width:28px;min-height:28px}
+ /* tasks calendar: no intro line, grid runs edge to edge */
+ main.tl-cal .hd .sub{display:none}
+ main.tl-cal .tcw{margin-left:calc(-1*var(--mpx,18px));margin-right:calc(-1*var(--mpx,18px));padding:0 4px}
+ /* Status / Week / Priority / Calendar: one swipeable row, no scrollbar, edge fade hints there is more */
+ .jseg[aria-label="Board layout"]{display:flex;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+ .jseg[aria-label="Board layout"].end{-webkit-mask-image:none;mask-image:none}
+ .jseg[aria-label="Board layout"]::-webkit-scrollbar{display:none}
+ .jseg[aria-label="Board layout"] button{flex:none;white-space:nowrap;min-height:40px;padding:8px 16px}
+ .jseg[aria-label="Board layout"].st{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 32px),transparent)}
+ .jseg[aria-label="Board layout"].st.end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+ .jseg[aria-label="Board layout"] button{flex:1 0 auto}
+ main.tl-cal .twn+.jseg,main.tl-cal .twm+.jseg{margin:0 0 12px;width:100%}
+ /* tasks page header: title left, actions right, no intro text */
+ main.tl-pg .hd{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:12px}
+ main.tl-pg .hd .sub{display:none}
+ main.tl-pg .hd h1{font-size:calc(24px*var(--tsz,1));margin:0}
+ main.tl-pg .hd>.row{margin-left:auto;flex-wrap:nowrap!important;gap:6px!important}
+ main.tl-pg .hd .btn{min-height:42px;padding:0 14px;white-space:nowrap}
+ /* search on its own row, sort + clear done share the next one */
+ main.tl-pg .row.wrap:has(#tq){gap:8px!important;margin-bottom:12px!important}
+ main.tl-pg #tq{flex:1 0 100%!important;min-width:0!important;min-height:44px}
+ main.tl-pg #tsort{flex:1 1 0;min-width:0;width:auto!important;min-height:44px}
+ main.tl-pg [data-tclear]{flex:none}
+ /* month bar: month name left, prev / this month / next right */
+ .twn{flex-wrap:nowrap!important;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+ .twn>b{order:-1;font-size:calc(16px*var(--tsz,1));white-space:nowrap}
+ .twn .btn{white-space:nowrap}
+ .twn .row{gap:6px!important}
+ .twn .btn.sm{min-width:40px;padding:0 10px}
+ /* status, priority and week: swipeable columns instead of one very long stack */
+ main.tl-pg .jseg[aria-label="Board layout"]{flex:1 0 100%;width:100%}
+ #tbody .kb,#tbody .twg{display:flex!important;grid-template-columns:none!important;gap:10px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(-1*var(--mpx,18px)) 14px;padding:0 var(--mpx,18px) 6px;scroll-padding:0 var(--mpx,18px)}
+ #tbody .kb::-webkit-scrollbar,#tbody .twg::-webkit-scrollbar{display:none}
+ #tbody .kb>.kc,#tbody .twg>.kc{flex:0 0 84%;scroll-snap-align:start;min-height:0;padding:14px}
+ #tbody .tws{overflow:visible;margin-bottom:0;padding-bottom:0}
+ #tbody .kc .kadd{min-height:42px;margin:8px 0}
+ #tbody .kc .empty{padding:8px!important}
+ #tbody .kc .kt{padding:12px;margin-bottom:8px}
+ #tbody .kc .kt .btn.sm{min-height:40px}
+ .twn:has([data-twk]){flex-wrap:wrap!important}
+ .twn:has([data-twk])>.btn[data-twj],.twn:has([data-twk])>.mini{order:5;flex:1 0 100%;text-align:center;justify-content:center}
+ /* calendar days: bigger date + add targets */
+ #tbody .tcd{min-height:64px}
+ #tbody .tch{font-size:calc(12px*var(--tsz,1))}
+ #tbody .tcp{min-width:26px;min-height:26px;font-size:calc(15px*var(--tsz,1))}
+}

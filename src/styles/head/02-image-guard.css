@@ -1,0 +1,7 @@
+/* broken or empty images never render, and decorative frames around them go too */
+img[data-broken],img:not([src]),img[src=""]{display:none!important}
+:is(.wth,.jmk,.bkpcv,.jov-i,.bkstrip):has(>img[data-broken]){display:none!important}
+:is(.jcv,.wcvr):has(>img[data-broken]){height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+.jcv:has(>img[data-broken])>.row{position:static!important;justify-content:flex-end}
+:is(.jcv,.wcvr):has(>img[data-broken]){background:none!important;border:0!important;box-shadow:none!important}
+:is(.jcv,.wcvr):has(>img[data-broken]) :is([data-jcv="pos"],[data-jc="pos"],[data-dcv="pos"],[data-cv="pos"]){display:none!important}

@@ -1,0 +1,30 @@
+/* ===== Sidebar items (phase 8.2): Duolingo-style rows for the illustrated icons in 18-nav-icons.js =====
+   Bold uppercase labels, roomy 48px rows, and an active item drawn as a tinted box with a 2px border.
+   The colours come from the sidebar's own variables, so sidebar skins, gradients and item colours keep working. */
+@media(min-width:601px){
+ aside .navs{gap:2px}
+ aside .nav{min-height:48px;padding:6px 12px;gap:14px;border:2px solid transparent;border-radius:12px;color:var(--mute);font-weight:800;font-size:calc(13px*var(--tsz,1));letter-spacing:.06em;text-transform:uppercase;transition:background .15s,border-color .15s,color .15s}
+ aside .nav .nl{line-height:1.2}
+ aside .nav:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+ aside .nav.on,aside .nav.on:hover{background:color-mix(in srgb,var(--acc) 12%,var(--panel));border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+ aside .nav:focus-visible{outline:none;border-color:var(--acc)}
+ /* the artwork: 30px, lifts a little on hover and bounces once when its section opens */
+ aside .nav .nw{width:30px;height:30px;align-items:center;justify-content:center}
+ aside .nav .nart{display:block;width:30px;height:30px;flex:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+ aside .nav:hover .nart{transform:translateY(-1px) scale(1.06)}
+ aside .nav:active .nart{transform:translateY(1px) scale(.96)}
+ aside .nav.on .nart{animation:nartPop .45s cubic-bezier(.34,1.56,.64,1)}
+ @keyframes nartPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:none}}
+ /* plain line icons that remain (the collapse arrow) stay the same size as the artwork */
+ aside .nav .nw>svg:not(.nart){width:24px;height:24px}
+ /* count badges sit on the artwork's corner */
+ aside .nav .nw .bdg{top:-5px;right:-7px}
+ /* dark sidebars: the soft grey parts of the artwork step down so they do not glare */
+ :root:is([data-theme=dark],[data-theme=midnight],[data-theme=forest],[data-theme=mocha],[data-theme=black]) aside .nart [fill="#d5dce6"]{fill:#5b6478}
+ /* icons-only sidebar: just the artwork, centred in its box */
+ :root[data-nav=icons] aside .nav{justify-content:center;padding:6px 0;min-height:48px}
+ :root[data-nav=icons] aside .nav .nart{width:30px;height:30px}
+}
+@media(min-width:601px) and (max-height:960px){aside .nav{min-height:44px;padding-top:3px;padding-bottom:3px}aside .nav .nw,aside .nav .nart{width:28px;height:28px}}
+@media(min-width:601px) and (max-height:800px){aside .nav{min-height:40px}}
+@media(prefers-reduced-motion:reduce){aside .nav .nart{transition:none;animation:none!important}}

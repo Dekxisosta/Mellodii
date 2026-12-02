@@ -1,0 +1,17 @@
+/* Get started: small floating checklist button at the left, opens the same card as a popover */
+.gsu-fab-w{position:fixed;left:var(--gsu-l,20px);bottom:20px;z-index:55;margin:0!important}
+@media(max-width:600px){.gsu-fab-w{bottom:calc(var(--bnt,0px) + 14px)}}
+.gsu-fab{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.26);-webkit-tap-highlight-color:transparent}
+.gsu-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gsu-bdg{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ffb703;color:#222;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.gsu-fab{width:48px;height:48px}.gsu-pan{bottom:60px!important}}
+.gsu-pan{display:none;position:absolute;left:0;bottom:64px;width:min(340px,calc(100vw - 24px));max-height:min(70dvh,560px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.gsu-fab-w.open .gsu-pan{display:block}
+.gsu-pan .card{margin:0;border:0;box-shadow:none;background:transparent;padding:16px}
+.gsu-pan .gsu-card .gsu-list{grid-template-columns:1fr}
+.gsu-pan .gsu-card .gsu-row:not(.nx){display:none}
+.gsu-pan .gsu-card .gsu-bar{margin-bottom:10px}
+.gsu-pan .gsu-card .gsu-t small{display:block}
+.gsu-pan .gsu-card .gsu-row.nx{border-color:var(--acc);background:var(--accsoft)}
+.gsu-pan .gsu-card .gsu-next{color:var(--acc)}
+body.toolsopen .gsu-fab-w,body.profopen .gsu-fab-w,body.navopen .gsu-fab-w,body:has(dialog[open]) .gsu-fab-w{display:none}

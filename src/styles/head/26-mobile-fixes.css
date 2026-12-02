@@ -1,0 +1,117 @@
+/* ===== mobile layout fixes (phone widths only) ===== */
+
+/* floating + button: hide while the menu drawer is open, slightly smaller, respects the home-bar inset */
+body.navopen #qcb,body:has(dialog[open]) #qcb{display:none}
+@media(max-width:600px){
+ #qcb{width:48px;height:48px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ main{padding-bottom:116px}
+ /* menu drawer: tighter rows so Settings is never hidden behind the clock footer */
+ :root:root:root aside .navs{padding-bottom:6px}
+ :root:root:root aside .navs .nav{padding-top:9px;padding-bottom:9px}
+ /* comfortable tap targets */
+ .lg,button.lg{min-height:36px;padding:6px 12px}
+ .jseg button{min-height:36px;padding:6px 12px}
+ .pcv .pcvb{min-height:36px;padding:8px 14px}
+ /* notebook: an empty list should not stretch to the full screen height */
+ .dsp:has(.wmain .empty){flex:none}
+ .dsp:has(.wmain .empty) .wmain{height:auto;min-height:0}
+}
+
+/* Today's habit cards: checkbox + smaller icon + full-width title, actions on their own row */
+@media(max-width:560px){
+ .tcard .hb{grid-template-columns:30px 48px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:start}
+ .tcard .hb>.chk{grid-column:1;grid-row:1;align-self:center}
+ .tcard .hb>.ic{grid-column:2;grid-row:1;width:48px;height:48px;border-radius:14px;align-self:center}
+ .tcard .hb>.ic svg{width:26px;height:26px}
+ .tcard .hb>.nm{grid-column:3;grid-row:1}
+ .tcard .hb>.btn,.tcard .hb>.hbx{grid-column:3;grid-row:2;flex-direction:row;justify-self:start}
+ .tcard .hb>.hbx .btn{min-width:40px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+ .tcard .hb>.stp{grid-column:3;grid-row:3;margin-top:0}
+}
+
+/* Focus roll: dice on top, list gets the full card width, chips wrap instead of being cut off */
+@media(max-width:640px){
+ .fcm{flex-direction:column;align-items:stretch}
+ .fcm .dw{align-self:center}
+ .fcb{min-width:0}
+ .fcchip{white-space:normal;line-height:1.3}
+}
+
+/* Goals: linked habit rows keep the name readable, meta text drops to its own line */
+@media(max-width:560px){
+ .gl{flex-wrap:wrap;row-gap:0}
+ .gl>.gln{flex:1 1 0;min-width:0}
+ .gl>small{flex:0 0 100%;padding-left:26px;white-space:normal}
+}
+
+/* Insights: stat cards two per row, readable chart labels */
+@media(max-width:560px){
+ .grid:has(>.card.stat){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+ .grid:has(>.card.stat)>.card.stat{margin-bottom:0;padding:14px;min-width:0;overflow-wrap:anywhere}
+ .grid:has(>.card.stat)>.card:not(.stat){grid-column:1/-1;margin-bottom:0}
+ .grid:has(>.card.stat)>.card.stat:nth-child(even):last-child{grid-column:1/-1}
+ main svg[role=img] text{font-size:calc(17px*var(--tsz,1))}
+}
+
+/* New habit dialog: category and difficulty stack so the difficulty text is not cut off */
+@media(max-width:480px){
+ #dlg .g2{grid-template-columns:1fr}
+}
+
+/* Settings dialog: tab row shows a fade where it scrolls */
+@media(max-width:640px){
+ .snav{background:linear-gradient(to right,var(--panel),var(--panel)) 0 0/24px 100% no-repeat local,
+  linear-gradient(to left,var(--panel),var(--panel)) 100% 0/24px 100% no-repeat local,
+  linear-gradient(to right,rgba(0,0,0,.16),transparent) 0 0/14px 100% no-repeat scroll,
+  linear-gradient(to left,rgba(0,0,0,.16),transparent) 100% 0/14px 100% no-repeat scroll;
+  background-color:var(--panel);scrollbar-width:none}
+ .snav::-webkit-scrollbar{display:none}
+}
+/* quieter card decoration so it does not fight with the tags on narrow cards */
+@media(max-width:560px){
+ .hb:has(>.chk)::after,.hb.hcr::after,.card[data-hid]::after{opacity:.12}
+}
+/* Tasks header actions: icon-only buttons */
+.btn.tib{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;gap:0}
+/* Goal cards: full width (edge to edge) on mobile, like the habit cards */
+@media(max-width:600px){
+ .gg{gap:12px;margin-left:calc(-1*var(--mpx,18px));margin-right:calc(-1*var(--mpx,18px));grid-template-columns:minmax(0,1fr)}
+ .gg .gcard{border-radius:0;border-left:0;border-right:0;padding:18px var(--mpx,18px)}
+}
+/* Timer focus mode is full screen: no bottom navigation on mobile */
+body:has(.tmfo) :is(#bnav,#btools,#bpm,#bscrim,#btp,#btpb){display:none!important}
+/* Edit task dialog: compact at every screen size */
+#tdlg{--dp:18px;width:min(460px,calc(94vw/var(--ui,1)))}
+#tdlg h2{margin:0 0 8px}
+#tdlg label{margin:10px 0 4px}
+#tdlg input[type=text],#tdlg input[type=date],#tdlg select{padding:6px 9px;height:36px;min-height:0}
+#tdlg textarea{padding:6px 9px;line-height:1.45}
+#tdlg .tg3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+#tdlg .tg3>div{min-width:0}
+#tdlg #tqd{gap:4px!important;margin:6px 0 0!important}
+#tdlg #tqd .btn.sm{padding:3px 9px;min-height:0;height:26px;font-size:calc(11px*var(--tsz,1))}
+#tdlg .tlogd{margin-top:8px;padding:0 10px}
+#tdlg .tdet{margin-top:8px!important}
+#tdlg .tlogd summary{padding:7px 0}
+#tdlg .tlogd .btn,#tdlg .tlogd .btn.sm{min-height:0}
+#tdlg #tno{min-height:64px!important;margin-bottom:8px!important}
+#tdlg #tsb{min-height:52px!important}
+#tdlg #tbd{margin:4px 0 8px!important}
+#tdlg .tfoot{gap:8px}
+#tdlg .tfoot .btn{padding:7px 14px;min-height:0;height:36px}
+@media(max-width:480px){#tdlg{--dp:14px}#tdlg .tg3{grid-template-columns:1fr 1fr}#tdlg .tg3>div:first-child{grid-column:1/-1}}
+/* Mobile tasks: tapping a task opens the edit modal, so the Edit button is hidden */
+@media(max-width:600px){
+ button.btn[data-tedit]{display:none!important}
+ .tr[data-tk],.kt[data-tk],[data-trow]{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.06)}
+}
+/* Tasks list rows: title on its own full-width line, badge/date/Edit wrap underneath */
+@media(max-width:560px){
+ .tr{flex-wrap:wrap;row-gap:8px;align-items:flex-start}
+ .tr>div[style*="flex:1"]{flex:1 1 calc(100% - 34px)!important}
+ .tr>.pri,.tr>.kd{margin-left:0}
+ .tr>.pri:first-of-type{margin-left:30px}
+ .tr>.btn{margin-left:auto}
+ .tr:not(:has(>.pri,>.kd))>div[style*="flex:1"]{flex:1 1 0!important;min-width:0}
+ .tr:not(:has(>.pri,>.kd)){align-items:center}
+}

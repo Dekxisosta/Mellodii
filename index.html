@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/src/styles/head.css">
+<script>/* module bridge stub: MD exists from the start (ready:false); src/main.js fills it in and fires md-ready on document */
+window.MD={ready:false,whenReady:function(f){if(window.MD.ready)f();else document.addEventListener("md-ready",function(){f()},{once:true})}};</script>
+<script type="module" src="/src/main.js"></script>
+<script src="dates.js"></script>
+
+<script>
+/* registered first, so it catches every image that fails; a later successful load shows it again */
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.setAttribute("data-broken","")},true);
+document.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.removeAttribute("data-broken")},true);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mellodii – habit tracker</title>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="theme-color" content="#4350c9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="mellodii">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>/* restore the last theme before first paint, and keep the page hidden until the app has drawn itself */(function(){var h=document.documentElement;h.classList.add("app-pre");try{if(localStorage.getItem("mellodii-idb-only")==="1")window.__stWait=true}catch(e){}try{var b=JSON.parse(localStorage.getItem("mellodii-boot")||"null");if(b){if(b.d)for(var k in b.d)if(k!=="view")h.dataset[k]=b.d[k];window.__bootV=[];if(b.v)for(var q in b.v){h.style.setProperty(q,b.v[q]);window.__bootV.push(q)}}else{var t=localStorage.getItem("streaks-theme");if(t)h.dataset.theme=t}}catch(e){}setTimeout(function(){h.classList.remove("app-pre")},window.__stWait?8000:4000)})();</script>
+<style>html.app-pre body>*:not(.ob2){visibility:hidden}html{background:var(--bg,#f3f4f9)}</style>
+<script>try{if(!localStorage.getItem("streaks-welcomed"))document.documentElement.classList.add("ob-pre")}catch(e){}</script>
+<script src="app/01-strip-presets.js"></script>
+</head>
+<body>
+
+
+<header id="mtop"><button type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="mlogo">mellodii<i>_</i></div></header>
+<aside id="side">
+ <button type="button" id="sx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="logo" aria-label="mellodii"><svg class="lgm lgm2" viewBox="0 0 512 512" width="40" height="40" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#3640ad"/><rect width="512" height="490" rx="112" fill="#4f5bd5"/><rect x="28" y="22" width="456" height="200" rx="90" fill="#ffffff" opacity=".05"/><g transform="translate(20.5 20.5) scale(0.92)">
+<!-- notepad, tilted a little like the original -->
+<g transform="rotate(-5 230 270)">
+ <rect x="86" y="110" width="270" height="318" rx="38" fill="#c9d0ea"/>
+ <rect x="86" y="94" width="270" height="318" rx="38" fill="#ffffff"/>
+ <!-- ring holes and spiral rings -->
+ <g fill="#d5dce6"><circle cx="138" cy="122" r="10"/><circle cx="190" cy="122" r="10"/><circle cx="242" cy="122" r="10"/><circle cx="294" cy="122" r="10"/></g>
+ <g>
+  <rect x="127" y="58" width="22" height="70" rx="11" fill="#b7bfe0"/><rect x="127" y="54" width="22" height="66" rx="11" fill="#eef1fa"/>
+  <rect x="179" y="58" width="22" height="70" rx="11" fill="#b7bfe0"/><rect x="179" y="54" width="22" height="66" rx="11" fill="#eef1fa"/>
+  <rect x="231" y="58" width="22" height="70" rx="11" fill="#b7bfe0"/><rect x="231" y="54" width="22" height="66" rx="11" fill="#eef1fa"/>
+  <rect x="283" y="58" width="22" height="70" rx="11" fill="#b7bfe0"/><rect x="283" y="54" width="22" height="66" rx="11" fill="#eef1fa"/>
+ </g>
+ <!-- light rays -->
+ <g fill="#ffc800">
+  <rect x="207" y="150" width="18" height="34" rx="9"/>
+  <rect x="148" y="170" width="18" height="34" rx="9" transform="rotate(-40 157 187)"/>
+  <rect x="266" y="170" width="18" height="34" rx="9" transform="rotate(40 275 187)"/>
+  <rect x="120" y="226" width="18" height="30" rx="9" transform="rotate(-80 129 241)"/>
+  <rect x="294" y="226" width="18" height="30" rx="9" transform="rotate(80 303 241)"/>
+ </g>
+ <!-- lightbulb -->
+ <path d="M216 208c-34 0-60 26-60 58 0 22 12 38 26 50 8 7 12 14 12 24h44c0-10 4-17 12-24 14-12 26-28 26-50 0-32-26-58-60-58z" fill="#e0a200" transform="translate(0 6)"/>
+ <path d="M216 208c-34 0-60 26-60 58 0 22 12 38 26 50 8 7 12 14 12 24h44c0-10 4-17 12-24 14-12 26-28 26-50 0-32-26-58-60-58z" fill="#ffc800"/>
+ <ellipse cx="190" cy="246" rx="11" ry="16" fill="#ffe066" transform="rotate(25 190 246)"/>
+ <path d="M204 330v-30c0-10 6-16 12-16s12 6 12 16v30" fill="none" stroke="#e0a200" stroke-width="7" stroke-linecap="round"/>
+ <rect x="192" y="340" width="48" height="30" rx="10" fill="#7c889a"/>
+ <rect x="192" y="336" width="48" height="28" rx="10" fill="#a9b3c7"/>
+ <rect x="198" y="348" width="36" height="6" rx="3" fill="#7c889a"/>
+ <rect x="204" y="366" width="24" height="12" rx="6" fill="#7c889a"/>
+ <!-- text lines -->
+ <rect x="120" y="374" width="54" height="14" rx="7" fill="#d5dce6"/>
+</g>
+<!-- pencil, leaning across the page -->
+<g transform="translate(372 300) rotate(38)">
+ <rect x="-26" y="-178" width="64" height="290" rx="14" fill="#2a3290" opacity=".18" transform="translate(8 8)"/>
+ <!-- eraser -->
+ <rect x="-32" y="-182" width="64" height="48" rx="20" fill="#e0609a"/>
+ <rect x="-32" y="-182" width="46" height="48" rx="20" fill="#ff86b0"/>
+ <!-- metal band -->
+ <rect x="-32" y="-146" width="64" height="30" fill="#7c889a"/>
+ <rect x="-32" y="-146" width="50" height="30" fill="#a9b3c7"/>
+ <rect x="-32" y="-134" width="64" height="6" fill="#7c889a"/>
+ <!-- body -->
+ <rect x="-32" y="-118" width="64" height="176" fill="#e0a200"/>
+ <rect x="-32" y="-118" width="44" height="176" fill="#ffc800"/>
+ <rect x="-32" y="-118" width="12" height="176" fill="#ffe066"/>
+ <!-- sharpened wood and graphite -->
+ <path d="M-32 58h64L0 124z" fill="#f2c48f"/>
+ <path d="M-32 58h44L0 124z" fill="#ffd9a8"/>
+ <path d="M-11 101h22L0 124z" fill="#3c3f58"/>
+</g>
+</g></svg><span class="lgw"><b class="lg0" aria-hidden="true">m</b><b class="lg1" aria-hidden="true">e</b><b class="lg2" aria-hidden="true">l</b><b class="lg3" aria-hidden="true">l</b><b class="lg4" aria-hidden="true">o</b><b class="lg5" aria-hidden="true">d</b><b class="lg6" aria-hidden="true">i</b><b class="lg7" aria-hidden="true">i</b><i aria-hidden="true">!</i><svg class="lgq" viewBox="0 0 70 8" width="70" height="8" aria-hidden="true"><path d="M2 4Q7 0 12 4T22 4T32 4T42 4T52 4T62 4" fill="none" stroke="color-mix(in srgb,var(--acc) 60%,var(--panel))" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
+ <button class="prof" id="prof" aria-label="Open profile"></button>
+ <div class="pb" id="pb" hidden></div>
+ <nav class="navs" id="navs" aria-label="Main">
+ <button class="nav" data-v="dash"></button>
+ <button class="nav" data-v="habits"></button>
+ <button class="nav" data-v="insights"></button>
+ <button class="nav" data-v="tasks"></button>
+  <button class="nav" data-v="goals"></button>
+  <button class="nav" data-v="cal"></button>
+ <button class="nav" data-v="timer"></button>
+ <button class="nav" data-v="write"></button>
+ <button class="nav" data-v="ach"></button>
+ <button class="nav" data-v="pet"></button>
+ <button class="nav" data-v="guide"></button>
+ <button class="nav" id="navtg" aria-label="Collapse sidebar"></button>
+ <button class="nav" id="set" data-tip="Settings" aria-label="Settings"></button>
+ </nav>
+ <div class="sfoot">
+  <div class="mini adt" id="adt"><b id="adtt"></b><span id="adtd"></span></div>
+  <div class="adi" id="adi" data-tip="" tabindex="0" role="img" aria-label="Date and time"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></div>
+  <div class="mini" id="saveNote"></div>
+ </div>
+ <input type="file" id="impf" accept=".zip,.json,application/zip,application/json" hidden>
+</aside>
+<div id="scrim"></div>
+<div id="mw"><div id="pgl" aria-hidden="true"></div><main id="main"></main></div>
+<div id="tip" role="tooltip" hidden></div><div id="gtip" role="tooltip" hidden></div>
+
+<dialog class="dlg" id="cdlg">
+ <h2>Categories</h2><p class="mini" style="padding:0 0 10px">Used by habits and journal entries. Deleting a category moves its items to “Uncategorized”.</p>
+ <div id="clist"></div>
+ <div class="row" style="margin-top:12px"><input type="text" id="cnew" maxlength="24" placeholder="New category name" style="flex:1"><button class="btn" id="cadd">Add</button></div>
+ <p class="mini" id="cerr" style="padding:6px 0 0;color:#e0527a" role="alert"></p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="cx">Done</button></div>
+</dialog>
+<dialog class="dlg" id="scdlg">
+ <h2>Sticker categories</h2><p class="mini" style="padding:0 0 10px">Your own groups for uploaded stickers. They are separate from the built-in icon categories. Deleting one keeps its stickers under “Uploads”.</p>
+ <div id="sclist"></div>
+ <div class="row" style="margin-top:12px"><input type="text" id="scnew" maxlength="24" placeholder="New category name" style="flex:1"><button class="btn" id="scadd">Add</button></div>
+ <p class="mini" id="scerr" style="padding:6px 0 0;color:#e0527a" role="alert"></p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="scx">Done</button></div>
+</dialog>
+<dialog class="dlg" id="tdlg">
+ <h2 id="tdt">New task</h2>
+ <label for="tti">Title</label><input type="text" id="tti" maxlength="120">
+ <div class="tg3"><div><label for="tdu">Due date</label><input type="date" id="tdu"></div><div><label for="tco">Status</label><select id="tco"></select></div><div><label for="tpr">Priority</label><select id="tpr"><option value="">None</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></div></div>
+ <div class="row wrap" id="tqd" style="gap:6px;margin:8px 0 0" role="group" aria-label="Quick dates"><button type="button" class="btn ghost sm" data-qd="today">Today</button><button type="button" class="btn ghost sm" data-qd="tomorrow">Tomorrow</button><button type="button" class="btn ghost sm" data-qd="weekend">This weekend</button><button type="button" class="btn ghost sm" data-qd="week">Next week</button><button type="button" class="btn ghost sm" data-qd="none">No date</button></div>
+ <details class="tlogd tdet" id="tdn"><summary>Notes <span class="tag" id="tnh"></span></summary><textarea id="tno" aria-label="Notes" style="min-height:90px;margin-bottom:12px"></textarea></details>
+ <details class="tlogd tdet" id="tds"><summary>Subtasks <span class="tag" id="tsh"></span></summary><label for="tsb" class="mini" style="padding:0">One per line</label><textarea id="tsb" style="min-height:70px"></textarea><button type="button" class="btn ghost sm" id="tbd" style="margin:6px 0 12px">Break it down</button></details>
+ <details class="tlogd tdet" id="tdx"><summary>Sticker and goals <span class="tag" id="txh"></span></summary><label id="tskl">Sticker</label><div class="stpw" data-stpw="task"><div class="row" style="gap:8px;justify-content:flex-start"><button type="button" class="stt" data-stt="task" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="tskl"><span class="stts" id="tcur"></span><span class="mini" id="tcn"></span></button><button type="button" class="btn ghost sm" id="tnoic">No sticker</button></div><div class="stpop" hidden><div id="tfav"></div><div id="ti" role="group" aria-labelledby="tskl"></div></div></div><label>Goals this task serves</label><div class="tray" id="tgl" style="margin-bottom:12px"></div></details>
+ <details class="tlogd" id="tlogd" hidden><summary>History <span class="tag" id="tlogn"></span></summary><div id="tlog"></div></details>
+ <div class="row tfoot" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost" id="tdl" style="margin-right:auto">Delete</button><button class="btn ghost" id="tcx">Cancel</button><button class="btn" id="tsv">Save task</button></div>
+</dialog>
+<dialog class="dlg" id="tlgdlg">
+ <h2>Label legend</h2><p class="sub" style="margin:0 0 14px">Labels are just colors. Say what each one means and it shows in the legend on Tasks.</p>
+ <div id="tlgrows"></div>
+ <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="tlgrs" style="margin-right:auto">Reset names</button><button class="btn ghost" id="tlgcx">Cancel</button><button class="btn" id="tlgsv">Save</button></div>
+</dialog>
+<dialog class="dlg" id="gdlg">
+ <h2 id="gdt">New goal</h2>
+ <label for="gn">Goal</label><input type="text" id="gn" maxlength="60" placeholder="e.g. Run a 10K, Ship my portfolio">
+ <label for="gw">Why it matters (optional)</label><textarea id="gw" maxlength="240" style="min-height:70px" placeholder="A line to reread when motivation dips"></textarea>
+ <div class="g2"><div><label for="gdu">Target date (optional)</label><input type="date" id="gdu"></div><div><label for="gc">Colour</label><input type="color" id="gc" value="#4f5bd5"></div></div>
+ <label id="gil">Icon</label><div class="stpw" data-stpw="goal"><button type="button" class="stt" data-stt="goal" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="gil"><span class="stts" id="gcur"></span><span class="mini" id="gcn"></span></button><div class="stpop" hidden><div id="gfav"></div><div id="gi" role="group" aria-labelledby="gil"></div></div></div>
+ <label>Milestones <span class="tag" id="gmn2"></span></label>
+ <div id="gmp"></div><button type="button" class="btn ghost sm" id="gma2">+ Add milestone</button>
+ <label>Habits that serve this goal <span class="tag" id="ghn"></span></label>
+ <div class="gpick" id="ghp"></div>
+ <label>Tasks that serve this goal <span class="tag" id="gtn"></span></label>
+ <div class="gpick" id="gtp"></div>
+ <p class="mini" id="gdnote" style="padding:8px 0 0">A habit or task can serve more than one goal. You can also link goals from the habit and task dialogs.</p>
+ <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="gdl" style="margin-right:auto">Delete</button><button class="btn ghost" id="gcx">Cancel</button><button class="btn" id="gsv">Save goal</button></div>
+</dialog>
+<dialog class="dlg" id="pdlg">
+ <div class="sh"><h2>Edit profile</h2></div>
+ <div class="smain">
+  <nav class="snav" id="pnav" aria-label="Profile sections">
+   <button type="button" data-psec="psec-id" class="on">Picture &amp; frame</button>
+   <button type="button" data-psec="psec-look">Cover</button>
+   <button type="button" data-psec="psec-title">Titles</button>
+  </nav>
+  <div class="sbody" id="pbody">
+   <section id="psec-id" class="on">
+    <div class="shd"><h3>Picture, frame &amp; name</h3><p>Drag the preview to reposition. The switch under it chooses whether you are moving the picture or the frame.</p></div>
+    <div class="sgrid">
+     <div class="sc wide ppv">
+      <div class="ppstage"><span class="avf" id="ppw"><span class="av" id="pp" style="width:112px;height:112px;font-size:38px"></span></span></div>
+      <div class="ppctl">
+       <div class="sl">Drag to move</div>
+       <div class="row seg" id="padj" role="group" aria-label="What dragging moves"><button class="btn" type="button" data-adj="pic">Picture</button><button class="btn ghost" type="button" data-adj="frame">Frame</button></div>
+       <div id="ppzbox"><label for="ppz" class="srl"><b>Picture zoom</b><span id="ppzv">100%</span></label><input type="range" id="ppz" min="100" max="300" step="5" value="100" class="rng"></div>
+       <div class="bgrp" style="margin-top:14px"><button class="btn sm" id="pup">Upload picture</button><button class="btn ghost sm" id="ppos" type="button">Fine reposition</button><button class="btn ghost sm" id="pdl" type="button">Download</button><button class="btn ghost sm" id="prm">Remove</button></div>
+       <p class="mini sdn">Stored in this browser. GIFs stay animated (up to 5 MB). Fine reposition opens the full drag-and-zoom editor.</p>
+      </div>
+     </div>
+     <div class="sc wide">
+      <h4 id="pfl">Profile frame</h4>
+      <p class="sd">Pick a style, or upload your own transparent PNG or GIF (up to 5 MB). Custom frames are centered over your picture, and you can resize and move any frame to fit.</p>
+      <div class="fpk" id="pfk" role="radiogroup" aria-labelledby="pfl"></div>
+      <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" id="pfu" type="button">Upload frame image</button></div>
+      <div id="pfadj" hidden>
+       <div class="pfsl">
+        <div><label for="pfs" class="srl"><b>Frame size</b><span id="pfsv">100%</span></label><input type="range" id="pfs" min="50" max="200" step="5" value="100" class="rng"></div>
+        <div><label for="pfx" class="srl"><b>Horizontal</b><span id="pfxv">0</span></label><input type="range" id="pfx" min="-50" max="50" step="1" value="0" class="rng"></div>
+        <div><label for="pfy" class="srl"><b>Vertical</b><span id="pfyv">0</span></label><input type="range" id="pfy" min="-50" max="50" step="1" value="0" class="rng"></div>
+       </div>
+       <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="pfreset" type="button">Reset frame position</button></div>
+      </div>
+     </div>
+     <div class="sc wide">
+      <h4>About you</h4>
+      <p class="sd">Shown on your profile card.</p>
+      <label for="pn" class="sl">Name</label><input type="text" id="pn" maxlength="30" placeholder="Your name">
+      <label for="pbio" class="sl">Bio</label><textarea id="pbio" maxlength="280" rows="3" placeholder="A few lines about you" style="min-height:0"></textarea><p class="mini" id="pbioc" style="padding:2px 0 0;text-align:right">0/280</p>
+     </div>
+    </div>
+   </section>
+   <section id="psec-look"><h3>Cover</h3>
+ <label>Cover photo</label><div class="pcvp" id="pcp"></div><div class="bgrp" style="margin-top:12px"><button class="btn ghost sm" id="pcu" type="button">Upload cover</button><button class="btn ghost sm" id="pcpos" type="button">Reposition</button><button class="btn ghost sm" id="pcdl" type="button">Download</button><button class="btn ghost sm" id="pcr" type="button">Remove</button></div>
+   </section>
+   <section id="psec-title"><h3>Titles</h3>
+ <label id="ptl">Titles on your profile card (up to 3, in order)</label><p class="mini" style="padding:2px 0 0">Tap titles below to add them. The first one also shows beside your name in the sidebar. Use the arrows to change the order.</p><div id="pts" class="pts" aria-live="polite"></div><div id="ptc" class="ptc" role="group" aria-labelledby="ptl"></div><p class="mini" id="ptn" style="padding:6px 0 0"></p>
+   </section>
+  </div>
+ </div>
+ <div class="sft"><button class="btn ghost" id="pcx">Cancel</button><button class="btn" id="psv">Save profile</button></div>
+</dialog>
+<input type="file" id="ppf" accept="image/*" hidden>
+<input type="file" id="pcf" accept="image/*" hidden>
+<input type="file" id="pff" accept="image/*" hidden>
+<dialog class="dlg" id="udlg">
+ <div class="sh"><button type="button" class="sback" id="sback" aria-label="Back to settings categories"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2 id="sh2" tabindex="-1">Settings</h2><div class="sdt" id="sdt" aria-live="off"><b id="sdtt"></b><span id="sdtd"></span></div></div>
+ <div class="smain">
+  <div class="smob" id="smob" aria-live="polite"></div>
+  <nav class="snav" id="snav" aria-label="Settings sections">
+   <button data-sec="sec-dash" class="on">Dashboard &amp; features</button>
+   <button data-sec="sec-look">Theme &amp; colors</button>
+   <button data-sec="sec-layout">Layout</button>
+   <button data-sec="sec-type">Typography</button>
+   <button data-sec="sec-planner">Planner</button>
+   <button data-sec="sec-notebook">Notebook</button>
+   <button data-sec="sec-adhd">ADHD-friendly</button>
+   <button data-sec="sec-stickers">Stickers</button>
+   <button data-sec="sec-sounds">Sounds</button>
+   <button data-sec="sec-packs">Habit &amp; goal packs</button>
+   <button data-sec="sec-data">Data</button>
+   <button data-sec="sec-legal">Privacy &amp; terms</button>
+  </nav>
+  <div class="sbody" id="sbody">
+   <section id="sec-dash" class="on">
+    <div class="shd"><h3>Dashboard &amp; features</h3><p>Choose how much mellodii shows you, then fine-tune individual pages and features. Your data is always kept, even for things you switch off.</p></div>
+    <div class="sstat" id="dashsum" aria-live="polite"></div>
+    <div class="sgrid">
+     <div class="sc wide">
+      <h4>Quick setup</h4>
+      <p class="sd">One choice for the dashboard, every page with analytics, and which features are on. Minimal keeps the basics (Profile, Habits, Tasks, Journal), Default turns on most features, Power user turns on everything.</p>
+      <div class="row wrap" id="uov" style="gap:8px"></div>
+     </div>
+     <div class="sc wide"><h4>Setup guide</h4><p class="sd">Walk through the first-run setup again: your name, starter habits, a theme and how much to show. Nothing you already have is removed.</p><div class="row wrap" style="gap:8px"><button type="button" class="btn ghost sm" id="urerun">Run setup again</button></div></div>
+     <div class="sc wide">
+      <h4>Dashboard style</h4>
+      <p class="sd">How busy the Planner and dashboard should feel.</p>
+      <div class="ddg" id="udd">
+       <button type="button" class="tb" data-dd="min" aria-pressed="false"><b>Minimal</b><em>Low stimulation</em><span>Today's habits and immediate priorities. Analytics, priority and difficulty labels are hidden.</span></button>
+       <button type="button" class="tb" data-dd="std" aria-pressed="false"><b>Default</b><em>Balanced</em><span>Key statistics, progress indicators and useful widgets.</span></button>
+       <button type="button" class="tb" data-dd="full" aria-pressed="false"><b>Power user</b><em>Everything</em><span>Full analytics, historical comparisons, detailed habit matrices and extra metrics.</span></button>
+      </div>
+     </div>
+     <div class="sc">
+      <h4>Analytics per page</h4>
+      <p class="sd">Set the level of detail for each page that has analytics.</p>
+      <div id="ulv"></div>
+     </div>
+     <div class="sc">
+      <h4>Labels</h4>
+      <p class="sd">Control how much metadata appears on your items.</p>
+      <label class="srow"><span class="st"><b>Show priorities and difficulties</b><small>Turn off to hide High/Medium/Low priority and Easy to Extreme difficulty labels, fields and breakdowns everywhere. Saved values are kept, and difficulty still counts in weighted stats. Minimal turns this off.</small></span><input type="checkbox" id="upd" class="sw"></label>
+     </div>
+     <div class="sc wide">
+      <h4>Features</h4>
+      <p class="sd">Sidebar items are features. Hide one and it disappears from the sidebar, along with anything on the dashboard that depends on it. Dashboard and Settings are always on.</p>
+      <div class="row wrap" id="ufpr" style="gap:8px;margin-bottom:12px"></div>
+      <div class="plg plg2" id="uplg"></div>
+     </div>
+    </div>
+   </section>
+   <section id="sec-look">
+    <div class="shd"><h3>Theme &amp; colors</h3><p>Pick a theme, then fine-tune its colors, the navbar, the sidebar and the background in the tabs below.</p></div>
+    <div class="lkt" id="lkt" role="tablist" aria-label="Theme settings">
+     <button type="button" role="tab" data-lk="lk-pre" class="on" aria-selected="true">Presets</button>
+     <button type="button" role="tab" data-lk="lk-col" aria-selected="false">Colors</button>
+     <button type="button" role="tab" data-lk="lk-nav" aria-selected="false">Navbar</button>
+     <button type="button" role="tab" data-lk="lk-sid" aria-selected="false">Sidebar</button>
+     <button type="button" role="tab" data-lk="lk-bg" aria-selected="false">Background</button>
+    </div>
+    <div class="lkp on" id="lk-pre" role="tabpanel">
+     <p class="mini lkh">Each theme sets matching colors for the pages, navbar and sidebar.</p>
+     <div class="thg" id="thpacks" hidden></div>
+     <label>Light</label>
+     <div class="thg" id="themesL"></div>
+     <label>Dark</label>
+     <div class="thg" id="themesD"></div>
+     <label>More</label>
+     <div class="thg" id="themes"></div>
+    </div>
+    <div class="lkp" id="lk-col" role="tabpanel">
+     <p class="mini lkh">Fine-tune the colors of the current theme.</p>
+     <label>Customize colors</label>
+     <div class="cce" id="cce"></div>
+    </div>
+    <div class="lkp" id="lk-nav" role="tabpanel">
+     <p class="mini lkh">The navbar is the tab bar at the top of each page. On phones it is the bar just under the header.</p>
+     <label>Navbar theme</label>
+     <div class="thg lks" id="nbth"></div>
+     <details class="lkd"><summary>Item colors</summary><div class="lkb">
+      <div class="row wrap" style="gap:8px" id="nbit"></div>
+      <div id="nbitc"></div>
+     </div></details>
+     <details class="lkd"><summary>Gradient <small>replaces the navbar theme while on</small></summary><div class="lkb">
+      <div id="nbgr"></div>
+     </div></details>
+    </div>
+    <div class="lkp" id="lk-sid" role="tabpanel">
+     <p class="mini lkh">The sidebar is the side menu. On phones the header at the very top uses the sidebar theme too.</p>
+     <label>Sidebar theme</label>
+     <div class="thg lks" id="sbth"></div>
+     <details class="lkd"><summary>Item colors</summary><div class="lkb">
+      <div class="row wrap" style="gap:8px" id="sbit"></div>
+      <div id="sbitc"></div>
+     </div></details>
+     <details class="lkd"><summary>Gradient <small>replaces the sidebar theme while on</small></summary><div class="lkb">
+      <div id="sbgr"></div>
+     </div></details>
+    </div>
+    <div class="lkp" id="lk-bg" role="tabpanel">
+     <label>Background color</label>
+     <div class="row wrap" style="gap:10px">
+      <input type="color" id="ubg" value="#eef1f6" aria-label="Background color" style="width:48px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+      <button class="btn ghost sm" id="ubgx">Use theme color</button>
+     </div>
+     <label>Background image</label>
+     <div class="row wrap" style="gap:10px">
+      <button class="btn ghost sm" id="uimg">Choose image</button>
+      <button class="btn ghost sm" id="uimx">Remove image</button>
+     </div>
+     <input type="file" id="uimf" accept="image/*" hidden>
+     <details class="lkd"><summary>Image position</summary><div class="lkb">
+      <div id="uip"></div>
+     </div></details>
+     <details class="lkd"><summary>Dimming, blur and glass</summary><div class="lkb">
+      <label for="udim">Image dimming: <span id="udimv">40%</span></label>
+      <input type="range" id="udim" min="0" max="100" step="5" value="40" style="width:100%;accent-color:var(--acc)">
+      <label for="ubl">Image blur: <span id="ublv">0px</span></label>
+      <input type="range" id="ubl" min="0" max="40" step="1" value="0" style="width:100%;accent-color:var(--acc)">
+      <label for="ugl">Glass effect: <span id="uglv">Off</span></label>
+      <input type="range" id="ugl" min="0" max="100" step="5" value="0" style="width:100%;accent-color:var(--acc)">
+      <p class="mini" style="padding:6px 0 0">Applies behind your pages. Cards stay solid unless you turn on the glass effect, which frosts them over the image. Images are shrunk and stored in this browser.</p>
+     </div></details>
+    </div>
+   </section>
+   <section id="sec-notebook">
+    <div class="shd"><h3>Notebook</h3><p>How the Notebook overview is laid out. Changes apply immediately.</p></div>
+    <div class="sgrid">
+     <div class="sc">
+      <h4>Overview cards</h4>
+      <p class="sd">How many entries, notes and docs sit side by side in the Notebook overview. Each screen size has its own maximum: phones 1 to 2, tablets 1 to 4, desktops 1 to 5. Flexible fits as many cards as the width allows, up to that maximum.</p>
+      <div class="row seg" id="unbov" role="group" aria-label="Cards in a row"><button type="button" class="btn" data-nbov="1">1</button><button type="button" class="btn ghost" data-nbov="2">2</button><button type="button" class="btn ghost" data-nbov="3">3</button><button type="button" class="btn ghost" data-nbov="4">4</button><button type="button" class="btn ghost" data-nbov="5">5</button><button type="button" class="btn ghost" data-nbov="0" title="Fit as many cards as the width allows">Flexible</button></div>
+      <p class="mini sdn" id="unbovn"></p>
+     </div>
+    </div>
+   </section>
+   <section id="sec-planner">
+    <div class="shd"><h3>Planner</h3><p>Everything that changes how the Planner looks lives here: the notebook paper, the cover and binding, the banner image and the handwritten accent font.</p></div>
+    <div class="sstat" id="plansum" aria-live="polite"></div>
+    <div class="sgrid">
+     <div class="sc">
+      <h4>Notebook paper</h4>
+      <p class="sd">Gives the Planner pages the look of a notebook. Off keeps the flat pages. Tint, lines and the margin line all use your theme's accent color, so they follow the theme.</p>
+      <label for="upnt" class="sl">Texture</label>
+      <select id="upnt"><option value="off">Off (flat)</option><option value="ruled">Ruled lines</option><option value="grid">Grid</option><option value="dot">Dotted</option></select>
+      <div id="upnx">
+       <label class="srow"><span class="st"><b>Margin line</b><small>A red-style margin rule down the left side.</small></span><input type="checkbox" id="upnm" class="sw"></label>
+       <label class="srow"><span class="st"><b>Paper grain</b><small>A subtle paper texture over the page.</small></span><input type="checkbox" id="upng" class="sw"></label>
+       <label for="upni" class="srl"><b>Line strength</b><span id="upniv">50%</span></label>
+       <input type="range" id="upni" min="10" max="100" step="10" value="50" class="rng">
+       <label for="upnp" class="srl"><b>Paper tint</b><span id="upnpv">8%</span></label>
+       <input type="range" id="upnp" min="0" max="40" step="2" value="8" class="rng">
+      </div>
+     </div>
+     <div class="sc">
+      <h4>Cover and binding</h4>
+      <p class="sd">A thin leather cover around the Planner book (tablet and desktop), a binding down the middle of the two-page layout, and month bookmarks on the right edge. None of them change the page spacing.</p>
+      <label for="ubkc" class="sl">Cover</label>
+      <select id="ubkc"><option value="off">Off (no cover)</option><option value="accent">Theme color leather</option><option value="brown">Brown leather</option><option value="black">Black leather</option><option value="burgundy">Burgundy leather</option><option value="forest">Forest green leather</option><option value="tan">Tan leather</option></select>
+      <label for="ubkb" class="sl">Binding</label>
+      <select id="ubkb"><option value="none">None</option><option value="rings">Ring binder</option><option value="yarn">Yarn tie</option></select>
+      <label class="srow"><span class="st"><b>Month bookmarks</b><small>Twelve tabs on the right edge to jump between months (tablet and desktop).</small></span><input type="checkbox" id="ubkm" class="sw"></label>
+      <label class="srow"><span class="st"><b>Washi tape and stickers</b><small>Dress the planner pages like a real journal. Purely decoration; it never covers a button.</small></span><input type="checkbox" id="ujdeco" class="sw"></label>
+      <p class="mini sdn">The binding only shows when the Planner is in its two-page layout. Yarn uses your theme's accent color.</p>
+     </div>
+     <div class="sc">
+      <h4>Image strip</h4>
+      <p class="sd">A slim photo banner across the top of the Planner. Use Reposition (or the button on the banner itself) to drag and zoom, or the focus slider for a quick vertical nudge.</p>
+      <div class="row wrap" style="gap:8px"><button class="btn sm" id="ustrip">Choose image</button><button class="btn ghost sm" id="ustripr">Reposition</button><button class="btn ghost sm" id="ustripx">Remove</button></div>
+      <input type="file" id="ustripf" accept="image/*" hidden>
+      <div class="sl" style="margin-top:16px">Or pick one of ours</div>
+      <div class="ustrg" id="ustrg"></div>
+      <label for="ustrh" class="srl"><b>Strip height</b><span id="ustrhv">72px</span></label>
+      <input type="range" id="ustrh" min="40" max="160" step="4" value="72" class="rng">
+      <label for="ustrp" class="srl"><b>Image focus</b><span id="ustrpv">50%</span></label>
+      <input type="range" id="ustrp" min="0" max="100" step="5" value="50" class="rng">
+     </div>
+     <div class="sc wide">
+      <h4>Accent font</h4>
+      <p class="sd">Used for the planner's handwritten-style text: dates, notes, section titles, tabs and habit names. "Same as text" keeps your text font.</p>
+      <label for="ufp" class="sl">Planner accent font</label>
+      <select id="ufp"></select>
+     </div>
+    </div>
+   </section>
+   <section id="sec-type">
+    <div class="shd"><h3>Typography</h3><p>Fonts use what is already on your device, so nothing is downloaded. If a font is not installed, the next best one is used.</p></div>
+    <div class="tpv" id="tpv" aria-label="Typography preview"><div class="tpt"><h1>Good morning</h1><h2>Today’s habits</h2></div><p class="tpb">Body text is what you read most. Read 20 pages, drink water, stretch for ten minutes.</p><div class="tpm"><span class="tpw">Writing: Dear diary, I kept my streak.</span><span class="tpp">Planner: Mon 24 · Nov</span><span class="sub tpn">Small 0123456789 · 12/31</span></div></div>
+    <label>Presets</label><div class="tpg" id="tpg"></div>
+    <label for="ufh">Heading font</label><select id="ufh"></select>
+    <label for="ufs">Subheading font</label><select id="ufs"></select>
+    <label for="ufb">Text font</label><select id="ufb"></select>
+    <label for="ufe">Writing font <small style="font-weight:400;color:var(--mute)">Journal, notes and docs</small></label><select id="ufe"></select>
+    <p class="mini" style="padding:6px 0 0">The Planner accent font is in the Planner section.</p>
+    <label for="tfn">Add a font installed on your device</label>
+    <div class="row" style="gap:8px"><input type="text" id="tfn" maxlength="40" placeholder="Type its exact name, e.g. Inter or Fira Sans" autocomplete="off" style="flex:1"><button type="button" class="btn sm" id="tca">Add</button></div>
+    <p class="mini" id="tce" role="alert" style="padding:6px 0 0;color:#e0527a;min-height:1.4em"></p>
+    <div class="tcf" id="tcf"></div>
+    <label>Size and spacing</label>
+    <div class="tpr"><label for="utsz">Text size</label><output id="utszv" for="utsz"></output><input type="range" id="utsz" min="85" max="130" step="5"></div>
+    <div class="tpr"><label for="uhsz">Heading size</label><output id="uhszv" for="uhsz"></output><input type="range" id="uhsz" min="80" max="150" step="5"></div>
+    <div class="tpr"><label for="ulh">Line height</label><output id="ulhv" for="ulh"></output><input type="range" id="ulh" min="120" max="220" step="5"></div>
+    <div class="tpr"><label for="uls">Letter spacing</label><output id="ulsv" for="uls"></output><input type="range" id="uls" min="-20" max="100" step="5"></div>
+    <div class="g2" style="margin-top:12px"><div><label for="ufw">Text weight</label><select id="ufw"><option value="300">Light</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option></select></div><div><label for="uhw">Heading weight</label><select id="uhw"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option><option value="800">Extra bold</option></select></div></div>
+    <p class="mini" style="padding:6px 0 0">Text size scales all text in the app, on top of GUI scale in Layout. Weights only show if your font has that weight.</p>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn ghost sm" id="tpr0">Reset typography</button></div>
+   </section>
+   <section id="sec-layout">
+    <div class="shd"><h3>Layout</h3><p>Spacing, scale, sidebar and navigation. Changes apply immediately.</p></div>
+    <div class="sgrid">
+     <div class="sc">
+      <h4>Spacing &amp; size</h4>
+      <p class="sd">Compact tightens spacing, padding and row heights so more fits on screen.</p>
+      <div class="sl">Density</div>
+      <div class="row seg" id="uden"><button class="btn" data-den="comfortable">Comfortable</button><button class="btn ghost" data-den="compact">Compact</button></div>
+      <label for="usc" class="srl"><b>GUI scale</b><span id="uscv">100%</span></label>
+      <input type="range" id="usc" min="75" max="150" step="5" value="100" class="rng">
+      <div class="row between mini rngx"><span>75%</span><span>150%</span></div>
+      <p class="mini" id="uswarn" style="padding:6px 0 0;display:none">This browser does not support interface scaling. Use your browser zoom (Ctrl/Cmd +/-) instead.</p>
+     </div>
+     <div class="sc">
+      <h4>Sidebar</h4>
+      <p class="sd">What the side menu shows and how it behaves.</p>
+      <label class="srow"><span class="st"><b>Badge on Dashboard</b><small>Shows the habits left today. Skipped rest days are not counted. Shows 99+ above 99.</small></span><input type="checkbox" id="ubdg" class="sw"></label>
+      <label class="srow"><span class="st"><b>Date and time</b><small>Clock and date at the bottom of the sidebar. When the sidebar is collapsed it becomes a small clock icon, and the date and time appear on hover.</small></span><input type="checkbox" id="usdt" class="sw"></label>
+      <div class="dsk-only"><label for="unms" class="srl"><b>Collapse speed</b><span id="unmsv"></span></label>
+      <input type="range" id="unms" min="0" max="600" step="50" value="180" class="rng">
+      <p class="mini sdn">How long the sidebar takes to collapse or expand on desktop. 0 is instant. The side panel in the Notebook follows this too. The Notebook sidebar item shows while at least one of Journal, Notes or Docs is on.</p></div>
+     </div>
+     <div class="sc">
+      <h4>Tasks badge</h4>
+      <p class="sd">A heads-up on the Tasks item for work that needs you soon.</p>
+      <label class="srow"><span class="st"><b>Badge for tasks due soon</b><small>Counts unfinished tasks that are overdue or due soon. The badge turns red when any are overdue, amber otherwise.</small></span><input type="checkbox" id="utbdg" class="sw"></label>
+      <label for="utbd" class="srl"><b>Count tasks due within</b><span id="utbdv"></span></label>
+      <input type="range" id="utbd" min="1" max="14" step="1" value="2" class="rng">
+     </div>
+     <div class="sc">
+      <h4>Navigation &amp; pages</h4>
+      <p class="sd">How tab bars and the Habits page are drawn.</p>
+      <div class="dsk-only"><div class="sl">Navbar tabs</div>
+      <div class="row seg" id="unbl"><button class="btn" data-nbl="full">Icons + names</button><button class="btn ghost" data-nbl="icons">Icons only</button></div>
+      <p class="mini sdn">Applies to the tab bars at the top of Planner, Habits, Insights, Tasks and Calendar. With icons only, hover or focus a tab to see its name.</p></div>
+      <div id="uhlbox" class="sethlw"><div class="sl" id="uhlw">Habits page layout</div>
+      <div class="row seg" id="uhl"><button class="btn" data-hl="detailed">Detailed</button><button class="btn ghost" data-hl="compact">Compact</button></div>
+      <p class="mini sdn">Compact shows each habit as one row with a 14-day strip, instead of a full-year graph. Both layouts show 5 habits per page.</p><p class="mini sdn" id="uhln" hidden>Habits is set to Minimal, which uses the compact layout. Choosing Detailed switches Habits to Default.</p></div>
+     </div>
+    </div>
+   </section>
+   <section id="sec-adhd">
+    <div class="shd"><h3>ADHD-friendly</h3><p>Everything here is optional and off by default, apart from the capture button. Tasks also has its own ADHD mode with one task at a time and short sprints.</p></div>
+    <label class="row" style="gap:8px;margin:18px 0 0;color:var(--ink);cursor:pointer"><input type="checkbox" id="adCalm" style="width:auto;margin:0"> Calm view on Today</label>
+    <p class="mini" style="padding:6px 0 0">Shows only the next three things. The rest stays out of sight until you tap “Show everything”.</p>
+    <label class="row" style="gap:8px;margin:18px 0 0;color:var(--ink);cursor:pointer"><input type="checkbox" id="adCap" style="width:auto;margin:0"> Quick-capture button</label>
+    <p class="mini" style="padding:6px 0 0">Press C anywhere to jot a thought down. New items go to a Tasks inbox you can sort later.</p>
+    <label class="row" style="gap:8px;margin:18px 0 0;color:var(--ink);cursor:pointer"><input type="checkbox" id="adNg" style="width:auto;margin:0"> Gentle reminders</label>
+    <div class="g2" style="grid-template-columns:repeat(3,1fr)"><div><label for="adT0">Morning</label><input type="time" id="adT0"></div><div><label for="adT1">Afternoon</label><input type="time" id="adT1"></div><div><label for="adT2">Evening</label><input type="time" id="adT2"></div></div>
+    <p class="mini" style="padding:6px 0 0">Leave a time empty to skip it. Reminders are short and kind, and only appear while mellodii is open in a tab.</p>
+    <div class="row" style="margin-top:10px;gap:8px"><button class="btn ghost sm" id="adNt" type="button">Allow notifications</button><button class="btn ghost sm" id="adTest" type="button">Send a test</button></div>
+    <p class="mini" id="adNs" style="padding:6px 0 0"></p>
+   </section>
+   <section id="sec-stickers">
+    <div class="shd"><h3>Stickers</h3><p>Add, rename, edit and delete your own stickers. Built-in stickers are always available and cannot be deleted.</p></div>
+    <div class="row wrap" style="gap:8px;margin-top:14px"><button type="button" class="btn sm" data-mdadd="1">Add stickers</button><button type="button" class="btn ghost sm" data-scm="1">Manage categories</button><input type="text" id="mdq" maxlength="30" placeholder="Search your stickers" aria-label="Search your stickers" style="flex:1;min-width:140px"></div>
+    <p class="mini" style="padding:6px 0 0">PNG, JPG, WebP or GIF. Images are cropped to a square. Use Edit to replace the image or download it.</p>
+    <div id="mdstl"></div>
+    <div id="mdstt"></div>
+    <div id="mdstb"></div>
+   </section>
+   <section id="sec-sounds">
+    <div class="shd"><h3>Sounds</h3><p>Add, rename, edit and delete your own timer sounds. The built-in sounds can be played and tuned but cannot be deleted.</p></div>
+    <label for="mdvol" style="margin-top:14px">Master volume <span id="mdvoll"></span></label>
+    <input type="range" id="mdvol" min="0" max="100" step="5" style="width:100%;accent-color:var(--acc)">
+    <div class="row wrap" style="gap:8px;margin-top:12px"><button type="button" class="btn sm" data-tsadd="1">Add a sound</button><span class="mini" id="mdslots" style="padding:0"></span></div>
+    <div id="mdsnl"></div>
+   </section>
+   <section id="sec-packs">
+    <div class="shd"><h3>Habit &amp; goal packs</h3><p>Ready-made bundles of habits and goals. Open a pack, untick anything you do not want, then add it. Habits or goals you already have with the same name are skipped, and each goal is linked to the habits that came with it. You can also turn your own habits and goals into a pack.</p></div>
+    <div id="packs"></div>
+   </section>
+   <section id="sec-data">
+    <div class="shd"><h3>Data</h3><p>Everything is stored in this browser only. No accounts, nothing sent anywhere. Clearing site data erases it, so keep a backup.</p></div>
+    <div class="dov" id="dov" aria-live="polite"></div>
+    <div class="sgrid">
+     <div class="sc">
+      <h4>Backup &amp; restore</h4>
+      <p class="sd">One .zip with your data as JSON plus every photo, GIF, sticker and custom sound as its own file, and your saved themes.</p>
+      <div class="row wrap" style="gap:8px"><button class="btn" id="exp"></button><button class="btn ghost" id="imp"></button><button class="btn ghost sm" id="expj" type="button">JSON only</button></div>
+      <p class="mini sdn">Import takes a .zip or an older .json backup and replaces your current data. Saved themes in the backup are added to yours, and the theme on screen when you exported is applied again. JSON only exports one file with media and themes embedded.</p>
+     </div>
+     <div class="sc">
+      <h4>Storage</h4>
+      <p class="sd">How much of this browser’s storage mellodii is using.</p>
+      <div class="meter" id="dmeter" role="img" aria-label="Browser storage used"><i></i></div>
+      <p class="mini sdn" id="dmeterl" style="padding-top:6px">Checking…</p>
+      <div class="sl" style="margin-top:14px">Pictures &amp; GIFs</div>
+      <p class="mini sdn" id="gifst" style="padding:2px 0 8px">GIF storage: checking…</p>
+      <button class="btn ghost sm" id="gifgc" type="button">Free up picture space</button>
+      <p class="mini sdn">Photos, covers, stickers and GIFs are kept in this browser’s database, separate from your other data. This removes any that nothing uses anymore.</p>
+     </div>
+     <div class="sc">
+      <h4>Export as CSV</h4>
+      <p class="sd">Pick the sections you want. They open in Excel or Google Sheets. Several sections download together as one .zip.</p>
+      <div id="csvx"></div>
+      <div class="row wrap" style="margin-top:12px;gap:8px"><button class="btn" id="csvdl" type="button">Download selected</button><button class="btn ghost" id="csvex" type="button">Download examples</button></div>
+     </div>
+     <div class="sc">
+      <h4>Import from CSV</h4>
+      <p class="sd">Choose one or more CSV files, or a .zip of them. mellodii works out what each file holds, and you see a preview before anything changes. Download the examples to see the columns.</p>
+      <button class="btn ghost" id="csvim" type="button">Choose files…</button>
+      <input type="file" id="csvf" accept=".csv,.zip,text/csv,application/zip" multiple hidden>
+      <p class="mini" id="csvmsg" role="status" aria-live="polite" style="padding:8px 0 0"></p>
+     </div>
+     <div class="sc">
+      <h4>Demo data</h4>
+      <p class="sd">Fill your history with random sample check-ins to see how charts and Insights look. Sample check-ins are tagged, so removing them leaves anything you logged yourself, and any achievements they unlocked are removed too.</p>
+      <div class="row wrap" style="gap:8px"><button class="btn ghost" type="button" data-a="demo">Fill demo data</button><button class="btn ghost" type="button" data-a="democlr">Remove demo data</button></div>
+     </div>
+     <div class="sc wide dng">
+      <h4>Reset</h4>
+      <p class="sd">Each reset asks you to type a phrase first. Resets start empty: no sample habits or placeholder data are added back. They cannot be undone, so export a backup first.</p>
+      <div class="rsl" id="rsl"></div>
+     </div>
+    </div>
+   </section>
+   <section id="sec-legal">
+    <div class="shd"><h3>Privacy &amp; terms</h3><p>What mellodii does, and does not do, with your data.</p></div>
+    <label>Privacy</label>
+    <p class="mini" style="padding:6px 0 0">mellodii does not collect, track or sell any data. There are no accounts and no analytics. Everything you enter (habits, tasks, journal entries, images and settings) is stored locally in this browser. Data only leaves this device when you choose to: exporting a backup or CSV file, or Pair a device, which sends it directly to your other device over an encrypted connection (a free public PeerJS server helps the two devices find each other and sees a one-time pairing ID and their network addresses, never your data). Clearing your browser’s site data for mellodii erases everything, so keep a backup.</p>
+    <label>Terms &amp; licence</label>
+    <p class="mini" style="padding:6px 0 0">© 2026 mellodii. All rights reserved. This app, including its design, code and content, is protected by copyright. You may use it for your own personal tracking, but you may not copy, reproduce, modify, redistribute, sell or sublicense it, in whole or in part, without written permission.</p>
+    <p class="mini" style="padding:6px 0 0">The app is provided “as is”, without warranty of any kind. You use it at your own risk, and the authors are not liable for any loss of data.</p>
+   </section>
+  </div>
+ </div>
+ <div class="sft"><button class="btn ghost" id="urs" title="Theme, colors, fonts, spacing and layout go back to their defaults. Your data is not touched.">Reset look</button><span class="sfh" aria-hidden="true">Changes save automatically</span><button class="btn" id="ux">Done</button></div>
+</dialog>
+<dialog class="dlg" id="dlg">
+ <h2 id="dt">New habit</h2>
+ <label for="hn">Name</label><input type="text" id="hn" maxlength="40" placeholder="e.g. Read 20 pages">
+ <div class="g2"><div><label for="hty">Completion type</label><select id="hty"></select></div><div id="hnum"><label for="htg">Target</label><div class="row" style="gap:6px"><input type="number" id="htg" min="1" step="any"><input type="text" id="hun" maxlength="12" placeholder="unit"></div></div></div>
+ <label for="hsc">Schedule</label><select id="hsc"></select>
+ <div class="tray" id="hdays" style="margin-top:8px"></div>
+ <input type="number" id="hev" min="2" max="60" placeholder="Every how many days?" style="margin-top:8px">
+ <details class="tlogd tdet" id="hdet1"><summary>Colour and icon</summary>
+  <label for="hc" style="margin-top:0">Colour</label><input type="color" id="hc" value="#4f5bd5">
+  <label id="hil">Icon</label>
+  <div class="stpw" data-stpw="hab" style="margin-bottom:12px"><button type="button" class="stt" data-stt="hab" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="hil"><span class="stts" id="hcur"></span><span class="mini" id="hcn"></span></button><div class="stpop" hidden><div id="hfav"></div><div id="hi"></div></div></div>
+ </details>
+ <details class="tlogd tdet" id="hdet2"><summary>Category, difficulty and goals</summary>
+  <div class="g2"><div><label for="hcat" style="margin-top:0">Category</label><select id="hcat"></select><button type="button" class="btn ghost sm" data-cm="1" style="margin-top:6px">Manage categories</button></div><div><label for="hdf" style="margin-top:0">Difficulty</label><select id="hdf"></select></div></div>
+  <label>Goals this habit serves</label><div class="tray" id="hgl" style="margin-bottom:12px"></div>
+ </details>
+ <p class="mini" id="hmeta" style="padding:10px 0 0"></p>
+ <div class="row" style="margin-top:20px;justify-content:flex-end">
+  <button class="btn ghost" id="hdel" style="margin-right:auto;display:none">Delete</button><button class="btn ghost" id="har" style="display:none">Archive</button>
+  <button class="btn ghost" id="hx">Cancel</button><button class="btn" id="hs">Save habit</button>
+ </div>
+</dialog>
+<dialog class="dlg" id="edlg">
+ <h2 id="et"></h2><p class="sub" id="ed" style="margin:0"></p>
+ <label for="es">Status</label><select id="es"></select>
+ <div id="evw"><label for="ev" id="evl">Value</label>
+ <div class="ns"><button type="button" class="ns-b" data-ns="-1" aria-label="Decrease value">−</button><input type="number" id="ev" min="0" step="any" inputmode="decimal" placeholder="0"><button type="button" class="ns-b" data-ns="1" aria-label="Increase value">+</button></div>
+ <div class="nq" id="evq"></div>
+ <div class="npg"><span class="pbar"><i id="evbar"></i></span><span class="mini" id="evpt"></span></div>
+</div>
+ <label for="etm">Time completed</label><input type="time" id="etm">
+ <label for="en">Note</label><textarea id="en" style="min-height:90px" placeholder="Context for this day"></textarea>
+ <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="ec" style="margin-right:auto">Clear</button><button class="btn ghost" id="ex">Cancel</button><button class="btn" id="esv">Save entry</button></div>
+</dialog>
+<dialog class="dlg" id="sdlg">
+ <h2>Edit sticker</h2>
+ <div class="row"><img id="skp" alt="" style="width:96px;height:96px;border-radius:10px;border:1px solid var(--line);object-fit:cover"><div><button class="btn ghost sm" id="skr">Replace image</button> <button class="btn ghost sm" id="skdl" type="button">Download</button><p class="mini" id="sku" style="padding:8px 0 0"></p></div></div>
+ <label for="skn">Name</label><input type="text" id="skn" maxlength="30">
+ <label for="skc">Category</label><select id="skc"></select><button type="button" class="btn ghost sm" data-scm="1" style="margin-top:6px">Manage categories</button>
+ <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="skd" style="margin-right:auto">Delete</button><button class="btn ghost" id="skx">Cancel</button><button class="btn" id="sks">Save sticker</button></div>
+</dialog>
+<input type="file" id="upf" accept="image/*" multiple hidden>
+<input type="file" id="rpf" accept="image/*" hidden>
+<dialog class="dlg" id="tmdlg">
+ <h2 id="tmet">Edit timer</h2>
+ <div id="tmef"></div>
+ <p class="mini" id="tmenote" style="padding:10px 0 0" hidden>Changing the type or lengths resets this timer. Other changes keep it running.</p>
+ <p class="mini" id="tmeerr" style="padding:10px 0 0;color:var(--acc)" role="alert"></p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" id="tmecx">Cancel</button><button class="btn" id="tmesv">Save timer</button></div>
+</dialog>
+<dialog class="dlg" id="cddlg">
+ <h2 id="cdfdt">New countdown</h2>
+ <div class="g2"><div><label for="cdfk">Type</label><select id="cdfk"></select></div><div><label for="cdfc">Colour</label><input type="color" id="cdfc" value="#4f5bd5"></div></div>
+ <label for="cdfn">Name</label><input type="text" id="cdfn" maxlength="60" placeholder="e.g. Trip to Palawan, Mom’s birthday">
+ <div class="g2"><div><label for="cdfd">Date</label><input type="date" id="cdfd"></div><div id="cdftw"><label for="cdftm">Time (optional)</label><input type="time" id="cdftm"></div></div>
+ <div class="g2"><div id="cdfrw"><label for="cdfrp">Repeats</label><select id="cdfrp"></select></div><div><label for="cdfrm">Remind me</label><select id="cdfrm"></select></div></div>
+ <label for="cdfno">Note (optional)</label><textarea id="cdfno" maxlength="240" style="min-height:70px"></textarea>
+ <p class="mini" id="cdferr" role="alert" style="padding:6px 0 0;color:#e0527a"></p>
+ <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn ghost" id="cdfdl" style="margin-right:auto">Delete</button><button class="btn ghost" id="cdx">Cancel</button><button class="btn" id="cdsv">Save</button></div>
+</dialog>
+<dialog class="dlg" id="bdlg">
+ <h2>Break it down</h2><p class="mini" id="bdn" style="padding:0 0 4px"></p>
+ <label for="bdt">Starting point</label><select id="bdt"></select>
+ <label for="bdl">Steps (one per line, edit freely)</label><textarea id="bdl" style="min-height:140px"></textarea>
+ <p class="mini" style="padding:6px 0 0">Make the first step so small it feels almost silly. Starting is the hard part.</p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" id="bdx">Cancel</button><button class="btn" id="bdok">Add steps</button></div>
+</dialog>
+<dialog class="dlg" id="ndlg" aria-label="Note">
+ <div class="nhd"><span class="nhl" id="ndt">Note</span><span id="nsave" role="status" aria-live="polite" data-st=""></span><div class="row" style="gap:2px"><button type="button" class="nib" id="nhp" title="Pin to top" aria-label="Pin to top" aria-pressed="false"></button><button type="button" class="nib" id="nmx" title="Full screen" aria-label="Toggle full screen" aria-pressed="false"></button><button type="button" class="nib" id="ntx" title="Close" aria-label="Close note"></button></div></div>
+ <div class="nsc2" id="nsc2" tabindex="-1">
+  <div id="nview"><h2 id="nvt"></h2><div class="nm2" id="nvm"></div><div id="nvb" title="Double-click to edit"></div></div>
+  <div id="nedit" hidden>
+   <input type="text" id="ntt" maxlength="120" placeholder="Title" aria-label="Title">
+   <textarea id="ntb" maxlength="20000" placeholder="Write anything…" aria-label="Note text" style="margin-top:12px"></textarea>
+   <div class="g2"><div><label for="ntc">Category</label><select id="ntc"></select></div><div><label for="ntl">Labels</label><input type="text" id="ntl" maxlength="24" placeholder="Type a label, press Enter" autocomplete="off"></div></div>
+   <div id="ntlc" class="nchips" style="margin:8px 0 0"></div><div id="ntls" class="nchips" style="margin:8px 0 0"></div>
+   <p class="mini" id="nterr" role="alert" style="padding:6px 0 0;color:#e0527a"></p>
+  </div>
+ </div>
+ <div class="nft"><span class="mini" id="nst" style="padding:0"></span><span class="sp2"></span><button class="btn dng sm" id="ntd" type="button" hidden>Delete</button><button class="btn ghost sm" id="ncp" type="button" hidden>Copy text</button><button class="btn" id="nte" type="button">Edit</button><button class="btn ghost" id="ncl" type="button" title="Close this note (changes are saved automatically)">Close</button></div>
+</dialog>
+<dialog class="dlg" id="ncdlg">
+ <h2>Note categories</h2><p class="mini" style="padding:0 0 10px">Rename a category by editing it. Deleting one moves its notes to “Uncategorized”.</p>
+ <div id="nclist"></div>
+ <div class="row" style="margin-top:12px"><input type="text" id="ncnew" maxlength="24" placeholder="New category name" style="flex:1"><button class="btn" id="ncadd" type="button">Add</button></div>
+ <p class="mini" id="ncerr" style="padding:6px 0 0;color:#e0527a;min-height:1.4em" role="alert"></p>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="ncx" type="button">Done</button></div>
+</dialog>
+<dialog class="dlg" id="qcdlg" aria-label="Quick capture">
+ <h2>Quick capture</h2>
+ <input type="text" id="qci" maxlength="140" placeholder="What’s on your mind?" aria-label="Quick capture">
+ <p class="mini" style="padding:8px 0 0">Press Enter to add. Start with ! for high priority, or end with today or tomorrow.</p>
+ <p class="mini" id="qcfb" role="status" aria-live="polite" style="padding:6px 0 0;color:var(--acc);min-height:1.4em"></p>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost" id="qcx">Done</button><button class="btn" id="qcadd">Add</button></div>
+</dialog>
+<dialog class="dlg" id="wbdlg" aria-label="Schedule block">
+ <h2 id="wbt">New block</h2>
+ <label for="wbn">Name</label><input type="text" id="wbn" maxlength="30" placeholder="e.g. University, Calculus, Work" autocomplete="off">
+ <div class="row wrap" style="gap:6px;margin-top:8px" id="wbnm"></div>
+ <label style="margin-top:14px">Days</label><div class="row wrap" style="gap:6px" id="wbdays"></div>
+ <div class="g2" style="margin-top:14px"><div><label for="wbs">From</label><select id="wbs"></select></div><div><label for="wbe">To</label><select id="wbe"></select></div></div>
+ <details class="wbmore" open><summary id="wbsum">Colour &amp; counts as</summary>
+ <label style="margin-top:14px">Colour</label><div class="row wrap" style="gap:8px" id="wbcols"></div>
+ <label for="wbm" style="margin-top:14px">Counts as</label><select id="wbm"><option value="3">Busy</option><option value="2">Tentative</option><option value="1">Available</option><option value="0">Don’t change my availability</option></select></details>
+ <p class="mini" id="wberr" role="alert" style="padding:8px 0 0;color:#e0527a;min-height:1.4em"></p>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><div class="row" style="gap:8px"><button type="button" class="btn ghost" id="wbdel">Delete</button><button type="button" class="btn ghost" id="wbcp" title="Copy this block (Ctrl/Cmd+C)">Copy</button></div><div class="row"><button type="button" class="btn ghost" id="wbcx">Cancel</button><button type="button" class="btn" id="wbsave">Save block</button></div></div>
+</dialog>
+<dialog class="dlg" id="wcdlg" aria-label="Import blocks from CSV">
+ <h2>Import blocks from CSV</h2>
+ <p class="mini" style="padding:0 0 4px">One block per line: <b>name, days, from, to, counts as, colour</b>. Counts as and colour are optional. A header row is fine. Days can be <b>Mon-Fri</b>, <b>Mon Wed Fri</b>, <b>weekdays</b>, <b>weekends</b> or <b>daily</b>; put them in quotes if you separate them with commas. Times can be 9, 9:30, 9am or 17:00.</p>
+ <div class="row wrap" style="gap:8px;margin:12px 0 6px;align-items:center"><b style="font-size:12px">Sample</b><button type="button" class="btn ghost sm" id="wcsc">Copy</button><button type="button" class="btn ghost sm" id="wcsu">Use in box</button></div>
+ <pre id="wcsp" style="margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12px;line-height:1.5;overflow:auto;user-select:all;white-space:pre">name,days,from,to,counts as,colour
+Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5
+Chemistry Lab,Tue,13:00,16:00,busy,#2a9fd6
+Work,Tue-Thu,17:00,21:00,tentative,#e59a1e
+Study,&quot;Sat,Sun&quot;,10am,12pm,available,#2fa37a
+Commute,weekdays,8:00,8:30,none</pre>
+ <label for="wcta">CSV</label><textarea id="wcta" spellcheck="false" placeholder="name,days,from,to,counts as,colour&#10;Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5&#10;Work,Tue-Thu,13:00,17:00,tentative&#10;Gym,&quot;Sat,Sun&quot;,7am,8am,available"></textarea>
+ <div class="row wrap" style="gap:10px;margin-top:10px;align-items:center"><input type="file" id="wcfile" accept=".csv,.tsv,.txt,text/csv,text/plain" style="width:auto;max-width:100%"><label style="display:flex;align-items:center;gap:6px;margin:0;font-size:12px"><input type="checkbox" id="wcrep" style="width:auto"> Replace my existing blocks</label></div>
+ <p class="mini" id="wcsum" role="status" style="padding:8px 0 0;min-height:1.4em"></p>
+ <ul class="mini" id="wcerr" style="padding:0 0 0 18px;margin:0;color:#e0527a;max-height:120px;overflow:auto"></ul>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" class="btn ghost" id="wccx">Cancel</button><button type="button" class="btn" id="wcgo" disabled>Import</button></div>
+</dialog>
+<button type="button" id="qcb" aria-label="Quick capture (press C)" title="Quick capture (C)"></button>
+<div id="ntoast" role="status" aria-live="polite"></div>
+<dialog class="dlg" id="csvdlg" style="width:min(640px,calc(92vw/var(--ui,1)))">
+ <h2>Import preview</h2><p class="mini" style="padding:0 0 10px">Nothing has changed yet. Check what each file will do, then import.</p>
+ <div id="csvpv"></div>
+ <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn ghost" id="csvcx" type="button">Cancel</button><button class="btn" id="csvok" type="button">Import</button></div>
+</dialog>
+<dialog class="dlg" id="cvdlg" aria-labelledby="cvt" style="width:min(360px,92vw)">
+ <h2 id="cvt" style="margin:0 0 14px">Edit cover photo</h2>
+ <div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn ghost" id="cvpos">Reposition</button><button type="button" class="btn ghost" id="cvrep">Replace photo</button></div>
+ <div class="sft" style="margin:18px calc(var(--dp) * -1) calc(var(--dp) * -1)"><button class="btn ghost" id="cvx" type="button">Cancel</button></div>
+</dialog>
+<dialog class="dlg" id="avdlg" aria-labelledby="avt" style="width:min(360px,92vw)">
+ <h2 id="avt" style="margin:0 0 14px">Profile picture</h2>
+ <div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn ghost" id="avrep">Change picture</button><button type="button" class="btn ghost" id="avpos">Reposition</button><button type="button" class="btn ghost" id="avfr">Frame &amp; details</button><button type="button" class="btn ghost" id="avdl">Download</button><button type="button" class="btn ghost" id="avrm" style="color:#d64545">Remove picture</button></div>
+ <div class="sft" style="margin:18px calc(var(--dp) * -1) calc(var(--dp) * -1)"><button class="btn ghost" id="avx" type="button">Cancel</button></div>
+</dialog>
+<dialog class="dlg" id="rpdlg" aria-labelledby="rpt">
+ <h2 id="rpt" style="margin:0 0 4px">Reposition photo</h2>
+ <p class="mini" id="rph" style="padding:0">Drag the photo to move it. Drag a corner handle, or use the slider, to zoom.</p>
+ <div class="rpw"><div class="rpf" id="rqf" tabindex="0" role="application" aria-label="Photo position. Arrow keys move, plus and minus zoom.">
+  <img class="pcvi" id="rpi" alt="" draggable="false"><div class="rpg"></div>
+  <span class="rpm" id="rpm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Drag to move</span>
+  <i class="rph" data-rh="nw"></i><i class="rph" data-rh="ne"></i><i class="rph" data-rh="sw"></i><i class="rph" data-rh="se"></i>
+ </div></div>
+ <div class="rpz"><button type="button" class="btn ghost sm" id="rpzo" aria-label="Zoom out">−</button><input type="range" id="rpz" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><button type="button" class="btn ghost sm" id="rpzi" aria-label="Zoom in">+</button><output id="rpzv">100%</output></div>
+ <div class="rpn"><button type="button" class="btn ghost sm" data-rn="l" aria-label="Move left">◀</button><button type="button" class="btn ghost sm" data-rn="u" aria-label="Move up">▲</button><button type="button" class="btn ghost sm" data-rn="d" aria-label="Move down">▼</button><button type="button" class="btn ghost sm" data-rn="r" aria-label="Move right">▶</button><button type="button" class="btn ghost sm" id="rpre">Reset</button></div>
+ <div class="sft" style="margin:14px calc(var(--dp) * -1) calc(var(--dp) * -1)"><button class="btn ghost" id="rpc" type="button">Cancel</button><button class="btn" id="rpa" type="button">Apply</button></div>
+</dialog>
+<dialog class="dlg" id="tldg"><div id="tlb"></div></dialog>
+<dialog class="dlg" id="tsdlg" aria-label="Timer sound"><div id="tsdb"></div></dialog>
+<dialog class="dlg" id="tsedlg" aria-label="Sound library"><div id="tsedb"></div></dialog>
+
+<script src="app/main.js"></script>
+<script src="app/17-data-reset.js"></script>
+
+<link rel="stylesheet" href="/src/styles/late.css">
+<script src="app/18-detail-levels.js"></script>
+
+
+<script src="app/19-stickers-sounds-settings.js"></script>
+<script id="calsv" src="app/20-calendar-switcher.js"></script>
+<script id="heatfade" src="app/21-heatmap-fade.js"></script>
+<script id="mobheat" src="app/22-mobile-heatmap.js"></script>
+<script src="app/23-strip-sync.js"></script>
+<script src="app/24-pwa-register.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bgoo" x="-100" y="-100" width="700" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"/></filter></svg><nav id="bnav" aria-label="Primary"><i id="bind" aria-hidden="true"></i><div class="bg" id="bnl"></div><div class="bc" id="bnc"><div id="bfan" role="menu" aria-label="Tools"></div><button type="button" id="btools" aria-haspopup="true" aria-expanded="false" aria-controls="bfan" aria-label="Tools"><svg class="bo" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><svg class="bx" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="bcl">Tools</span></div><div class="bg" id="bnr"></div></nav>
+<button type="button" id="btp" aria-haspopup="true" aria-expanded="false" aria-controls="bpm" aria-label="Profile"></button>
+<div id="btpb" role="status" hidden><button type="button" class="bbt" id="btpbo"><b>How are you feeling today?</b><small>Tap to log your mood</small></button><button type="button" class="bbx" id="btpbx" aria-label="Dismiss mood reminder">&times;</button></div>
+<div id="bscrim"></div>
+<div id="bpm" role="menu" aria-label="Profile"></div>
+<script src="app/25-mobile-nav.js"></script>
+<script src="app/26-fab.js"></script>
+<script src="app/27-mw-position.js"></script>
+<script src="app/28-segments.js"></script>
+<script src="app/29-notebook-overview.js"></script>
+<script src="app/30-mq-shim.js"></script>
+<script src="app/31-planner-cover.js"></script>
+<script id="bkmorph" src="app/32-planner-morph.js"></script>
+<script id="wkday" src="app/33-phone-timetable.js"></script>
+<script id="rdbg" src="app/34-debug-aid.js"></script>
+</body>
+</html>

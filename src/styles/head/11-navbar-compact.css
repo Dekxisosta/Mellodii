@@ -1,0 +1,28 @@
+/* mobile: names are always shown (navbar tabs and sidebar), and the icons-only controls are hidden */
+@media(max-width:600px){
+:root:root[data-nbl=icons] .nbar .dtabs>button,:root:root[data-nbl=icons] .nbar .htabs button{padding-left:12px;padding-right:12px}
+:root:root[data-nbl=icons] .nbar .dtabs>button>span,:root:root[data-nbl=icons] .nbar .htabs button>span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+:root:root:root aside .navs #navtg{display:none}
+.dsk-only{display:none!important}
+}
+/* compact navbar: shorter bar, and the active tab's ribbon tail hangs out past the bottom edge instead of being clipped inside it */
+@media(min-width:601px){
+.nbar{padding-top:6px;padding-bottom:6px;margin-bottom:18px;box-shadow:none;clip-path:inset(0 -100vmax -22px)}
+.nbar::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--bg);z-index:-2;pointer-events:none}
+:root[data-nbg] .nbar::before{display:none}
+.nbar .dtabs,.nbar .htabs{padding-bottom:22px;margin-bottom:-22px;pointer-events:none}
+.nbar .dtabs>button,.nbar .htabs>div>button,.nbar .htabs .hadd{pointer-events:auto;padding:6px 12px;font-size:calc(12px*var(--tsz,1));gap:3px}
+:root[data-nbl=icons] .nbar .dtabs>button,:root[data-nbl=icons] .nbar .htabs button{padding-left:11px;padding-right:11px}
+.nbar .dtabs>button.on,.nbar .htabs>div>button.on{position:relative;z-index:2;padding-bottom:22px;margin-bottom:-16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%)}
+.nsc{width:22px;min-height:30px}
+}
+.nw{position:relative;display:inline-flex;flex:none}
+.bdg{position:absolute;top:-8px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c93a63;color:#fff;font-size:calc(10px*var(--tsz,1));font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--panel);pointer-events:none}
+.bdg[hidden]{display:none}
+.bdg.soon{background:#d9871a}
+.tbars{display:flex;align-items:flex-end;gap:6px;height:140px;padding-top:8px}
+.tbars>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:calc(10px*var(--tsz,1));color:var(--mute)}
+.tbars i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.tbars .z i{background:var(--line)}
+.tstat{display:flex;align-items:center;gap:12px;margin:10px 0}.tstat>span:first-child{width:96px;flex:none;font-weight:700}.tstat .pbar{flex:1;margin:0}.tstat>small{width:120px;flex:none;text-align:right;color:var(--mute)}
+.nav.on .bdg{box-shadow:0 0 0 2px var(--accsoft)}

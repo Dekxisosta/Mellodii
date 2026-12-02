@@ -1,0 +1,10 @@
+/* ===== Bug fixes found in the phase 8.9 sweep ===== */
+/* Planner habit rows: a long habit name made the row wider than the page and pushed the tick button off screen */
+.bkw .bkhl{grid-template-columns:minmax(0,1fr)!important}
+.bkw .bkhl .bkhr{min-width:0;max-width:100%}
+.bkw .bkhl .bkhr .bkhn{min-width:0!important}
+/* Notebook editor on phones and tablets: the top bar kept negative margins after the page padding was removed */
+@media(max-width:820px),(pointer:coarse) and (max-width:1100px){main:has(.dfs .wfull)>.nbar{margin-left:0!important;margin-right:0!important}}
+/* Pairing while offline */
+.proff{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 6px 6px}
+.proff svg{color:var(--acc)}.proff h3{margin:0;font-size:calc(18px*var(--tsz,1))}.proff p{margin:0 0 6px;color:var(--mute);line-height:1.5}

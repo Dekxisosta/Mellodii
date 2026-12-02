@@ -1,0 +1,20 @@
+/* ===== Notebook: same header rhythm and edges as the other tabs (phase 8.2) ===== */
+/* the bare top bar has no tabs here, so it stays a slim textured strip instead of an empty band */
+main[data-view=write]>.nbar.nbbare{min-height:40px!important;margin-bottom:12px!important}
+main[data-view=write]{padding-top:0!important}
+/* page edges line up with Habits, Tasks, Goals... */
+main[data-view=write] .dfs:has(.wmain)>.hd,main[data-view=write] .dfs:has(.wmain) .wlibbar,main[data-view=write] .dfs .wmain #wgrid{padding-left:var(--mpx,18px)!important}
+main[data-view=write] .dfs:has(.wmain)>.hd{padding-right:var(--mpx,18px)!important}
+@media(min-width:821px){main[data-view=write] .dfs:has(.wmain) .dsp{padding-right:var(--mpx,18px)!important}}
+/* heading: same size and font as every other page title; the subtitle sits snug under it */
+main[data-view=write] .dfs>.hd{align-items:center;margin-bottom:12px!important;gap:12px}
+main[data-view=write] .dfs>.hd h1{font-size:calc(28px*var(--tsz,1))!important;line-height:1.2;margin:0!important}
+main[data-view=write] .dfs>.hd .sub:empty{display:none}
+main[data-view=write] .dfs>.hd .sub{margin:2px 0 0!important}
+main[data-view=write] .dfs .wmain #wgrid:has(>.ngrid:first-child){padding-top:6px}
+main[data-view=write] .dfs .wmain .nsec:first-child{margin-top:4px}
+@media(max-width:600px){
+ main[data-view=write]>.nbar.nbbare{margin-bottom:8px!important}
+ main[data-view=write] .dfs>.hd{margin-bottom:8px!important;padding-right:46px!important}
+ main[data-view=write] .dfs>.hd h1{font-size:calc(26px*var(--tsz,1))!important}
+}

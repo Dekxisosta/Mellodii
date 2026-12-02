@@ -1,0 +1,128 @@
+/* ===== Dashboard (phase 8.2b): gacha focus roll + journal dressing ===== */
+
+/* ---------- Focus roll: capsule machine ---------- */
+.gch .gcm{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}
+.gcmac{position:relative;display:block;width:128px;height:160px;padding:4px;border:0;background:none;box-shadow:none;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.gcmac:disabled{cursor:default;opacity:.75}
+.gcmac:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.gcsvg{display:block;width:120px;height:150px;overflow:visible}
+.gcmac:not(:disabled):hover .gccrank>g{transform:rotate(25deg)}
+.gccrank>g{transition:transform .25s}
+.gci{transform-box:fill-box;transform-origin:center}
+.gcglobe{transform-box:view-box;transform-origin:60px 56px}
+/* idle: capsules breathe a little */
+@media(prefers-reduced-motion:no-preference){
+ .gci{animation:gcBob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+}
+@keyframes gcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+/* pull: crank spins twice, capsules rattle, the machine shudders */
+.gch.spin .gccrank>g{animation:gcCrank 1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes gcCrank{to{transform:rotate(720deg)}}
+.gch.spin .gcsvg{animation:gcShake .9s ease-in-out 1}
+@keyframes gcShake{0%,100%{transform:none}30%{transform:translateY(-1px) rotate(-.8deg)}65%{transform:translateY(0) rotate(.6deg)}}
+/* the capsule that drops out of the chute and pops open */
+.gcdrop{position:absolute;left:50%;top:118px;width:24px;height:24px;margin-left:-11px;opacity:0;pointer-events:none;z-index:2}
+.gcdrop i{position:absolute;left:0;width:24px;height:12px;border:2px solid rgba(0,0,0,.18);box-sizing:border-box}
+.gcdrop .t{top:0;border-radius:12px 12px 0 0;background:var(--gcc,var(--acc));border-bottom-width:1px}
+.gcdrop .b{bottom:0;border-radius:0 0 12px 12px;background:#fff;border-top-width:1px}
+.gch.drop .gcdrop{animation:gcDrop .6s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes gcDrop{0%{opacity:1;transform:translateY(-8px) scale(.6)}55%{opacity:1;transform:translateY(22px) scale(1)}72%{transform:translateY(14px) scale(1.02)}86%{transform:translateY(22px)}100%{opacity:1;transform:translateY(20px) scale(1.15)}}
+.gch.open .gcdrop{opacity:1;transform:translateY(20px) scale(1.15)}
+.gch.open .gcdrop .t{animation:gcLid .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+.gch.open .gcdrop .b{animation:gcBase .45s ease-out forwards}
+@keyframes gcLid{to{transform:translate(-10px,-16px) rotate(-38deg);opacity:0}}
+@keyframes gcBase{to{transform:translate(6px,6px) rotate(18deg);opacity:0}}
+.gcburst{position:absolute;left:50%;top:150px;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 0deg,var(--gcc,#ffd34d) 0 8deg,transparent 8deg 30deg,#ffd34d 30deg 38deg,transparent 38deg 60deg,var(--acc) 60deg 68deg,transparent 68deg 90deg,#ff6b9a 90deg 98deg,transparent 98deg 120deg,#ffd34d 120deg 128deg,transparent 128deg 150deg,var(--acc) 150deg 158deg,transparent 158deg 180deg,#5ac8fa 180deg 188deg,transparent 188deg 210deg,#ffd34d 210deg 218deg,transparent 218deg 240deg,#ff6b9a 240deg 248deg,transparent 248deg 270deg,var(--acc) 270deg 278deg,transparent 278deg 300deg,#5ac8fa 300deg 308deg,transparent 308deg 330deg,#ffd34d 330deg 338deg,transparent 338deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 32%,#000 60%,transparent 72%);mask:radial-gradient(circle,transparent 30%,#000 32%,#000 60%,transparent 72%)}
+.gch.open .gcburst{animation:gcBurst .5s ease-out forwards}
+@keyframes gcBurst{0%{opacity:1;transform:scale(.3) rotate(0)}100%{opacity:0;transform:scale(1.5) rotate(40deg)}}
+
+/* ---------- result side ---------- */
+.gcres{min-width:0}
+.gcidle b{display:block;font-size:calc(16px*var(--tsz,1));line-height:1.3}
+.gcidle p{margin:4px 0 12px;padding:0;color:var(--mute);font-size:calc(13px*var(--tsz,1));line-height:1.45}
+.gcgo{display:inline-flex;align-items:center;gap:8px}
+.gcroll{padding:14px 16px;border:2px dashed color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--acc) 5%,var(--panel))}
+.gcroll small{display:block;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.gcroll b{display:block;margin-top:4px;font-size:calc(17px*var(--tsz,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcroll.hold b{animation:gcDots .6s steps(3) infinite}
+@keyframes gcDots{50%{opacity:.4}}
+.gccard{position:relative;isolation:isolate;padding:14px 16px 14px;border:2px solid color-mix(in srgb,var(--gcc) 55%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--gcc) 9%,var(--panel));box-shadow:0 4px 0 color-mix(in srgb,var(--gcc) 45%,var(--line));overflow:hidden}
+.gcrays{position:absolute;inset:-60%;z-index:-1;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--gcc) 22%,transparent) 0 10deg,transparent 10deg 20deg)}
+.gccard.r3 .gcrays{opacity:.55;background:repeating-conic-gradient(from 0deg,rgba(255,200,61,.35) 0 10deg,transparent 10deg 20deg)}
+.gccard.r2 .gcrays{opacity:.3}
+@media(prefers-reduced-motion:no-preference){.gccard.r2 .gcrays,.gccard.r3 .gcrays{animation:gcSpin 18s linear infinite}}
+@keyframes gcSpin{to{transform:rotate(360deg)}}
+.gccard.r3{border-color:#f0b429;box-shadow:0 4px 0 #d4951a}
+.gcrar{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--gcc) 70%,var(--ink))}
+.gccard.r3 .gcrar{color:#b7791f}
+.gcst{color:#f0b429;letter-spacing:1px;font-size:13px}.gcst i{font-style:normal;color:color-mix(in srgb,var(--mute) 35%,transparent)}
+.gcnm{display:flex;align-items:center;gap:10px;margin:8px 0 2px;min-width:0}
+.gcnm b{font-size:calc(18px*var(--tsz,1));line-height:1.25;overflow-wrap:anywhere}
+.gcic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--gcc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--gcc) 65%,#000)}
+.gcic svg{width:22px;height:22px}
+.gcsub{display:block;color:var(--mute);font-size:calc(12.5px*var(--tsz,1))}
+.gcbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gcbt .btn{display:inline-flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:no-preference){
+ .gccard.rev{animation:gcPop .55s cubic-bezier(.2,.9,.3,1.25)}
+ .gccard.rev .gcst{animation:gcStar .7s .2s both}
+}
+@keyframes gcPop{0%{opacity:0;transform:translateY(10px) scale(.7) rotate(-3deg)}100%{opacity:1;transform:none}}
+@keyframes gcStar{0%{opacity:0;transform:scale(2)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+@media(max-width:420px){.gch .gcm{grid-template-columns:96px minmax(0,1fr);gap:12px}.gcmac{width:96px;height:124px;padding:0}.gcsvg{width:96px;height:120px}.gcdrop{top:92px}.gcburst{top:118px}}
+
+/* ---------- journal dressing: washi tape + stickers ---------- */
+.jdeco{position:absolute;inset:0;pointer-events:none;z-index:6}
+html[data-jdeco=off] .jdeco{display:none}
+.jtape{position:absolute;display:block;width:88px;height:22px;opacity:.86;
+ background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--tc) 88%,#fff) 0 6px,color-mix(in srgb,var(--tc) 62%,#fff) 6px 12px);
+ clip-path:polygon(2% 0,98% 0,100% 18%,97% 36%,100% 54%,97% 72%,100% 90%,98% 100%,2% 100%,0 82%,3% 64%,0 46%,3% 28%,0 10%);
+ box-shadow:inset 0 0 0 40px rgba(255,255,255,.08)}
+.jtape.jt2,.jtape.jt4{background:radial-gradient(circle at 6px 6px,rgba(255,255,255,.75) 2.2px,transparent 2.6px) 0 0/12px 11px,color-mix(in srgb,var(--tc) 80%,#fff)}
+.jstk{position:absolute;display:block;width:42px;height:42px;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.2));transform:rotate(var(--r,0deg))}
+.jstk svg{display:block;width:100%;height:100%;overflow:visible}
+/* left page */
+.jt1{top:14px;left:2px;transform:rotate(-16deg)}
+.jt2{top:8px;left:46%;width:72px;transform:rotate(4deg)}
+.js1{left:-20px;top:44%;--r:-14deg;width:38px;height:38px}
+.js2{bottom:-14px;left:34%;--r:10deg;width:34px;height:34px}
+.js3{bottom:-16px;left:-16px;--r:-8deg;width:46px;height:46px}
+/* right page */
+.jt3{top:12px;right:4px;transform:rotate(14deg)}
+.jt4{bottom:-4px;right:30%;width:76px;transform:rotate(-5deg)}
+.js4{top:-16px;right:34%;--r:12deg;width:36px;height:36px}
+.js5{bottom:-14px;right:-14px;--r:-10deg}
+.js6{bottom:24%;right:-14px;--r:8deg;width:28px;height:28px}
+/* the cover sits under the tape; tablets with month tabs keep the right edge clear */
+@media(max-width:1100px){.js6{display:none}}
+@media(max-width:600px){
+ .jt2,.jt4,.js3,.js6,.js1{display:none}
+ .jt1{top:6px;left:-6px;width:70px;height:18px}
+ .jt3{top:4px;right:-4px;width:70px;height:18px}
+ .js2{bottom:-10px;left:auto;right:12px}
+ .js4{top:-12px;right:22%}
+ .js5{bottom:-10px;right:-6px;width:36px;height:36px}
+}
+html[data-theme=contrast] .jdeco{display:none}
+/* planner sections style bare b/p as labels; the machine's own text stays plain sentence case */
+.gch .gcres b,.gch .gcres p,.gch .gcres small:not(.gcroll small),.gch .gcres .btn{text-transform:none!important;letter-spacing:normal!important}
+.gch .gcidle b,.gch .gcnm b,.gch .gcroll b{font-family:var(--fb,var(--fdef))!important;font-weight:800!important;color:var(--ink)!important}
+.gch .gcidle p{font-weight:500!important;font-family:var(--fb,var(--fdef))!important}
+.js1{left:-26px}
+.gcc.gcf{opacity:.55}
+.gch .gcm{align-items:start}
+
+/* pull: the capsules tumble round the drum as one smooth swirl, each one rolling as it goes */
+.gch.spin .gcglobe{animation:gcSwirl 1.05s cubic-bezier(.45,.05,.3,1) both}
+.gch.spin .gci{animation:gcTumble 1.05s cubic-bezier(.45,.05,.3,1) both}
+@keyframes gcSwirl{0%{transform:rotate(0)}100%{transform:rotate(720deg)}}
+@keyframes gcTumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(-300deg) scale(.94)}100%{transform:rotate(-720deg) scale(1)}}
+.gch.drop .gcglobe,.gch.open .gcglobe{transform:rotate(720deg)}
+/* the revealed card: icon and long names stay inside it */
+.gcic{overflow:hidden}
+.gcic svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;position:static!important;transform:none!important}
+.gcic img{display:block;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;object-fit:contain;position:static!important;transform:none!important;margin:0!important}
+.gcic:has(img){width:44px;height:44px;background:color-mix(in srgb,var(--gcc) 16%,var(--panel));box-shadow:0 3px 0 color-mix(in srgb,var(--gcc) 35%,var(--line))}
+.gcnm b{min-width:0;flex:1}
+.gccard{min-width:0;max-width:100%}
+.gcbt .btn{flex:0 1 auto;min-width:0}

@@ -1,0 +1,92 @@
+/* ===== Buddy v3: console shell + shells, kinds, previews, in-place reactions, modal (phase 8.3d) ===== */
+/* --- the console --- */
+.pdev{--sh:var(--p1);--sh2:color-mix(in srgb,var(--p1) 62%,#000);--bz:#2a2440;--ink2:#fff;
+ position:relative;padding:14px 16px 12px!important;border-radius:28px 28px 64px 28px!important;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--sh) 82%,#fff),var(--sh) 45%,color-mix(in srgb,var(--sh) 85%,#000))!important;
+ box-shadow:0 8px 0 var(--sh2),0 20px 30px -14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12)!important}
+.pdev::before{display:none}
+.pdtop{color:var(--ink2)!important}
+.pbez{position:relative;padding:12px 12px 22px;border-radius:16px 16px 34px 16px;background:var(--bz);box-shadow:inset 0 3px 0 rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.18)}
+.pbez .pscr{border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)!important}
+.pbrand{position:absolute;left:14px;bottom:4px;font:italic 800 10px/1 var(--fb,var(--fdef));letter-spacing:.08em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.pctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:0 4px}
+.pdpad{position:relative;flex:none;width:72px;height:72px}
+.pdpad::before,.pdpad::after{content:"";position:absolute;background:#2a2440;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pdpad::before{left:24px;top:0;width:24px;height:72px}.pdpad::after{left:0;top:24px;width:72px;height:24px}
+.pdpad i{position:absolute;left:30px;top:30px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.12);z-index:1}
+.pctl .pbtns{margin:0!important;gap:10px!important}
+.pctl .pbt:nth-child(2){transform:translateY(-12px)}.pctl .pbt:nth-child(3){transform:translateY(-24px)}
+.pctl .pbi{width:52px!important;height:52px!important}
+.pbase{display:flex;align-items:center;justify-content:space-between;margin-top:2px;padding:0 8px 6px}
+.pss{display:flex;gap:12px;margin-left:36px}
+.pss i{display:block;width:30px;height:9px;border-radius:5px;background:color-mix(in srgb,var(--bz) 80%,transparent);transform:rotate(-22deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pspk{display:flex;gap:6px;transform:rotate(-22deg);margin-right:6px}
+.pspk i{display:block;width:5px;height:30px;border-radius:3px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 0 rgba(0,0,0,.2)}
+.pring{display:none}
+/* --- shells --- */
+.pdev.shell-handheld{--sh:#cfcac3;--sh2:#9d978e;--bz:#59596b;--ink2:#3b3946}
+.pdev.shell-handheld .pbi{background:#a3205c!important;color:#fff!important}
+.pdev.shell-handheld .pbt{color:#3b3946!important;text-shadow:none!important}
+.pdev.shell-handheld .pbez .pscr{filter:saturate(.75) sepia(.12)}
+.pdev.shell-handheld .pbrand{color:#b9b9cf}
+.pdev.shell-egg{--sh:#ff8fb1;--sh2:#d9628a;--bz:#fff3f7;border-radius:50% 50% 46% 46%/58% 58% 42% 42%!important;padding:46px 34px 30px!important}
+.pdev.shell-egg .pbez{border-radius:22px;background:#fff3f7;box-shadow:inset 0 3px 0 rgba(0,0,0,.08),0 0 0 6px rgba(255,255,255,.35)}
+.pdev.shell-egg .pbrand{color:#d9628a}
+.pdev.shell-egg .pring{display:block;position:absolute;left:50%;top:-22px;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:6px solid #d0d4dc;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 2px 0 rgba(0,0,0,.15)}
+.pdev.shell-egg .pdpad{display:none}.pdev.shell-egg .pctl{justify-content:center}.pdev.shell-egg .pctl .pbt{transform:none!important}
+.pdev.shell-egg .pss,.pdev.shell-egg .pspk{display:none}
+.pdev.shell-pastel{--sh:#b7a6ff;--sh2:#8c7ae0;--bz:#fff;background:linear-gradient(150deg,#ffd1e6,#c9b8ff 50%,#a9e6d9)!important;--ink2:#4b3a7a}
+.pdev.shell-pastel .pbez{background:#fffaff;box-shadow:inset 0 3px 0 rgba(0,0,0,.06)}
+.pdev.shell-pastel .pdpad::before,.pdev.shell-pastel .pdpad::after{background:#8c7ae0}
+.pdev.shell-pastel .pbt{color:#4b3a7a!important;text-shadow:none!important}.pdev.shell-pastel .pbrand{color:#b7a6ff}
+.pdev.shell-clear{--sh:#9fdcff;--sh2:rgba(60,140,190,.6);--bz:#1e2433;background:linear-gradient(160deg,rgba(190,235,255,.75),rgba(140,205,240,.55))!important;backdrop-filter:blur(2px)}
+.pdev.shell-clear::after{content:"";position:absolute;left:30px;right:30px;bottom:26px;height:40px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(40,120,90,.35) 0 2px,transparent 2px 14px),linear-gradient(rgba(60,160,110,.25),rgba(60,160,110,.25));border-radius:8px;opacity:.6}
+.pdev.shell-wood{--sh:#b9824f;--sh2:#7a5230;--bz:#2d2219;background:repeating-linear-gradient(100deg,#b9824f 0 14px,#a8733f 14px 22px,#c18b57 22px 40px)!important}
+.pdev.shell-wood .pbi{background:#f3e6d3!important}
+.pdev.shell-neon{--sh:#17142b;--sh2:#000;--bz:#000;background:#17142b!important;box-shadow:0 8px 0 #000,0 0 0 2px #ff4fd8,0 0 18px rgba(255,79,216,.55),inset 0 0 0 2px rgba(79,255,240,.5)!important}
+.pdev.shell-neon .pbi{background:#17142b!important;box-shadow:0 0 0 2px #4ffff0,0 0 10px rgba(79,255,240,.6)!important}
+.pdev.shell-neon .pdpad::before,.pdev.shell-neon .pdpad::after{background:#2a2050;box-shadow:0 0 0 2px #ff4fd8}
+.pdev.shell-neon .pbrand{color:#4ffff0}
+/* --- in-place reactions: no jumping, no turning --- */
+.ppet.fx-play svg,.ppet.fx-love svg,.ppet.fx-eat svg{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .ppet.fx-eat svg.pet .pbod{animation:pxChomp .2s steps(1,end) 5!important}
+ .ppet.fx-play svg.pet .pbod{animation:pxWig .24s steps(1,end) 4!important}
+ .ppet.fx-love svg.pet .pbod{animation:pxNuz .3s steps(1,end) 3!important}
+}
+@keyframes pxChomp{0%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes pxWig{0%{transform:translateX(0)}25%{transform:translateX(-1px)}50%{transform:translateX(0)}75%{transform:translateX(1px)}}
+@keyframes pxNuz{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+.pet.pix.f-joy .pbod{animation:pxBob 1s steps(1,end) infinite!important}
+.ppet:active svg{transform:none!important}
+/* --- shop previews: your buddy, your background, the item swapped in --- */
+.mkp.mkbg,.mkp.mksh{display:block;height:auto;background:none;border-radius:10px}
+.mkp .pscr.mini{position:relative;display:block;height:74px!important;width:100%}
+.mkpet{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;line-height:0}
+.mkpet svg.pet .pbod{animation:none!important}
+.pscr.mini .pdc .pflk,.pscr.mini .pdc .ppet2{display:none}
+.mkp .pscr.mini .pgr{height:22px!important}
+.mksh .pdev.mini{padding:6px 8px 18px!important;border-radius:12px 12px 22px 12px!important;box-shadow:0 3px 0 var(--sh2)!important}
+.mksh .pdev.mini .pscr.mini{height:58px!important;border-radius:4px!important}
+.mksh .pdev.mini.shell-egg{border-radius:50% 50% 44% 44%/58% 58% 42% 42%!important;padding:16px 16px 18px!important}
+.mksh .pdev.mini::after{display:none}
+.pmb2{position:absolute;right:10px;bottom:4px;display:flex;gap:3px}
+.pmb2 i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.mkg.sh{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+/* --- modal --- */
+.pdlg{width:min(520px,calc(94vw/var(--ui,1)))}
+.pdlg .sh h2{margin:0 0 12px}
+.pdlg .pm3.col{grid-template-columns:1fr!important}
+.pdlg .pm2 small{white-space:normal}
+.pdlg .ptl{margin-top:2px}
+.pdlg .pnm3{width:100%;max-width:300px}
+.pdlg .pst1{margin:6px 0}
+.pdlg .pdlb{min-height:280px}
+@media(max-width:600px){.pdlg{width:100vw;max-width:100vw}.pctl .pbi{width:48px!important;height:48px!important}.pdpad{transform:scale(.85);transform-origin:left center}}
+.mksh .pdev.mini{display:block;position:relative}
+.mksh .pdev.mini .pscr.mini{display:block}
+.pdev.shell-clear::after{z-index:0;opacity:.35}
+.pdev .pctl,.pdev .pbase,.pdev .pbez,.pdev .pdtop{position:relative;z-index:1}
+.pdev.shell-egg .pdtop{padding:0 18px 8px}
+.pdlg .pnm3{min-height:42px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700}
+.mksh .pdev.mini{width:100%;box-sizing:border-box;margin:0}.mksh .pdev.mini .pscr.mini{width:100%}.mkg.sh .mki{justify-content:flex-start}

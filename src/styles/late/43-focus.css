@@ -1,0 +1,92 @@
+/* ===== Focus mode v2 + "new timer" chooser (phase 8.5) ===== */
+/* chooser */
+.tmkd{width:min(560px,calc(94vw/var(--ui,1)))}
+.tmkd h2{margin:0 0 14px;font-family:var(--fb,var(--fdef))!important;font-weight:800!important;font-size:calc(20px*var(--tsz,1))!important}
+.tmkg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tmkc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .1s,box-shadow .1s,border-color .15s}
+.tmkc:hover,.tmkc:focus-visible{border-color:var(--kc);box-shadow:0 4px 0 var(--kc);outline:none}
+.tmkc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kc)}
+.tmkc.pomo{--kc:#e5537a}.tmkc.cd{--kc:#2fa3d6}
+.tmki{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--kc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--kc) 65%,#000);margin-bottom:6px}
+.tmkc b{font-size:calc(17px*var(--tsz,1))}
+.tmkc small{color:var(--mute);font-size:calc(13px*var(--tsz,1));line-height:1.4}
+.tmkx{margin-top:4px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--kc) 14%,var(--panel));color:color-mix(in srgb,var(--kc) 75%,var(--ink));font-weight:800;font-size:11.5px}
+@media(max-width:480px){.tmkg{grid-template-columns:1fr}}
+
+/* ===== the focus screen ===== */
+body.fmon #bnav,body.fmon #btools,body.fmon .gsu-fab-w,body.fmon #fab,body.fmon .fab,body.fmon #qcb{display:none!important}
+main[data-view=timer]:has(.fm2){padding:0!important;overflow:hidden}
+.fm2{--fc:var(--p1);--fc2:color-mix(in srgb,var(--p1) 55%,var(--p2));
+ position:relative;isolation:isolate;min-height:100%;height:100%;display:flex;flex-direction:column;overflow:auto;color:#fff;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 92%,#000),color-mix(in srgb,var(--fc2) 70%,#000));transition:background .6s}
+.fm2.ph-short{--fc:#1f9d7a;--fc2:#2fb8a0}
+.fm2.ph-long{--fc:#2b7fc8;--fc2:#5aa9e8}
+.fm2.ph-done{--fc:#d98a1a;--fc2:#f0b429}
+.fm2.st-pause{filter:saturate(.75)}
+/* soft drifting blobs */
+.fmbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fmbg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;background:#fff}
+.fmbg .b1{width:40vmax;height:40vmax;left:-12vmax;top:-14vmax;background:color-mix(in srgb,var(--fc2) 60%,#fff)}
+.fmbg .b2{width:34vmax;height:34vmax;right:-10vmax;bottom:-12vmax;background:color-mix(in srgb,var(--p3) 50%,var(--fc))}
+.fmbg .b3{width:22vmax;height:22vmax;right:20%;top:10%;opacity:.18}
+@media(prefers-reduced-motion:no-preference){.fm2.st-run .fmbg .b1{animation:fmDrift 18s ease-in-out infinite alternate}.fm2.st-run .fmbg .b2{animation:fmDrift 22s ease-in-out infinite alternate-reverse}}
+@keyframes fmDrift{to{transform:translate(6vmax,4vmax) scale(1.1)}}
+/* top bar */
+.fmtop{display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.fmback{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.fmback:hover{background:rgba(255,255,255,.24)}
+.fmname{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;line-height:1.2}
+.fmname b{font-size:calc(17px*var(--tsz,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmname small{opacity:.75;font-size:12px;font-weight:700}
+.fmtools{display:flex;gap:6px}
+.fmtb{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.fmtb:hover{background:rgba(255,255,255,.24)}
+.fmtb.on{background:#fff;color:var(--fc)}
+/* middle */
+.fmmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 20px 24px}
+.fmph{display:flex;align-items:center;gap:8px}
+.fmpill{padding:5px 14px;border-radius:999px;background:#fff;color:var(--fc);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.fmst{font-weight:700;font-size:13px;opacity:.8}
+.fmring{position:relative;width:min(340px,72vw);aspect-ratio:1/1}
+.fmring .tmfsv{position:absolute;inset:0;width:100%!important;height:100%!important;fill:#fff;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.fmring .tmfsv path{transition:opacity .4s}
+.fmring::before{content:"";position:absolute;inset:16%;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 18px 40px -10px rgba(0,0,0,.35)}
+.fmtime{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fb,var(--fdef));font-weight:800;font-size:clamp(46px,11vw,84px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.fmtime.sm{font-size:clamp(38px,8.5vw,64px)}
+@media(prefers-reduced-motion:no-preference){.fm2.st-pause .fmtime{animation:fmBlink 1.4s steps(2,jump-none) infinite}}
+@keyframes fmBlink{50%{opacity:.45}}
+.fmdots{display:flex;gap:8px}
+.fmdots i{display:block;width:14px;height:14px;border-radius:50%;border:2.5px solid rgba(255,255,255,.7)}
+.fmdots i.d{background:#fff;border-color:#fff}
+.fmdots i.c{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.fmacc{font-weight:700;font-size:14px;opacity:.9}.fmacc b{font-variant-numeric:tabular-nums}
+.fmctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}
+.fmside{display:flex;gap:10px;min-width:110px}
+.fmside:first-child{justify-content:flex-end}
+.fmplay{display:grid;place-items:center;width:88px;height:88px;border:0;border-radius:50%;background:#fff;color:var(--fc);cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.25),0 0 0 8px rgba(255,255,255,.14);transition:transform .1s,box-shadow .1s}
+.fmplay:hover{transform:translateY(-1px)}
+.fmplay:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 8px rgba(255,255,255,.14)}
+.fmplay:focus-visible,.fmib:focus-visible,.fmtb:focus-visible,.fmback:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fmib{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:11px;cursor:pointer}
+.fmib>svg{box-sizing:content-box;padding:13px;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.fmib:hover>svg{background:rgba(255,255,255,.26)}
+.fmib:active>svg{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.fmlink{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:13px}
+.fmli{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--gc,var(--fc))}
+.fmli img{width:22px;height:22px;object-fit:contain}
+.fm2 .tmfg{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important;max-width:420px}
+.fm2 .tmfg small,.fm2 .tmfg .tmfq{color:rgba(255,255,255,.8)!important}
+/* buddy */
+.fmbud{position:absolute;left:22px;bottom:18px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.fmbud svg.pet{filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}
+.fmbud span{margin-bottom:14px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.22);font-size:12px;font-weight:700}
+.fmkeys{position:absolute;right:20px;bottom:16px;display:flex;gap:12px;font-size:11.5px;opacity:.7}
+.fmkeys kbd{display:inline-block;margin-right:3px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.18);font:inherit;font-weight:800}
+@media(hover:none),(max-width:900px){.fmkeys{display:none}}
+@media(max-width:700px){.fmbud{position:static;justify-content:center;margin:0 auto 14px}.fmbud svg.pet{width:56px}}
+/* zen: just the time */
+.fm2.zen .fmname,.fm2.zen .fmdots,.fm2.zen .fmacc,.fm2.zen .fmlink,.fm2.zen .tmfg,.fm2.zen .fmside,.fm2.zen .fmbud,.fm2.zen .fmkeys,.fm2.zen .fmph .fmst{display:none!important}
+.fm2.zen .fmback span{display:none}
+.fm2.zen .fmring{width:min(440px,80vw)}
+.fm2.zen .fmplay{opacity:.35;transition:opacity .2s}.fm2.zen .fmplay:hover,.fm2.zen .fmplay:focus-visible{opacity:1}
+@media(max-width:600px){.fmtop{padding:12px 12px 0;padding-top:max(12px,env(safe-area-inset-top))}.fmback span{display:none}.fmctl{gap:10px}.fmside{min-width:0;gap:6px}.fmplay{width:76px;height:76px}.fmib span{display:none}}

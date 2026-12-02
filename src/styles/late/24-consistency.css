@@ -1,0 +1,79 @@
+/* ===== One look everywhere (phase 8.2) =====
+   The sidebar, navbars, profile and dashboard already use the chunky "Duolingo" language: 2px borders, rounder
+   corners and a solid bottom edge that presses down. This file brings the shared building blocks of every other
+   screen into the same language, so pages built before (Habits, Insights, Tasks, Goals, Calendar, Timer,
+   Notebook, Achievements, Guide, Settings and dialogs) match. Selectors keep the same weight as the base rules
+   they follow, so more specific, purpose-built styles still win. */
+
+/* ---------- buttons ---------- */
+.btn{position:relative;border:2px solid transparent;border-radius:12px;font-weight:800;letter-spacing:.03em;
+ box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 62%,#000);transition:transform .08s,box-shadow .08s,background .15s,filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.06)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 62%,#000)}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--acc);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--ink) 4%,var(--panel))}
+.btn.ghost:active:not(:disabled){box-shadow:0 1px 0 var(--line)}
+.btn.sm{border-radius:10px;box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 62%,#000)}
+.btn.ghost.sm{box-shadow:0 3px 0 var(--line)}
+.btn.sm:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled,.btn[disabled]{box-shadow:none;filter:none}
+.btn:focus-visible{outline:none;border-color:var(--ink)}
+.btn.ghost:focus-visible{border-color:var(--acc)}
+/* the danger style used for deletes keeps its colour, with a matching edge */
+.btn.danger,.btn.dng{box-shadow:0 4px 0 color-mix(in srgb,#c93a63 62%,#000)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* ---------- cards ---------- */
+main .card{border-width:2px;border-radius:18px;box-shadow:0 4px 0 var(--line)}
+/* the habit list on the Habits page is one stack of joined cards: the edge sits under the last one only */
+main .card[data-hid]{box-shadow:none}
+main .card[data-hid]:not(:has(+ .card[data-hid])){box-shadow:0 4px 0 var(--line)}
+main .card[data-hid]:not(.card[data-hid]+.card[data-hid]){border-top-left-radius:18px;border-top-right-radius:18px}
+main .card[data-hid]:not(:has(+ .card[data-hid])){border-bottom-left-radius:18px;border-bottom-right-radius:18px}
+/* the Notebook overview is not a card visually; leave it flat */
+.dfs .dsp>.card.wmain{box-shadow:none}
+@media(max-width:600px){main .card.hcl,main .card[data-hid]{box-shadow:none!important}}
+
+/* ---------- segmented switches (Status / Week / Priority, Overview / Editor, Month / Week / Day ...) ---------- */
+.jseg{gap:6px;padding:0;border:0;border-radius:0;background:none;align-items:center}
+.jseg button{min-height:34px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 3px 0 var(--line);color:var(--mute);font-weight:800;transition:transform .08s,box-shadow .08s}
+.jseg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.jseg button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 13%,var(--panel));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc)}
+.dfs .jseg{padding:0}
+@media(min-width:641px){.cal-svl:not(.cal-sub .cal-svl){gap:6px}
+ .cal-svl:not(.cal-sub .cal-svl) button{border:2px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 3px 0 var(--line);color:var(--mute);font-weight:800}
+ .cal-svl:not(.cal-sub .cal-svl) button.on{background:color-mix(in srgb,var(--acc) 13%,var(--panel));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc)}}
+
+/* ---------- inputs ---------- */
+input[type=text],input[type=date],input[type=number],input[type=search],input[type=time],input[type=email],input[type=url],textarea,select{border-width:2px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=date]:focus,input[type=number]:focus,input[type=search]:focus,input[type=time]:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acc)}
+
+/* ---------- dialogs ---------- */
+.dlg{border-width:2px;border-radius:22px;box-shadow:0 6px 0 var(--line),0 24px 60px rgba(0,0,0,.25)}
+@media(max-width:600px){.dlg{border-radius:20px}}
+
+/* ---------- headings on the newer pages use the same fonts as every other page title ---------- */
+.pp2 .p2-nm{font-family:var(--fh,var(--fhdef));font-weight:var(--hw,700)}
+.pp2 .p2-h{font-family:var(--fs,var(--fh,var(--fhdef)));font-weight:var(--hw,700)}
+
+/* ---------- small things ---------- */
+/* count badges and tags: rounder, like the rest */
+main .tag{border-radius:999px}
+/* empty states share one quiet look */
+main .empty{border:2px dashed var(--line);border-radius:16px}
+
+/* ---------- boxes that are not .card but should look like one ---------- */
+/* Tasks board: columns are cards, task items are small cards with a lighter edge */
+main .kc{border-width:2px;border-radius:18px;box-shadow:0 4px 0 var(--line)}
+main .kt{border-width:2px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+/* Calendar: day cells get the 2px border and rounder corners; no edge, so the grid stays calm */
+main .cal-c{border-width:2px;border-radius:12px}
+/* Achievements: unlocked cards get the card edge in the accent; locked ones keep the dashed outline, now 2px */
+main .ach{border-width:2px;border-radius:16px}
+main .ach.on{box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 45%,var(--line))}
+
+/* ---------- side menus inside pages (Achievements, Guide) match the main sidebar ---------- */
+.gnb{border:2px solid transparent;border-radius:12px;min-height:38px;transition:background .15s,border-color .15s}
+.gnb:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.gnb.on,.gnb.on:hover{background:color-mix(in srgb,var(--acc) 12%,var(--panel));border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);font-weight:800}

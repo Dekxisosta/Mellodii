@@ -1,0 +1,34 @@
+/* HEAD STYLES. Order matters: later files win ties, so keep the @import order.
+   Loaded in <head>, before the runtime-injected <style> tags (themes, skins) that the app adds on startup. */
+@import "./head/01-launch-splash.css";
+@import "./head/02-image-guard.css";
+@import "./head/03-onboarding-prelaunch.css";
+@import "./head/04-fonts.css";
+@import "./head/05-base.css";
+@import "./head/06-habits.css";
+@import "./head/07-streaks-tags.css";
+@import "./head/08-theming-settings.css";
+@import "./head/09-stickers.css";
+@import "./head/10-legacy-additions.css";
+@import "./head/11-navbar-compact.css";
+@import "./head/12-stepper-profile.css";
+@import "./head/13-schedule.css";
+@import "./head/14-timers.css";
+@import "./head/15-today-hero.css";
+@import "./head/16-title-flair.css";
+@import "./head/17-goals.css";
+@import "./head/18-guide-onboarding.css";
+@import "./head/19-sidebar.css";
+@import "./head/20-calendar-pickers.css";
+@import "./head/21-dialogs-countdowns.css";
+@import "./head/22-adhd-analytics.css";
+@import "./head/23-notes.css";
+@import "./head/24-timer-focus.css";
+@import "./head/25-notebook.css";
+@import "./head/26-mobile-fixes.css";
+@import "./head/27-profile-page.css";
+@import "./head/28-planner-book.css";
+@import "./head/29-wordmark.css";
+@import "./head/30-sticker-uploads.css";
+@import "./head/31-notebook-touch.css";
+@import "./head/32-get-started-fab.css";

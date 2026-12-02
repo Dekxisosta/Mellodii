@@ -1,0 +1,16 @@
+/* big counter + progress ring: side by side only when the book is wide (1000px+); narrower, the ring drops under the counter */
+@container (max-width:999px){
+ .bkw .bkbig:has(>.bkring):not(:has(>.bkmx)){justify-content:center;row-gap:0}
+ .bkw .bkbig:has(>.bkring):not(:has(>.bkmx))::before{content:"";order:1;flex:0 0 100%;height:0}
+ .bkw .bkbig:has(>.bkring):not(:has(>.bkmx))>.bkring{order:2;margin:10px 0 0}
+ .bkw .bkbig:has(>.bkring):not(:has(>.bkmx))>.bkstk{order:2;margin:10px 0 0}
+}
+@media(min-width:1280px){
+ @container (max-width:999px){
+  .bkw .bkbig:has(>.bkring):has(>.bkmx){justify-content:center;row-gap:0}
+  .bkw .bkbig:has(>.bkring):has(>.bkmx)::before{content:"";order:1;flex:0 0 100%;height:0}
+  .bkw .bkbig:has(>.bkring):has(>.bkmx)>.bkring{order:2;margin:10px 0 0}
+  .bkw .bkbig:has(>.bkring):has(>.bkmx)>.bkstk{order:2;margin:10px 0 0}
+  .bkw .bkbig:has(>.bkring)>.bkmx{order:3;margin-top:12px}
+ }
+}

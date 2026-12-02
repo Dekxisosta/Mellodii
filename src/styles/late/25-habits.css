@@ -1,0 +1,73 @@
+/* ===== Habits tab cards (phase 8.2) =====
+   Detailed: one card per habit (.hcard2). Compact: one slim row-card per habit (.hrow2) inside .hcl2.
+   Each card carries its habit colour as --hc. */
+
+/* ---------- detailed ---------- */
+main .card.hcard2{position:relative;margin:0 0 16px!important;padding:18px 20px 14px 26px;border:2px solid var(--line)!important;border-radius:20px!important;box-shadow:0 4px 0 var(--line)!important;overflow:hidden}
+main .card.hcard2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--hc)}
+main .card.hcard2::after{opacity:.18}
+.hcard2 .hc-top{display:flex;align-items:center;gap:14px}
+.hcard2 .grip{flex:none;margin-left:-8px;color:var(--mute)}
+.hcard2 .hc-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--hc)!important;color:#fff!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.hcard2 .hc-ic svg,.hcard2 .hc-ic img{width:28px;height:28px}
+.hcard2 .hc-nm{flex:1;min-width:0}
+.hcard2 .hc-nm>b{display:block;font-size:calc(18px*var(--tsz,1));line-height:1.25;overflow-wrap:anywhere}
+.hcard2 .hc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hcard2 .hc-tags .tag{margin:0}
+.hcard2 .hc-chk{flex:none}
+.hcard2 .hc-chk .chk{width:44px;height:44px;border-width:3px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.hcard2 .hc-chk .chk[aria-pressed=true]{box-shadow:0 3px 0 color-mix(in srgb,var(--hc) 60%,#000)}
+.hcard2 .hc-chk .chk svg{width:22px;height:22px}
+.hcard2 .hc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.hc-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mute);font-size:calc(12px*var(--tsz,1));font-weight:600;white-space:nowrap}
+.hc-chip b{color:var(--ink);font-weight:800}
+.hc-chip.hc-str{border-color:color-mix(in srgb,#ff9600 45%,var(--line));background:color-mix(in srgb,#ff9600 10%,var(--panel))}
+.hcard2 .hwk{margin-top:14px}
+.hcard2 .hc-heat{margin-top:14px;padding:12px 12px 8px;border-radius:14px;background:var(--cell);overflow:hidden}
+.hcard2 .hc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hcard2 .hc-foot small{color:var(--mute);font-size:calc(11.5px*var(--tsz,1))}
+.hcard2 .hc-act{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- compact ---------- */
+main .card.hcl.hcl2{padding:0!important;margin-left:0!important;margin-right:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;gap:10px}
+.hcl2 .hb.hrow2{position:relative;display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px 10px 18px;border:2px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 3px 0 var(--line);overflow:hidden;min-height:64px}
+.hcl2 .hb.hrow2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--hc)}
+.hcl2 .hb.hrow2::after{opacity:.14}
+.hcl2 .hrow2 .grip{margin-left:-6px;color:var(--mute)}
+.hcl2 .hrow2 .chk{flex:none;width:34px;height:34px;border-width:3px;border-radius:11px}
+.hcl2 .hrow2 .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 16%,var(--panel));color:var(--hc)}
+.hcl2 .hrow2 .nm{flex:1;min-width:0;cursor:pointer}
+.hcl2 .hrow2 .nm .t{font-weight:800;font-size:calc(15px*var(--tsz,1))}
+.hcl2 .hrow2 .nm .tgs{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.hcl2 .hrow2 .hr-str{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,#ff9600 12%,var(--panel));font-size:calc(12px*var(--tsz,1));color:var(--ink)}
+.hcl2 .hrow2 .mstrip{flex:none}
+.hcl2 .hrow2 .mstrip .ms{border-radius:4px}
+.hcl2 .hrow2 .hact{flex:none;display:flex;gap:6px}
+/* details and buttons appear when a row is opened (tap the name) or hovered with a mouse */
+.hcl2 .hrow2:not(.xp) .meta{display:none}
+@media(hover:hover){.hcl2 .hrow2:not(.xp):not(:hover) .hact{opacity:0;pointer-events:none}.hcl2 .hrow2 .hact{transition:opacity .15s}}
+.hcl2 .hrow2.xp{flex-wrap:wrap}
+.hcl2 .hrow2.xp .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
+
+/* ---------- phones ---------- */
+@media(max-width:600px){
+ main .card.hcard2{margin:0 0 14px!important;padding:14px 14px 12px 20px;border-radius:18px!important}
+ main .card.hcard2,main .card.hcl.hcl2{margin-left:0!important;margin-right:0!important}
+ .hcard2 .hc-ic{width:44px;height:44px;border-radius:14px}
+ .hcard2 .hc-nm>b{font-size:calc(16px*var(--tsz,1))}
+ .hcard2 .hc-chk .chk{width:40px;height:40px}
+ .hcard2 .hc-chips{gap:6px}
+ .hc-chip{padding:3px 9px;font-size:calc(11.5px*var(--tsz,1))}
+ .hcard2 .hc-heat{margin-left:-6px;margin-right:-6px;padding:10px 8px 6px}
+ .hcard2 .hc-foot{flex-direction:column;align-items:stretch}
+ .hcard2 .hc-act>.btn{flex:1 1 0;justify-content:center;min-height:40px}
+ .hcl2 .hb.hrow2{flex-wrap:wrap;padding:10px 12px 10px 16px;gap:10px}
+ .hcl2 .hrow2 .grip{display:none}
+ .hcl2 .hrow2 .nm{flex:1 1 calc(100% - 150px)}
+ .hcl2 .hrow2 .nm .tgs{display:flex;margin:4px 0 0}
+ .hcl2 .hrow2 .mstrip{display:flex;flex:1 1 100%;order:5;gap:3px}
+ .hcl2 .hrow2 .mstrip .ms{flex:1 1 0;height:10px}
+ .hcl2 .hrow2 .hact{flex:1 1 100%;order:6}
+ .hcl2 .hrow2:not(.xp) .hact{display:none}
+ .hcl2 .hrow2 .hact>.btn{flex:1 1 0;justify-content:center}
+}

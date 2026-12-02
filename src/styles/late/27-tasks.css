@@ -1,0 +1,68 @@
+/* ===== Tasks layouts (phase 8.2): Status, Week, Priority and Calendar, comfortable at every size =====
+   Scoped to the Tasks page (main[data-view=tasks]); #tbody holds the board. */
+
+/* header: the title block takes the room, the (i) and + buttons stay on its right */
+main[data-view=tasks]>.hd{flex-wrap:nowrap;align-items:flex-start;gap:12px}
+main[data-view=tasks]>.hd>div:first-child{flex:1;min-width:0}
+main[data-view=tasks]>.hd>*:last-child{flex:none}
+
+/* "Fresh start?" banner: one compact strip instead of a big card */
+main[data-view=tasks] .card.cdbn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px;margin-bottom:14px;border-color:color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+main[data-view=tasks] .card.cdbn h2{margin:0;font-size:calc(15px*var(--tsz,1))}
+main[data-view=tasks] .card.cdbn p{margin:0;padding:0;flex:1 1 260px;font-size:calc(13px*var(--tsz,1))}
+main[data-view=tasks] .card.cdbn .row{margin:0!important;gap:8px}
+main[data-view=tasks] .card.cdbn .btn{min-height:34px;padding:5px 12px;font-size:calc(12px*var(--tsz,1))}
+
+/* toolbar: search grows, the rest keeps its size and wraps as a group */
+main[data-view=tasks] #tbody~*,main[data-view=tasks]>.row.wrap{gap:8px 10px}
+main[data-view=tasks]>.row.wrap>input,main[data-view=tasks]>.row.wrap>label:has(input){flex:1 1 220px;min-width:0}
+
+/* ---------- Status and Priority boards ---------- */
+@media(min-width:601px){
+ #tbody .kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+ #tbody .kb>.kc{min-width:0}
+}
+
+/* ---------- Week ---------- */
+@media(min-width:601px){
+ #tbody .tws{overflow:visible}
+ /* all seven days across on desktop; on narrower screens the days wrap into rows (Mon-Thu, Fri-Sun...) */
+ #tbody .twg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #tbody .twg>.kc{min-width:0;padding:12px}
+}
+/* a day's tasks: title gets the full width, priority and Edit sit underneath */
+#tbody .twc .kt{padding:10px}
+#tbody .twc .kt>.row:first-child{align-items:flex-start}
+#tbody .twc .kt>.row:first-child b{overflow-wrap:break-word;word-break:normal;hyphens:auto;line-height:1.3}
+#tbody .twc .kt>.row.between{flex-wrap:wrap;gap:6px}
+#tbody .twc .kt>.row.between .btn{margin-left:auto;min-height:30px;padding:3px 10px}
+#tbody .twc h2{display:flex;align-items:center;justify-content:space-between;margin:0}
+#tbody .twc small{display:block;margin:2px 0 6px;color:var(--mute)}
+#tbody .twc .kadd{min-height:36px;margin:4px 0 8px}
+/* today's column stands out */
+#tbody .twc.tod,#tbody .twc[data-day].on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,var(--line))}
+
+/* ---------- phones ---------- */
+@media(max-width:600px){
+ /* Status / Priority: swipe between columns, each nearly full width, snapping into place */
+ #tbody .kb>.kc{flex:0 0 86%}
+ /* Week: an agenda, one day under another, no sideways scrolling */
+ #tbody .twg{display:flex!important;flex-direction:column!important;overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:0!important;gap:10px}
+ #tbody .twg>.kc{flex:none!important;width:auto!important}
+ #tbody .twc:not(:has(.kt)) .kadd{min-height:38px;margin-bottom:0}
+ #tbody .twc:not(:has(.kt)){padding:10px 12px}
+ main[data-view=tasks] .card.cdbn{padding:10px 12px}
+ main[data-view=tasks] .card.cdbn p{flex-basis:100%}
+ main[data-view=tasks] .card.cdbn .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+ main[data-view=tasks] .card.cdbn .btn{flex:none}
+}
+
+/* wide screens: the whole week in one row; days get narrower cards but nothing wraps under */
+@media(min-width:1280px){#tbody .twg{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}#tbody .twg>.kc{padding:10px}}
+/* tablet and below: search gets its own row so the layout switch, order and Clear done stay together */
+@media(max-width:1100px){main[data-view=tasks]>.row.wrap>input{flex:1 1 100%!important;width:auto!important;max-width:none!important}main[data-view=tasks]>.row.wrap>.jseg{flex:1 1 auto}main[data-view=tasks]>.row.wrap>.btn{margin-left:auto}}
+
+/* week cards: the whole card drags, so the grip goes and the title gets the room */
+#tbody .twc .kt .tgrip{display:none}
+#tbody .twc .kt>.row:first-child{gap:6px!important}
+@media(min-width:601px) and (max-width:760px){#tbody .twg{grid-template-columns:repeat(3,minmax(0,1fr))}}
