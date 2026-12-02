@@ -11,7 +11,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
-    "app": "node scripts/build-app.mjs"
+    "app": "node scripts/build-app.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "cf:preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "date-fns": "^4.1.0",
@@ -28,6 +30,7 @@
     "peer": "^1.0.2",
     "playwright": "^1.50.0",
     "vite": "^7.0.0",
-    "vite-plugin-pwa": "^1.0.3"
+    "vite-plugin-pwa": "^1.0.3",
+    "wrangler": "^4.170.0"
   }
 }

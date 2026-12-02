@@ -38,10 +38,20 @@ npm run preview   # serve dist/ to test the installed/offline behaviour
 Every build precaches all files by content hash. A new version downloads in the background and is applied the next
 time the app is opened or sent to the background.
 
-## Deploying (GitHub Pages)
+## Deploying (Cloudflare Workers)
 
-Repo Settings > Pages > Source: **GitHub Actions**. Pushing to `main` then builds and publishes automatically
-(`.github/workflows/deploy.yml`). Run `npm install` once locally and commit `package-lock.json`.
+The site is served as Workers static assets from `dist/` (`wrangler.jsonc`). In the Cloudflare dashboard,
+Workers & Pages > the `mellodii` Worker > Settings > Build:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: empty (repo root)
+
+Pushing to `main` then builds and deploys. The Worker name in the dashboard must match `name` in `wrangler.jsonc`.
+Never serve the repo root directly: the browser cannot run the raw `src/` files.
+
+From your machine: `npm run deploy` (runs `wrangler login` the first time), or `npm run cf:preview` to run it locally
+on Cloudflare's runtime. Cache headers live in `public/_headers`.
 
 
 ## Tests
