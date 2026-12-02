@@ -7,3 +7,7 @@ public/app/
 
 .env
 .env.local
+
+# Cloudflare
+.wrangler/
+.dev.vars

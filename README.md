@@ -38,10 +38,21 @@ npm run preview   # serve dist/ to test the installed/offline behaviour
 Every build precaches all files by content hash. A new version downloads in the background and is applied the next
 time the app is opened or sent to the background.
 
-## Deploying (GitHub Pages)
+## Deploying (Cloudflare Pages)
 
-Repo Settings > Pages > Source: **GitHub Actions**. Pushing to `main` then builds and publishes automatically
-(`.github/workflows/deploy.yml`). Run `npm install` once locally and commit `package-lock.json`.
+In the Cloudflare dashboard, Workers & Pages > the Pages project > Settings > Builds & deployments:
+
+- Framework preset: None (or Vite)
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: empty (repo root)
+
+Pushing to `main` then builds and deploys. Never leave the output directory empty or `/`: the browser cannot run the
+raw `src/` files. `.node-version` pins Node 22 for the build; `wrangler.jsonc` must name the Pages project.
+
+From your machine: `npm run deploy` (runs `wrangler login` the first time), or `npm run cf:preview` to run it locally
+on Cloudflare's runtime. Cache headers live in `public/_headers`. `public/404.html` makes missing files real 404s
+(without it, Pages answers every missing script with `index.html`).
 
 
 ## Tests

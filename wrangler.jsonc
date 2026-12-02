@@ -1,0 +1,10 @@
+// Cloudflare Pages project config.
+// Dashboard build settings: Build command = "npm run build", Build output directory = "dist".
+// "name" must be the Pages project's name in the Cloudflare dashboard.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mellodii",
+  "compatibility_date": "2026-12-01",
+  // Serve the Vite build output, never the repo root (the browser cannot run the raw src/ files).
+  "pages_build_output_dir": "./dist"
+}
