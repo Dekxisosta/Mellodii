@@ -16,7 +16,9 @@
    if(!a){o.appendChild(b);continue}
    if(a.nodeType!==b.nodeType||(a.nodeType===1&&a.tagName!==b.tagName)){o.replaceChild(b,a);continue}
    if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue}
-   if(sig(a)===sig(b))continue;
+   /* unchanged: isEqualNode is a native compare with no strings built. Only an element with inline styles needs the slower
+      text compare that ignores the min-height the line snapping adds (serializing every level made each redraw O(size x depth)) */
+   if(a.isEqualNode(b)||(a.hasAttribute("style")&&sig(a)===sig(b)))continue;
    if(/^(INPUT|TEXTAREA|SELECT|IMG|CANVAS|VIDEO|use)$/.test(a.tagName)){o.replaceChild(b,a);continue}
    attrs(a,b);mm(a,b);
   }
