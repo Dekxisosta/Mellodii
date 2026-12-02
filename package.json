@@ -12,8 +12,8 @@
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
     "app": "node scripts/build-app.mjs",
-    "deploy": "npm run build && wrangler deploy",
-    "cf:preview": "npm run build && wrangler dev"
+    "deploy": "npm run build && wrangler pages deploy",
+    "cf:preview": "npm run build && wrangler pages dev"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

@@ -1,15 +1,10 @@
-// Cloudflare Workers static-assets deployment.
-// Cloudflare build settings: Build command = "npm run build", Deploy command = "npx wrangler deploy".
-// "name" must match the Worker's name in the Cloudflare dashboard, or Workers Builds will refuse to deploy.
+// Cloudflare Pages project config.
+// Dashboard build settings: Build command = "npm run build", Build output directory = "dist".
+// "name" must be the Pages project's name in the Cloudflare dashboard.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mellodii",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    // Serve the Vite build output, never the repo root (raw src/ files break in the browser).
-    "directory": "./dist",
-    // A missing file is a real 404, never index.html served as a script (the "MIME type text/html" error).
-    // The app is one page with no path routing, so it needs no SPA fallback.
-    "not_found_handling": "none"
-  }
+  // Serve the Vite build output, never the repo root (the browser cannot run the raw src/ files).
+  "pages_build_output_dir": "./dist"
 }
