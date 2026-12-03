@@ -203,7 +203,7 @@ function vGuide(){
    "<b>Paint it</b>: pick Available, Tentative or Busy, then click or drag across the grid. Pick Erase to clear. Click a day name or a time to paint a whole day or row.",
    "<b>Blocks</b>: pick <b>Block</b> and drag over the grid to make one joined slot with a name, like University, Calculus or Work. Drag across several days to make the same block on each of them. <b>Add block</b> opens the same form without dragging.",
    "<b>Block form</b>: name (with quick picks), days, from and to times, colour, and <b>Counts as</b>. Busy, Tentative or Available blocks feed into your weekly totals and the “next free” card. “Don’t change my availability” keeps it a plain label.",
-   "<b>Import CSV</b> adds many blocks at once from lines like “Calculus,Mon Wed Fri,9:00,10:30,busy”. <b>Edit or delete</b> a block by clicking it. While you are inside one, the “right now” card shows its name.",
+   "<b>Import CSV</b> adds many blocks at once from lines like “Calculus,Mon Wed Fri,9:00,10:30,busy,,Room 204” (colour and location are optional). <b>Edit or delete</b> a block by clicking it. While you are inside one, the “right now” card shows its name.",
    "<b>Move and quick actions</b>: drag a block to move it to another day or time. Dropping it somewhere invalid, such as off the grid or on top of another block, leaves it where it was. If a block covers several days, only the day you drag moves. <b>Right-click</b> a block for Edit, Duplicate, Copy and Delete. <b>Duplicate</b> attaches a copy to your pointer: left-click (or tap) the spot you want, or press Esc to cancel.",
    "<b>Resize, copy and paste</b>: drag the handles at the top or bottom of a block to change its time on every day it covers. <b>Copy</b> in the block form (or Ctrl/⌘+C on a selected block) copies it, and <b>Paste block</b> (or Ctrl/⌘+V) opens a new block with the same details so you can pick other days or times. Copied blocks are also stored as CSV text, so you can paste them into <b>Import CSV</b>.",
    "<b>Day starts, Day ends, Slot, Time format (AM / PM or 24-hour) and Week starts</b> change what the grid shows. Quick fill gives you Weekdays 9 to 5 or Evenings and weekends. Clear all removes painted cells but keeps your blocks."])}${tip("Make one block per lecture or subject, then use Counts as Busy so your free time shows up on its own.")}<button class="btn ghost sm" data-gg="sched">Open Timetable</button>`],
@@ -488,7 +488,7 @@ function wkInner(){
    tot=[0,0,0,0],dayTot={};ord.forEach(function(d){dayTot[d]=0;for(var u=W.h0*2;u<W.h1*2;u++){var v=wkEff(d,u);if(v){tot[v]++;if(v===1)dayTot[d]++}}});var ordAll=ord;ord=wkVis(ord);
   var cur=wkEff(td,nu),nxt="–",curB=wkBlockAt(td,nu);
   if(cur===1){nxt="Now"}else{for(var i=1;i<=7*48;i++){var uu=(nu+i)%48,dd=(td+Math.floor((nu+i)/48))%7;if(wkEff(dd,uu)===1){nxt=(i<48-nu?"":WKD[dd]+" ")+wkHM(uu);break}}}
-  var st=curB?curB.name:cur===1?"Available":cur===2?"Tentative":cur===3?"Busy":"Not set",
+  var st=curB?curB.name+(curB.loc?" · "+curB.loc:""):cur===1?"Available":cur===2?"Tentative":cur===3?"Busy":"Not set",
    hrs=function(n){var h=n/2;return(h%1?h.toFixed(1):h)+"h"},
    opts=function(from,sel,lab){return[...Array(24).keys()].map(function(h){h+=from;return'<option value="'+h+'"'+(h===sel?" selected":"")+">"+lab(h)+"</option>"}).join("")},
    ctrl='<div class="card wkc"><div class="wkm" role="group" aria-label="Paint mode">'+WKS.map(function(m){return'<button type="button" class="btn sm '+(wkMode===m[0]?"":"ghost")+'" data-wkm="'+m[0]+'" aria-pressed="'+(wkMode===m[0])+'">'+(m[0]?'<i class="wkd wk'+m[0]+'"></i>':"")+m[1]+"</button>"}).join("")+'<button type="button" class="btn sm '+(wkMode===4?"":"ghost")+'" data-wkm="4" aria-pressed="'+(wkMode===4)+'"><i class="wkd wk4"></i>Block</button></div>'+
@@ -515,11 +515,11 @@ function wkInner(){
       for(var l=x.l+1;l<ends.length;l++){if(c.m.some(function(y){return y!==x&&y.l===l&&y.a<x.z&&y.z>x.a}))break;sp++}
       x.sp=sp;x.ov=c.m.filter(function(y){return y!==x&&y.a<x.z&&y.z>x.a})})});
     return'<div class="wkov" style="grid-area:2/'+(ci+2)+'/span '+nR+'/span 1">'+it.map(function(x){
-     var b=x.b,len=(x.z-x.a)/su,tiny=len*pitch-3<44,
+     var b=x.b,len=(x.z-x.a)/su,tiny=len*pitch-3<44,lcRoom=len*pitch-3>=60,
       pw=x.sp*100/x.n,w=x.n===1?"100%":(x.l+x.sp>=x.n?"calc("+pw+"%)":"calc("+pw+"% - 2px)"),
       st="top:calc((100% + 3px) / "+nR+" * "+((x.a-base)/su)+");height:calc((100% + 3px) / "+nR+" * "+len+" - 3px);left:"+(x.l?(x.l*100/x.n)+"%":"0")+";width:"+w+";--bc:"+b.color,
-      tt=b.name+" "+wkHM(b.s)+"–"+wkHM(b.e)+(x.ov.length?". Overlaps "+x.ov.map(function(y){return y.b.name}).join(", "):"")+". Click to edit";
-     return'<button type="button" class="wkb'+(tiny?" tiny":"")+(x.n>1?" ov":"")+(x.n>2?" nar":"")+'" data-wkb="'+esc(b.id)+'" style="'+st+'" title="'+esc(tt)+'">'+(b.s>=base?'<i class="wkrz t" data-wkrz="t" title="Drag to change the start time"></i>':"")+'<b>'+esc(b.name)+"</b><small>"+wkHM(b.s)+"–"+wkHM(b.e)+"</small>"+(b.e<=top?'<i class="wkrz b" data-wkrz="b" title="Drag to change the end time"></i>':"")+"</button>"}).join("")+"</div>"}).join("");
+      tt=b.name+(b.loc?" @ "+b.loc:"")+" "+wkHM(b.s)+"–"+wkHM(b.e)+(x.ov.length?". Overlaps "+x.ov.map(function(y){return y.b.name}).join(", "):"")+". Click to edit";
+     return'<button type="button" class="wkb'+(tiny?" tiny":"")+(x.n>1?" ov":"")+(x.n>2?" nar":"")+'" data-wkb="'+esc(b.id)+'" style="'+st+'" title="'+esc(tt)+'">'+(b.s>=base?'<i class="wkrz t" data-wkrz="t" title="Drag to change the start time"></i>':"")+'<b>'+esc(b.name)+"</b><small>"+wkHM(b.s)+"–"+wkHM(b.e)+"</small>"+(b.loc&&lcRoom?'<small class="wkbl">'+esc(b.loc)+"</small>":"")+(b.e<=top?'<i class="wkrz b" data-wkrz="b" title="Drag to change the end time"></i>':"")+"</button>"}).join("")+"</div>"}).join("");
   var out=(wkMob()?wkSum(hrs(tot[1]),hrs(tot[2]),hrs(tot[3]),st,nxt):xkpi([[hrs(tot[1]),"available per week"],[hrs(tot[2]),"tentative"],[hrs(tot[3]),"busy"],[st,nxt==="Now"?"right now":nxt==="–"?"nothing free set":"next free: "+nxt]]))+wkCtl(ctrl,pre)+
    '<div class="card">'+wkPager(ordAll)+'<div class="wkw'+(wkLock?" wkpaint":"")+'"><div class="wkg" role="group" aria-label="Weekly availability timetable">'+head+rows+blk+'</div></div><p class="mini" style="padding:12px 0 0">Pick <b>Block</b> and drag over the grid to make one joined block with a name, like University or a subject. Click a block to edit or delete it, drag it to move it, drag the handles at its top or bottom edge to resize it (moving and resizing snap to 30 minutes, even with 1-hour rows), and right-click it for quick actions such as Duplicate. Click or drag across the grid to paint with the selected mode. Painting a cell that already has that mode clears it. Click a day name or a time to paint a whole day or row. Times outside the range keep what you set. Blocks sit at their exact times, so a 7:30 commute no longer covers the hour around it. Blocks that truly overlap share the column side by side with a dashed edge; hover one to bring it to the front and see what it overlaps.</p></div>';return wkTune(out)}
 function vWk(){return'<div id="wkbox">'+wkInner()+"</div>"}
@@ -574,12 +574,12 @@ function wbOpen(pre,id){var b=id?(S.wk.blocks||[]).find(function(x){return x.id=
   wbDays=(pre.days||[]).slice();wbCol=pre.color||WBC[(S.wk.blocks||[]).length%WBC.length];
   var so="",eo="";for(var u=0;u<=48;u++){var t=wkHM(u);if(u<48)so+='<option value="'+u+'">'+t+"</option>";if(u>0)eo+='<option value="'+u+'">'+t+"</option>"}
   $("#wbs").innerHTML=so;$("#wbe").innerHTML=eo;$("#wbs").value=pre.s==null?18:pre.s;$("#wbe").value=pre.e==null?20:pre.e;
-  $("#wbn").value=b?b.name:(pre.name||"");$("#wbm").value=String(b?b.m:(pre.m==null?3:pre.m));$("#wbcp").style.display=b?"":"none";$("#wberr").textContent="";$("#wbdel").style.display=b?"":"none";$("#wbt").textContent=b?"Edit block":"New block";
+  $("#wbn").value=b?b.name:(pre.name||"");$("#wbloc").value=(b?b.loc:pre.loc)||"";$("#wbm").value=String(b?b.m:(pre.m==null?3:pre.m));$("#wbcp").style.display=b?"":"none";$("#wberr").textContent="";$("#wbdel").style.display=b?"":"none";$("#wbt").textContent=b?"Edit block":"New block";
   var mo=$("#wbdlg .wbmore");if(mo)mo.open=!wkMob();wbDraw();wbSum();if(!$("#wbdlg").open)$("#wbdlg").showModal();if(!wkMob()||!b)$("#wbn").focus()}
 function wbSum(){var s=$("#wbsum"),m=$("#wbm");if(!s||!m)return;s.innerHTML='<i class="wbsd" style="background:'+wbCol+'"></i>Colour &amp; counts as<small>'+esc(m.options[m.selectedIndex].text.replace("Don’t change my availability","Label only"))+"</small>"}
 function wbSave(){var n=$("#wbn").value.trim().slice(0,30),s0=+$("#wbs").value,e0=+$("#wbe").value,er=$("#wberr");
   if(!n){er.textContent="Give the block a name.";return}if(!wbDays.length){er.textContent="Pick at least one day.";return}if(e0<=s0){er.textContent="The end time has to be after the start.";return}
-  var o={id:wbEd||uid(),name:n,color:wbCol,days:wbDays.slice().sort(function(a,b){return a-b}),s:s0,e:e0,m:+$("#wbm").value||0};S.wk.blocks=S.wk.blocks||[];
+  var o={id:wbEd||uid(),name:n,color:wbCol,days:wbDays.slice().sort(function(a,b){return a-b}),s:s0,e:e0,m:+$("#wbm").value||0},lc=$("#wbloc").value.trim().slice(0,60);if(lc)o.loc=lc;S.wk.blocks=S.wk.blocks||[];
   var i=S.wk.blocks.findIndex(function(x){return x.id===o.id});if(i<0)S.wk.blocks.push(o);else S.wk.blocks[i]=o;save();$("#wbdlg").close();drawWk()}
 (function(){var d=$("#wbdlg");
   d.addEventListener("click",function(e){var b;if(b=e.target.closest("[data-wbday]")){var x=+b.dataset.wbday,i=wbDays.indexOf(x);if(i<0)wbDays.push(x);else wbDays.splice(i,1);wbDraw();return}
@@ -587,7 +587,7 @@ function wbSave(){var n=$("#wbn").value.trim().slice(0,30),s0=+$("#wbs").value,e
     if(b=e.target.closest("[data-wbn]")){$("#wbn").value=b.dataset.wbn;return}});
   $("#wbsave").onclick=wbSave;$("#wbm").addEventListener("change",wbSum);$("#wbcx").onclick=function(){d.close()};
   $("#wbdel").onclick=async function(){var b=(S.wk.blocks||[]).find(function(x){return x.id===wbEd});if(!b)return;if(!await uiConfirm("Delete “"+b.name+"”?"))return;S.wk.blocks=S.wk.blocks.filter(function(x){return x.id!==wbEd});save();d.close();drawWk()};
-  d.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="wbn"){e.preventDefault();wbSave()}});
+  d.addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.target.id==="wbn"||e.target.id==="wbloc")){e.preventDefault();wbSave()}});
   d.addEventListener("close",function(){drawWk()})})();
 
 
@@ -616,10 +616,17 @@ function wcDays(v){v=String(v||"").trim().toLowerCase();if(!v)return null;
     else if(WCD[p]!=null){if(out.indexOf(WCD[p])<0)out.push(WCD[p])}
     else ok=false});
   return ok&&out.length?out.sort(function(a,b){return a-b}):null}
-function wcParse(t){var rows=wcRows(t),res=[],err=[],c0=(S.wk.blocks||[]).length;
+/* columns: name, days, from, to, counts as, colour, location. A header row maps them by name instead, in any order. */
+var WCH={name:/^(name|block|title|subject|class|course)$/,days:/^(days?|weekdays?)$/,s:/^(from|start|starts|start time|begin)$/,e:/^(to|end|ends|end time|until|finish)$/,
+ m:/^(counts as|counts|type|status|availability)$/,col:/^(colou?r|hex)$/,loc:/^(location|room|place|where|venue|building|loc)$/};
+function wcCols(r){var c={},hit=0;r.forEach(function(h,i){h=String(h||"").trim().toLowerCase();for(var k in WCH)if(c[k]==null&&WCH[k].test(h)){c[k]=i;hit++;break}});
+  return hit>=2&&c.name!=null?c:null}
+function wcParse(t){var rows=wcRows(t),res=[],err=[],c0=(S.wk.blocks||[]).length,C={name:0,days:1,s:2,e:3,m:4,col:5,loc:6};
   rows.forEach(function(r,n){var ln=n+1;
-    if(n===0&&wcTime(r[2])==null&&/name|block|title|day|from|start/i.test(r.join(" ")))return;
-    var nm=(r[0]||"").slice(0,30).trim(),d=wcDays(r[1]),s0=wcTime(r[2]),e0=wcTime(r[3]),mk=String(r[4]||"").trim().toLowerCase(),col=String(r[5]||"").trim();
+    if(n===0&&wcTime(r[2])==null&&/name|block|title|day|from|start|location|room/i.test(r.join(" "))){var hc=wcCols(r);if(hc)C=hc;return}
+    var v=function(k){return C[k]==null?"":String(r[C[k]]||"").trim()};
+    var nm=v("name").slice(0,30).trim(),d=wcDays(v("days")),s0=wcTime(v("s")),e0=wcTime(v("e")),mk=v("m").toLowerCase(),col=v("col"),lc=v("loc").slice(0,60);
+    r=[v("name"),v("days"),v("s"),v("e"),v("m"),v("col")];
     if(!nm)return err.push("Line "+ln+": the name is empty.");
     if(!d)return err.push("Line "+ln+": couldn’t read the days “"+(r[1]||"")+"”.");
     if(s0==null||s0>=48)return err.push("Line "+ln+": couldn’t read the start time “"+(r[2]||"")+"”.");
@@ -628,7 +635,7 @@ function wcParse(t){var rows=wcRows(t),res=[],err=[],c0=(S.wk.blocks||[]).length
     if(!(mk in WCM))return err.push("Line "+ln+": counts as “"+r[4]+"” should be busy, tentative, available or none.");
     if(col&&col[0]!=="#")col="#"+col;
     if(col&&!/^#[0-9a-f]{6}$/i.test(col))return err.push("Line "+ln+": colour “"+r[5]+"” should look like #4f5bd5.");
-    res.push({id:uid(),name:nm,color:col||WBC[(c0+res.length)%WBC.length],days:d,s:s0,e:e0,m:WCM[mk]})});
+    var o={id:uid(),name:nm,color:col||WBC[(c0+res.length)%WBC.length],days:d,s:s0,e:e0,m:WCM[mk]};if(lc)o.loc=lc;res.push(o)});
   return{blocks:res,errors:err}}
 function wcOpen(){$("#wcta").value="";$("#wcfile").value="";$("#wcrep").checked=false;wcCheck();var d=$("#wcdlg");if(!d.open)d.showModal();$("#wcta").focus()}
 function wcCheck(){var t=$("#wcta").value,go=$("#wcgo"),sm=$("#wcsum"),ul=$("#wcerr");ul.innerHTML="";
@@ -654,13 +661,13 @@ function wcCheck(){var t=$("#wcta").value,go=$("#wcgo"),sm=$("#wcsum"),ul=$("#wc
 /* ---- Weekly schedule blocks: resize handles, copy and paste ---- */
 function wc24(u){var m=u*30;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
 function wbCsvRow(b){var q=function(v){v=String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  return[q(b.name),q(b.days.slice().sort(function(a,c){return a-c}).map(function(d){return WKD[d]}).join(" ")),wc24(b.s),wc24(b.e),{3:"busy",2:"tentative",1:"available",0:"none"}[b.m],b.color].join(",")}
-function wbCopy(b){if(!b)return false;wbClip={name:b.name,color:b.color,days:b.days.slice(),s:b.s,e:b.e,m:b.m};
+  return[q(b.name),q(b.days.slice().sort(function(a,c){return a-c}).map(function(d){return WKD[d]}).join(" ")),wc24(b.s),wc24(b.e),{3:"busy",2:"tentative",1:"available",0:"none"}[b.m],b.color].concat(b.loc?[q(b.loc)]:[]).join(",")}
+function wbCopy(b){if(!b)return false;wbClip={name:b.name,color:b.color,days:b.days.slice(),s:b.s,e:b.e,m:b.m,loc:b.loc};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(wbCsvRow(b)).catch(function(){})}catch(x){}return true}
 function wbPasteText(t){var r=wcParse(String(t||""));
-  if(r.blocks.length===1){var x=r.blocks[0];wbOpen({name:x.name,color:x.color,days:x.days,s:x.s,e:x.e,m:x.m});return true}
+  if(r.blocks.length===1){var x=r.blocks[0];wbOpen({name:x.name,color:x.color,days:x.days,s:x.s,e:x.e,m:x.m,loc:x.loc});return true}
   if(r.blocks.length>1){wcOpen();$("#wcta").value=t;wcCheck();return true}return false}
-function wbPaste(){if(wbClip){wbOpen({name:wbClip.name,color:wbClip.color,days:wbClip.days.slice(),s:wbClip.s,e:wbClip.e,m:wbClip.m});return}
+function wbPaste(){if(wbClip){wbOpen({name:wbClip.name,color:wbClip.color,days:wbClip.days.slice(),s:wbClip.s,e:wbClip.e,m:wbClip.m,loc:wbClip.loc});return}
   var fail=function(){uiAlert("Nothing to paste yet. Copy a block first, or copy CSV lines like “Calculus,Mon Wed,9:00,10:30,busy”.","Nothing to paste")};
   if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){if(!wbPasteText(t))fail()},fail);else fail()}
 (function(){
@@ -713,13 +720,13 @@ function wkPlRes(x,y){var p=wkPos(x,y);if(!p.ok)return{ok:false,out:true,msg:"Mo
 function wkPlUpdate(x,y){if(!wkPl)return;var r=wkPlRes(x,y);if(r.out){wkGhostOff();wkHint(r.msg,true,x,y);return}
   wkGhost(r.s,r.e,r.ci,r.ok,wkPl.name,wkPl.color);wkHint(r.ok?"Left-click to place · "+wkLbl(r.day,r.s,r.e):"Can’t place here: "+r.msg,!r.ok,x,y)}
 function wkPlCancel(){if(!wkPl)return;wkPl=null;clearInterval(wkPlTm);document.body.classList.remove("wk-placing");wkGhostOff();wkHintOff();var n=document.getElementById("wkpl");if(n)n.remove()}
-function wkPlStart(b,day,x,y){wkPlCancel();wkPl={name:b.name,color:b.color,m:b.m,len:b.e-b.s};document.body.classList.add("wk-placing");
+function wkPlStart(b,day,x,y){wkPlCancel();wkPl={name:b.name,color:b.color,m:b.m,loc:b.loc,len:b.e-b.s};document.body.classList.add("wk-placing");
   var n=document.createElement("div");n.id="wkpl";n.setAttribute("role","status");
   n.innerHTML="<div><b>Duplicating “"+esc(b.name)+"” ("+wkHM(b.s)+"–"+wkHM(b.e)+")</b>Left-click (or tap) the spot where you want it: the copy’s top edge snaps to the nearest 30 minutes where you click. Spots that overlap another block or fall outside the grid are refused. Press Esc or right-click to cancel.</div><button type=\"button\" class=\"btn ghost sm\" id=\"wkplx\">Cancel</button>";
   document.body.appendChild(n);n.querySelector("#wkplx").onclick=wkPlCancel;
   wkPlTm=setInterval(function(){if(!document.getElementById("wkbox"))wkPlCancel()},400);if(x!=null)wkPlUpdate(x,y)}
 function wkPlPlace(x,y){if(!wkPl)return;var r=wkPlRes(x,y);if(!r.ok){wkToast("Not placed. "+(r.msg||""),true);return}
-  S.wk.blocks=S.wk.blocks||[];S.wk.blocks.push({id:uid(),name:wkPl.name,color:wkPl.color,days:[r.day],s:r.s,e:r.e,m:wkPl.m});save();wkPlCancel();drawWk();wkToast("Placed “"+S.wk.blocks[S.wk.blocks.length-1].name+"” on "+wkLbl(r.day,r.s,r.e)+".")}
+  S.wk.blocks=S.wk.blocks||[];S.wk.blocks.push({id:uid(),name:wkPl.name,color:wkPl.color,days:[r.day],s:r.s,e:r.e,m:wkPl.m,loc:wkPl.loc});save();wkPlCancel();drawWk();wkToast("Placed “"+S.wk.blocks[S.wk.blocks.length-1].name+"” on "+wkLbl(r.day,r.s,r.e)+".")}
 
 /* right-click quick actions */
 function wkMenuOff(){var m=document.getElementById("wkcm");if(m)m.remove();wkCmOn=null}
@@ -744,7 +751,7 @@ function wkMenu(b,day,x,y){wkMenuOff();wkHintOff();var multi=b.days.length>1,m=d
   var up=function(e){if(!wkMv)return;var m=wkMv,was=m.on;if(was&&e.type==="pointerup")m.res=mvRes(m,e.clientX,e.clientY);var r=m.res;mvOff();if(!was)return;wkRzT=Date.now();
     if(e.type==="pointercancel"||!r)return;if(!r.ok){wkToast("Not moved. "+r.msg,true);return}if(r.same)return;
     var b=find(m.id);if(!b)return;S.wk.blocks=S.wk.blocks||[];
-    if(b.days.length===1){b.days=[r.day];b.s=r.s;b.e=r.e}else{b.days=b.days.filter(function(d){return d!==m.day});S.wk.blocks.push({id:uid(),name:b.name,color:b.color,days:[r.day],s:r.s,e:r.e,m:b.m})}
+    if(b.days.length===1){b.days=[r.day];b.s=r.s;b.e=r.e}else{b.days=b.days.filter(function(d){return d!==m.day});S.wk.blocks.push({id:uid(),name:b.name,color:b.color,days:[r.day],s:r.s,e:r.e,m:b.m,loc:b.loc})}
     save();drawWk()};
   document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
   /* ---- placing a duplicate: take over pointer and clicks on the grid ---- */

@@ -657,6 +657,7 @@ document.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="I
  <h2 id="wbt">New block</h2>
  <label for="wbn">Name</label><input type="text" id="wbn" maxlength="30" placeholder="e.g. University, Calculus, Work" autocomplete="off">
  <div class="row wrap" style="gap:6px;margin-top:8px" id="wbnm"></div>
+ <label for="wbloc" style="margin-top:14px">Location <span style="font-weight:400;opacity:.7">(optional)</span></label><input type="text" id="wbloc" maxlength="60" placeholder="e.g. Room 204, Main library, Online" autocomplete="off">
  <label style="margin-top:14px">Days</label><div class="row wrap" style="gap:6px" id="wbdays"></div>
  <div class="g2" style="margin-top:14px"><div><label for="wbs">From</label><select id="wbs"></select></div><div><label for="wbe">To</label><select id="wbe"></select></div></div>
  <details class="wbmore" open><summary id="wbsum">Colour &amp; counts as</summary>
@@ -667,15 +668,15 @@ document.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="I
 </dialog>
 <dialog class="dlg" id="wcdlg" aria-label="Import blocks from CSV">
  <h2>Import blocks from CSV</h2>
- <p class="mini" style="padding:0 0 4px">One block per line: <b>name, days, from, to, counts as, colour</b>. Counts as and colour are optional. A header row is fine. Days can be <b>Mon-Fri</b>, <b>Mon Wed Fri</b>, <b>weekdays</b>, <b>weekends</b> or <b>daily</b>; put them in quotes if you separate them with commas. Times can be 9, 9:30, 9am or 17:00.</p>
+ <p class="mini" style="padding:0 0 4px">One block per line: <b>name, days, from, to, counts as, colour, location</b>. Counts as, colour and location are optional. With a header row, columns can come in any order and you can leave any optional column out (a <b>location</b>, <b>room</b> or <b>place</b> column is picked up by name). Days can be <b>Mon-Fri</b>, <b>Mon Wed Fri</b>, <b>weekdays</b>, <b>weekends</b> or <b>daily</b>; put them in quotes if you separate them with commas. Times can be 9, 9:30, 9am or 17:00.</p>
  <div class="row wrap" style="gap:8px;margin:12px 0 6px;align-items:center"><b style="font-size:12px">Sample</b><button type="button" class="btn ghost sm" id="wcsc">Copy</button><button type="button" class="btn ghost sm" id="wcsu">Use in box</button></div>
- <pre id="wcsp" style="margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12px;line-height:1.5;overflow:auto;user-select:all;white-space:pre">name,days,from,to,counts as,colour
-Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5
-Chemistry Lab,Tue,13:00,16:00,busy,#2a9fd6
-Work,Tue-Thu,17:00,21:00,tentative,#e59a1e
-Study,&quot;Sat,Sun&quot;,10am,12pm,available,#2fa37a
+ <pre id="wcsp" style="margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12px;line-height:1.5;overflow:auto;user-select:all;white-space:pre">name,days,from,to,counts as,colour,location
+Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5,Room 204
+Chemistry Lab,Tue,13:00,16:00,busy,#2a9fd6,Science Bldg Lab 3
+Work,Tue-Thu,17:00,21:00,tentative,#e59a1e,
+Study,&quot;Sat,Sun&quot;,10am,12pm,available,#2fa37a,Main library
 Commute,weekdays,8:00,8:30,none</pre>
- <label for="wcta">CSV</label><textarea id="wcta" spellcheck="false" placeholder="name,days,from,to,counts as,colour&#10;Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5&#10;Work,Tue-Thu,13:00,17:00,tentative&#10;Gym,&quot;Sat,Sun&quot;,7am,8am,available"></textarea>
+ <label for="wcta">CSV</label><textarea id="wcta" spellcheck="false" placeholder="name,days,from,to,counts as,colour,location&#10;Calculus,Mon Wed Fri,9:00,10:30,busy,#4f5bd5,Room 204&#10;Work,Tue-Thu,13:00,17:00,tentative&#10;Gym,&quot;Sat,Sun&quot;,7am,8am,available"></textarea>
  <div class="row wrap" style="gap:10px;margin-top:10px;align-items:center"><input type="file" id="wcfile" accept=".csv,.tsv,.txt,text/csv,text/plain" style="width:auto;max-width:100%"><label style="display:flex;align-items:center;gap:6px;margin:0;font-size:12px"><input type="checkbox" id="wcrep" style="width:auto"> Replace my existing blocks</label></div>
  <p class="mini" id="wcsum" role="status" style="padding:8px 0 0;min-height:1.4em"></p>
  <ul class="mini" id="wcerr" style="padding:0 0 0 18px;margin:0;color:#e0527a;max-height:120px;overflow:auto"></ul>
