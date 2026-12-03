@@ -150,7 +150,7 @@ function dayStats(d,L=AH()){let a=0,b=0;L.forEach(h=>{const s=stat(h,d);if(s==="
 const pctDay=d=>{const[a,b]=dayStats(d);return b?a/b:0};
 function rngA(L,f,t,w){let a=0,b=0;for(let x=new Date(f);dk(x)<=dk(t);x=addD(x,1)){const k=dk(x);L.forEach(h=>{const s=stat(h,k),u=w?DW[h.diff||"moderate"]:1;if(s==="done"){a+=u;b+=u}else if(s==="miss")b+=u})}return[a,b]}
 const rng=(L,f,t,w)=>{const[a,b]=rngA(L,f,t,w);return b?a/b:null};
-var _stkC=new Map();function stkReset(){if(_stkC)_stkC.clear()}
+var _stkC=new Map();function stkReset(){if(_stkC)_stkC.clear();_achC=null}
 function streaks(h){const m=_stkC.get(h.id);if(m)return m;let c=0,b=0;for(let x=pd(h.since||TODAY);dk(x)<=TODAY;x=addD(x,1)){const s=stat(h,dk(x));if(s==="done"){c++;if(c>b)b=c}else if(s==="miss")c=0}const r={cur:c,best:b};_stkC.set(h.id,r);return r}
 const streak=id=>streaks(hbid(id)).cur,best=id=>streaks(hbid(id)).best,rate=(id,days)=>rng([hbid(id)],addD(new Date(),-(days-1)),new Date())||0;
 function setE(d,id,e){e=cl(e||{});const l=S.logs[d]=S.logs[d]||{};

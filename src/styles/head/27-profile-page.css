@@ -28,11 +28,11 @@
 .pgx{position:relative}.pgc{cursor:crosshair;touch-action:pan-y}.pgc .pgv{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;opacity:.7}.pgc .pgdot{stroke:var(--panel);stroke-width:2}
 .pgt{position:absolute;z-index:6;pointer-events:none;width:max-content;min-width:190px;max-width:280px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:calc(12px*var(--tsz,1));line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.22)}.pgt[hidden]{display:none}
 .pgt .pgdt{display:block;font-size:calc(12px*var(--tsz,1));margin-bottom:4px}.pgt .pgbd{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--accsoft);color:var(--acc);font-size:calc(10px*var(--tsz,1));font-weight:700;letter-spacing:.02em}
-.pgt .pgr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:1px 0}.pgt .pgr i{display:inline-block;width:10px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.pgt .pgrw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:1px 0}.pgt .pgrw i{display:inline-block;width:10px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .pgt .pgbig{font-size:calc(16px*var(--tsz,1));font-weight:700}.pgt .pgsub{margin:0 0 2px;color:var(--mute)}.pgt .pgu{color:var(--w0);font-weight:700}.pgt .pgn{color:var(--w2);font-weight:700}
 .pgt .pgnote{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line);color:var(--mute)}.pgt .pgnote b{color:var(--ink)}
 .pgl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:calc(12px*var(--tsz,1));color:var(--mute)}.pgl i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.pgrh{margin:18px 0 8px;gap:8px;flex-wrap:wrap}.pmi{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accsoft);font-size:calc(13px*var(--tsz,1));line-height:1.5}
+.pgrh{margin:18px 0 8px;gap:8px;flex-wrap:wrap}.pgins{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accsoft);font-size:calc(13px*var(--tsz,1));line-height:1.5}
 
 .pp{max-width:1040px;margin:0 auto 24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
 .pp-hd{display:flex;align-items:center;gap:12px;padding:16px 24px;font-size:calc(20px*var(--tsz,1));font-weight:600;background:color-mix(in srgb,var(--panel) 92%,var(--ink));color:var(--ink)}

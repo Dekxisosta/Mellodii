@@ -45,7 +45,7 @@ function svgLines(D,SR,o){o=o||{};var W=720,H=250,hasR=SR.some(function(x){retur
   g+=`<path d="${d}" fill="none" style="stroke:${x.c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${x.dash?' stroke-dasharray="5 4"':""}/>`;
   if(x.dots)P.forEach(function(p){g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" style="fill:${x.c}"/>`})});
 var tips=[];D.forEach(function(k,i){var ys=SR.map(function(x){var v=x.v[i];return v==null?null:+(x.r?YR(v):YL(v))}),h;
-  if(o.detail)h=o.detail(i);else h=`<b class="pgdt">${esc(fd(k))}</b>`+SR.map(function(x){var v=x.v[i];return`<div class="pgr"><span><i style="background:${x.c}"></i>${esc(x.n)}</span><b>${v==null?"–":v}</b></div>`}).join("");
+  if(o.detail)h=o.detail(i);else h=`<b class="pgdt">${esc(fd(k))}</b>`+SR.map(function(x){var v=x.v[i];return`<div class="pgrw"><span><i style="background:${x.c}"></i>${esc(x.n)}</span><b>${v==null?"–":v}</b></div>`}).join("");
   tips.push({x:+X(i),ys:ys,h:h})});
  var pgk=o.label||"chart";pgTD[pgk]=tips;
  g+=`<g class="pgh" style="display:none" pointer-events="none"><line class="pgv" x1="0" x2="0" y1="${T0}" y2="${T0+ph}"/>${SR.map(function(x){return`<circle class="pgdot" r="5.5" cx="0" cy="0" style="fill:${x.c}"/>`}).join("")}</g>`;
@@ -71,7 +71,7 @@ function profMood(){var jOn=plug("journal"),A=actSrc(),M=jOn?moodDays():{},n=pd(
   fdt=dd.toLocaleDateString("en",{weekday:"short",month:"short",day:"numeric"}),badge="";
   if(c>0&&c===mxA)badge="Highest day";else if(c>p&&nx!=null&&c>nx&&c>av)badge="Peak";else if(c<p&&nx!=null&&c<nx)badge="Dip";else if(c===0)badge="No activity";
   var rows=SRCN.map(function(s){var a=A[s[0]][k]||0,b=A[s[0]][pk]||0;return a||b?{s:s,a:a,b:b,d:a-b}:null}).filter(Boolean),
-   rh=rows.length?rows.map(function(r){return`<div class="pgr"><span>${lab(r.a,r.s)}</span><b class="${r.d>0?"pgu":r.d<0?"pgn":""}">${r.d?(r.d>0?"+":"−")+Math.abs(r.d):"="}</b></div>`}).join(""):`<div class="pgr"><span>Nothing logged this day</span></div>`,
+   rh=rows.length?rows.map(function(r){return`<div class="pgrw"><span>${lab(r.a,r.s)}</span><b class="${r.d>0?"pgu":r.d<0?"pgn":""}">${r.d?(r.d>0?"+":"−")+Math.abs(r.d):"="}</b></div>`}).join(""):`<div class="pgrw"><span>Nothing logged this day</span></div>`,
    mv=rows.filter(function(r){return r.d}).sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d)}).slice(0,2).map(function(r){return(r.d>0?"+":"−")+lab(Math.abs(r.d),r.s)}),
    why=df===0?"Same activity as "+fs(pk)+".":(df>0?"Rose":"Dropped")+" by "+Math.abs(df)+" from "+fs(pk)+(mv.length?", driven by "+mv.join(" and "):"")+(c>0&&av>0?(c>av*1.25?". Well above your average.":c<av*.75?". Below your average.":"."):(c===0&&p>0?". Nothing was logged.":".")),
    hn=[];if(hOn()&&S.logs[k])Object.keys(S.logs[k]).forEach(function(id){var h=hbid(id);if(h&&done(k,id))hn.push(h.name)});
@@ -80,16 +80,16 @@ function profMood(){var jOn=plug("journal"),A=actSrc(),M=jOn?moodDays():{},n=pd(
    md="";
   if(jOn){var m=M[k];if(m){var pm=0,pdk="";for(var q=1;q<=30;q++){var kk=dk(addD(dd,-q));if(M[kk]){pm=M[kk];pdk=kk;break}}
     var jw=((k===TODAY?(jmoodE()||{}).why:"")||(Object.values(S.journal).filter(function(j){return j.date===k&&j.why})[0]||{}).why||"").trim();
-    md=`<div class="pgr"><span><i style="background:${PAL[3]}"></i>Mood</span><b>${MOODL[m-1]}</b></div>`+bx((pm?(pm===m?"Same as "+esc(fs(pdk))+". ":(m>pm?"Up":"Down")+" from "+MOODL[pm-1].toLowerCase()+" on "+esc(fs(pdk))+". "):"")+(jw?"<b>Why:</b> “"+esc(jw)+"”":"No reason noted."))}
-   else md=`<div class="pgr"><span><i style="background:${PAL[3]}"></i>Mood</span><b>Not logged</b></div>`}
-  return`<b class="pgdt">${esc(fdt)}${badge?`<span class="pgbd">${badge}</span>`:""}</b><div class="pgr"><span><i style="background:var(--acc)"></i>Activity</span><b class="pgbig">${c}</b></div><p class="pgsub">${df>0?"▲ +"+df:df<0?"▼ −"+Math.abs(df):"No change"} vs ${esc(fs(pk))} · avg ${av.toFixed(1)}/day</p>`+bx(rh)+bx(esc(why))+bx(nl(hn,"Habits"))+bx(nl(tn,"Tasks"))+md};
+    md=`<div class="pgrw"><span><i style="background:${PAL[3]}"></i>Mood</span><b>${MOODL[m-1]}</b></div>`+bx((pm?(pm===m?"Same as "+esc(fs(pdk))+". ":(m>pm?"Up":"Down")+" from "+MOODL[pm-1].toLowerCase()+" on "+esc(fs(pdk))+". "):"")+(jw?"<b>Why:</b> “"+esc(jw)+"”":"No reason noted."))}
+   else md=`<div class="pgrw"><span><i style="background:${PAL[3]}"></i>Mood</span><b>Not logged</b></div>`}
+  return`<b class="pgdt">${esc(fdt)}${badge?`<span class="pgbd">${badge}</span>`:""}</b><div class="pgrw"><span><i style="background:var(--acc)"></i>Activity</span><b class="pgbig">${c}</b></div><p class="pgsub">${df>0?"▲ +"+df:df<0?"▼ −"+Math.abs(df):"No change"} vs ${esc(fs(pk))} · avg ${av.toFixed(1)}/day</p>`+bx(rh)+bx(esc(why))+bx(nl(hn,"Habits"))+bx(nl(tn,"Tasks"))+md};
  var seg=[7,30,90].map(function(d){return`<button type="button" data-pgr="${d}" aria-pressed="${N===d}">${d} days</button>`}).join("");
  return`<section class="card pmd" aria-label="Activity and mood"><h3>${jOn?"Activity and mood":"Activity"}</h3>`+
   (jOn?`<p class="pmq">${tm?`You’re feeling <b>${MOODL[tm-1].toLowerCase()}</b> today.`:"How are you feeling today?"}</p><div class="row" style="gap:6px;justify-content:flex-start;flex-wrap:wrap">${moodBtns()}</div>${tm?`<input type="text" class="why" data-why data-d="@today" maxlength="140" placeholder="Why do you feel ${MOODL[tm-1].toLowerCase()}? One line is enough" value="${esc(w)}" aria-label="Why are you feeling this way?" style="margin-top:10px">`:""}`:"")+
   `<div class="row between pgrh"><h4 style="margin:0">Last ${N} days</h4><span class="jseg" role="group" aria-label="Range">${seg}</span></div>`+
   svgLines(D,SR,{label:"Daily activity"+(jOn?" and mood":""),detail:pgDetail,tip:function(i){return act[i]+(act[i]===1?" activity":" activities")+(mv[i]?", mood "+MOODL[mv[i]-1].toLowerCase():"")}})+
   `<p class="mini" style="padding:6px 0 0">Activity counts habit check-ins, finished tasks, and journal entries, notes and docs. Insights → Notebook has the breakdown by type.</p>`+
-  (ins?`<p class="pmi">${esc(ins)}</p>`:"")+
+  (ins?`<p class="pgins">${esc(ins)}</p>`:"")+
   `<dl class="pcs pms">${stat((tot/N).toFixed(1),"Activity per day")}${stat(ad+"/"+N,"Active days")}${jOn?stat(mc?(ms/mc).toFixed(1)+" · "+MOODL[Math.round(ms/mc)-1]:"–","Average mood")+stat(st+(st===1?" day":" days"),"Mood streak"):""}</dl>`+
   (rec.length?`<h4>Recent reasons</h4><ul class="pmr">${rec.map(function(x){return`<li><b>${pd(x.j.date).toLocaleDateString("en",{month:"short",day:"numeric"})} · ${MOODL[x.j.mood-1]}</b> ${esc(x.j.why)}</li>`}).join("")}</ul>`:"")+`</section>`}
 function profAch(w){if(!plug("ach"))return"";

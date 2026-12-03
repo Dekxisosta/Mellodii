@@ -21,7 +21,11 @@ const AT=[
 ];
 const AL=AT.flatMap(([m,g,ic,ds,L,gt])=>L.map(([t,n])=>({id:m+t,m,g,ic,t,n,d:ds(t)})));
 const GT=AT.map(([m,g,ic,ds,L,gt])=>({id:"grp"+m,m,g,ic,n:gt,d:`Group title: unlock every ${g} achievement`,ok:()=>AL.filter(a=>a.m===m).every(a=>!!(S.ach&&S.ach[a.id]))}));
-function achStats(){let chk=0,early=0,late=0,wknd=0,note=0,rest=0,str=0,perf=0;const cats=new Set(),days=[];
+/* achStats scans every check-in, and one render asks for it several times (achievements, planner stats, profile card, buddy).
+   Compute it once per task: the cache is dropped at the end of the current task, and on every render() and save() (stkReset). */
+var _achC=null;
+function achStats(){if(!_achC){_achC=_achStatsRaw();queueMicrotask(function(){_achC=null})}return Object.assign({},_achC)}
+function _achStatsRaw(){let chk=0,early=0,late=0,wknd=0,note=0,rest=0,str=0,perf=0;const cats=new Set(),days=[];
  Object.keys(S.logs).forEach(d=>{let any=false;Object.keys(S.logs[d]).forEach(id=>{const h=hbid(id);if(!h)return;if(skipped(d,id))rest++;if(!done(d,id))return;any=true;chk++;cats.add(hcat?hcat(h):h.cat);const e=E(d,id);if(e&&e.tm){if(e.tm<"07:00")early++;if(e.tm>="22:00")late++}if(e&&e.note)note++;const w=new Date(d+"T00:00").getDay();if(w===0||w===6)wknd++});
   if(any)days.push(d);
   if(d<=TODAY){const[a,b]=dayStats(d);if(b>0&&a===b)perf++}});
