@@ -12,7 +12,7 @@
   var d=wkDay,tabs=o.map(function(x){var n=0;wkUnits().forEach(function(u){if(wkEff(x,u)===1)n+=su()});
    return'<button type="button" class="wkdy'+(x===d?" on":"")+(x===td?" tdy":"")+'" data-wkdp="'+x+'" role="tab" aria-selected="'+(x===d)+'" aria-label="'+FULL[x]+'">'+WKD[x]+"<small>"+(n?hrs(n):"")+"</small></button>"}).join("");
   var items=runs(d).map(function(r){return{s:r.s,h:'<button type="button" class="wkdr k'+r.v+'" data-wkdr="'+r.v+"|"+r.s+"|"+r.e+'"><i class="wkd wk'+r.v+'"></i><span><b>'+wkHM(r.s)+" – "+wkHM(r.e)+"</b><small>"+NM[r.v]+" · "+hrs(r.e-r.s)+"</small></span><em>Edit</em></button>"}})
-   .concat(dayBlocks(d).map(function(b){return{s:b.s,h:'<button type="button" class="wkdr bk" data-wkdbk="'+esc(b.id)+'" style="--bc:'+esc(b.color)+'"><i class="bd"></i><span><b>'+esc(b.name)+"</b><small>"+wkHM(b.s)+" – "+wkHM(b.e)+" · Block</small></span><em>Edit</em></button>"}}))
+   .concat(dayBlocks(d).map(function(b){return{s:b.s,h:'<button type="button" class="wkdr bk" data-wkdbk="'+esc(b.id)+'" style="--bc:'+esc(b.color)+'"><i class="bd"></i><span><b>'+esc(b.name)+"</b><small>"+wkHM(b.s)+" – "+wkHM(b.e)+" · "+(b.loc?esc(b.loc):"Block")+"</small></span><em>Edit</em></button>"}}))
    .sort(function(a,b){return a.s-b.s});
   var cls="wkdl"+(wkDir?" s"+wkDir:"");wkDir=0;
   var i=o.indexOf(d),eff=0;wkUnits().forEach(function(u){if(wkEff(d,u)===1)eff+=su()});
